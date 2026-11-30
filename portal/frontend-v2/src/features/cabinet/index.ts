@@ -1,1 +1,0 @@
-export { Cabinet } from './cabinet';
