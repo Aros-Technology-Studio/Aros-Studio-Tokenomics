@@ -31,3 +31,6 @@ fixtures/x509-demo/**/*.csr
 fixtures/x509-demo/**/*.srl
 fixtures/x509-demo/**/*.ext
 fixtures/x509-demo/**/*.serial
+
+# Local agent session state (anchor-memory plugin)
+.anchor/
