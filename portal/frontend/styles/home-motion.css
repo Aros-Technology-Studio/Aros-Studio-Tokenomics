@@ -1,0 +1,463 @@
+/**
+ * Home page motion layer (docs/portal/HOME-MOTION-SPEC.md).
+ * GSAP drives transforms; this file owns layout, 3D context and static styling.
+ * Rules (Emil design engineering): transform/opacity only, no `transition: all`,
+ * hover only on fine pointers, every motion disabled under reduced motion.
+ */
+
+.hm {
+  --hm-ease-move: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --hm-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --hm-card: rgba(16, 18, 34, 0.62);
+  --hm-line: rgba(180, 200, 255, 0.16);
+  position: relative;
+  overflow-x: clip;
+}
+
+.hm h1,
+.hm h2,
+.hm h3 {
+  text-wrap: balance;
+}
+.hm p {
+  text-wrap: pretty;
+}
+
+/* ---------- 1 · HERO ---------- */
+.hm-hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: clamp(24px, 4vh, 48px);
+  padding: 120px 24px 96px;
+  perspective: 1400px;
+  text-align: center;
+}
+.hm-hero__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+.hm-hero__halo {
+  position: absolute;
+  inset: -30%;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, rgba(198, 155, 255, 0.35), transparent 70%),
+    radial-gradient(closest-side, rgba(143, 182, 255, 0.28), transparent 80%);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.hm-hero__float {
+  position: relative;
+  transform-style: preserve-3d;
+}
+.hm-hero__logo {
+  display: block;
+  width: auto;
+  height: min(44svh, 52vw, 440px);
+  max-width: 82vw;
+  filter: drop-shadow(0 30px 80px rgba(143, 182, 255, 0.35));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.hm-hero__title {
+  margin: 0;
+  font-size: clamp(34px, min(6vw, 8.5svh), 84px);
+  line-height: 1.02;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  perspective: 800px;
+}
+.hm-line {
+  display: block;
+}
+.hm-line + .hm-line .hm-word {
+  background: linear-gradient(100deg, #8fb6ff, #c69bff 55%, #ffd9a0);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hm-word-mask,
+.hm-hword-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+}
+.hm-word,
+.hm-hword {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+.hm-hero__cue {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  font-family: var(--t-mono);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.hm-hero__cue-line {
+  width: 1px;
+  height: 44px;
+  background: linear-gradient(var(--ink-2), transparent);
+  animation: hm-cue 2.2s var(--hm-ease-move) infinite;
+  transform-origin: top;
+}
+@keyframes hm-cue {
+  0% { transform: scaleY(0); opacity: 1; }
+  60% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(1); opacity: 0; }
+}
+
+/* ---------- 2 · KINETIC MARQUEE ---------- */
+.hm-marquee {
+  position: relative;
+  padding: 72px 0;
+  display: grid;
+  gap: 8px;
+  transform: rotate(-3deg);
+}
+.hm-marquee__row {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.hm-marquee__chunk {
+  display: flex;
+  flex-shrink: 0;
+}
+.hm-marquee__word {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding-right: 0.5em;
+  font-size: clamp(44px, 9vw, 132px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(233, 238, 255, 0.35);
+}
+.hm-marquee__row[data-direction='right'] .hm-marquee__word {
+  color: rgba(233, 238, 255, 0.9);
+  -webkit-text-stroke: 0;
+}
+.hm-marquee__dot {
+  font-style: normal;
+  font-size: 0.4em;
+  color: #c69bff;
+  -webkit-text-stroke: 0;
+}
+
+/* ---------- section headings ---------- */
+.hm-heading {
+  margin: 0 auto;
+  max-width: 1000px;
+  font-size: clamp(32px, 5.6vw, 76px);
+  line-height: 1.04;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  text-align: center;
+  perspective: 800px;
+}
+
+/* ---------- 3 · FIVE STEPS ---------- */
+.hm-steps {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 48px;
+  padding: 96px 0;
+}
+.hm-steps__intro {
+  display: grid;
+  gap: 28px;
+  padding: 0 24px;
+}
+.hm-steps__rail {
+  justify-self: center;
+  width: min(420px, 70vw);
+  height: 2px;
+  border-radius: 2px;
+  background: var(--hm-line);
+  overflow: hidden;
+}
+.hm-steps__rail-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #8fb6ff, #c69bff, #8affc8);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.hm-steps__track {
+  list-style: none;
+  margin: 0;
+  display: flex;
+  gap: 28px;
+  padding: 0 max(48px, calc((100vw - 1180px) / 2));
+  width: max-content;
+  perspective: 1600px;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.hm-step {
+  --step-accent: #8fb6ff;
+  position: relative;
+  flex: 0 0 auto;
+  width: min(420px, 78vw);
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 36px;
+  border-radius: 32px;
+  background:
+    radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--step-accent) 22%, transparent), transparent 60%),
+    var(--hm-card);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 30px 80px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.hm-step__index {
+  font-family: var(--t-mono);
+  font-size: 14px;
+  color: var(--step-accent);
+  font-variant-numeric: tabular-nums;
+}
+.hm-step__orb {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  margin: 8px 0 12px;
+  background: radial-gradient(circle at 30% 30%, #fff, var(--step-accent) 45%, transparent 72%);
+  box-shadow: 0 0 60px color-mix(in srgb, var(--step-accent) 60%, transparent);
+  transform: translateZ(60px);
+}
+.hm-step__title {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  transform: translateZ(40px);
+}
+.hm-step__body {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 16px;
+  line-height: 1.6;
+  transform: translateZ(24px);
+}
+
+/* ---------- 4 · PRINCIPLES (flip cards) ---------- */
+.hm-principles {
+  display: grid;
+  gap: 20px;
+  padding: 120px 24px;
+}
+.hm-principles__lead {
+  margin: 0 auto 28px;
+  color: var(--ink-2);
+  text-align: center;
+}
+.hm-principles__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  perspective: 1400px;
+}
+.hm-flip {
+  transform-style: preserve-3d;
+}
+.hm-flip__inner {
+  all: unset;
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 240px;
+  min-height: 44px;
+  cursor: pointer;
+  border-radius: 28px;
+  transform-style: preserve-3d;
+  transition: transform 600ms var(--hm-ease-move);
+}
+.hm-flip__inner[data-flipped='true'] {
+  transform: rotateY(180deg);
+}
+@media (hover: hover) and (pointer: fine) {
+  .hm-flip:hover .hm-flip__inner {
+    transform: rotateY(180deg);
+  }
+  .hm-flip:hover .hm-flip__inner[data-flipped='true'] {
+    transform: rotateY(0deg);
+  }
+}
+.hm-flip__inner:focus-visible {
+  outline: 2px solid #8fb6ff;
+  outline-offset: 4px;
+}
+.hm-flip__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px;
+  border-radius: 28px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 24px 60px rgba(0, 0, 0, 0.4);
+}
+.hm-flip__front {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(198, 155, 255, 0.22), transparent 60%),
+    var(--hm-card);
+}
+.hm-flip__back {
+  transform: rotateY(180deg);
+  justify-content: center;
+  background: linear-gradient(140deg, rgba(143, 182, 255, 0.95), rgba(198, 155, 255, 0.95));
+  color: #0a0c1a;
+}
+.hm-flip__index {
+  font-family: var(--t-mono);
+  font-size: 13px;
+  color: #8fb6ff;
+  font-variant-numeric: tabular-nums;
+}
+.hm-flip__title {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.hm-flip__hint {
+  font-family: var(--t-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.hm-flip__body {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* ---------- 5 · CHAIN ---------- */
+.hm-chain {
+  display: grid;
+  gap: 40px;
+  padding: 80px 24px 120px;
+}
+.hm-chain__frame {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 32px;
+  border-radius: 28px;
+  background: var(--hm-card);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- 6 · CLOSING ---------- */
+.hm-close {
+  min-height: 90svh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 28px;
+  padding: 96px 24px 140px;
+  text-align: center;
+}
+.hm-close__title {
+  margin: 0;
+  font-size: clamp(38px, 7vw, 104px);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.hm-close__lead {
+  margin: 0;
+  max-width: 620px;
+  color: var(--ink-2);
+  font-size: 18px;
+  line-height: 1.6;
+}
+.hm-close__cta {
+  min-height: 48px;
+}
+.hm-close__cta:active {
+  transform: scale(0.97);
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 899px) {
+  .hm-steps {
+    min-height: 0;
+  }
+  .hm-steps__track {
+    flex-direction: column;
+    width: auto;
+    padding: 0 20px;
+    perspective: 1000px;
+  }
+  .hm-step {
+    width: auto;
+    min-height: 0;
+    padding: 28px;
+  }
+  .hm-principles__grid {
+    grid-template-columns: 1fr;
+  }
+  .hm-chain__frame {
+    padding: 16px;
+    overflow-x: auto;
+  }
+}
+
+/* ---------- reduced motion: everything still visible, nothing moves ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hm-hero__cue-line {
+    animation: none;
+  }
+  .hm-flip__inner {
+    transition: none;
+  }
+  .hm-marquee {
+    transform: none;
+  }
+  .hm-steps__rail-fill {
+    transform: scaleX(1);
+  }
+}
+
+/* The frame's clip-path wipe is the reveal; keep only the chain's own draw-in. */
+.hm-chain__frame .reveal {
+  opacity: 1;
+  transform: none;
+}

@@ -1,11 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import { useRef, useState, type PointerEvent } from 'react';
+import { Fragment, useRef, useState, type PointerEvent } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { ChainDiagram } from '../ui/chain-diagram';
+import { Reveal } from '../ui/reveal';
 import { CHAIN_STEPS, MARQUEE_BOTTOM, MARQUEE_TOP, PRINCIPLES, TAGLINE_LINES } from './home-content';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -13,10 +14,23 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 const DESKTOP = '(min-width: 900px) and (prefers-reduced-motion: no-preference)';
 const MOBILE = '(max-width: 899px) and (prefers-reduced-motion: no-preference)';
 const ANY_MOTION = '(prefers-reduced-motion: no-preference)';
+const FINE_POINTER = '(hover: hover) and (pointer: fine)';
+const INTRO_SEEN_KEY = 'ast-home-intro-seen';
+
+/** Emil: play the intro once per browser session, not on every visit. */
+const shouldPlayIntro = () => {
+  try {
+    if (sessionStorage.getItem(INTRO_SEEN_KEY)) return false;
+    sessionStorage.setItem(INTRO_SEEN_KEY, '1');
+  } catch {
+    // storage blocked: play the intro
+  }
+  return true;
+};
 
 /** Pointer tilt for a 3D surface: rotates toward the cursor, springs back on leave. */
 const tiltTo = (event: PointerEvent<HTMLElement>, strength: number) => {
-  if (event.pointerType !== 'mouse') return;
+  if (event.pointerType !== 'mouse' || !window.matchMedia(FINE_POINTER).matches) return;
   const target = event.currentTarget;
   const rect = target.getBoundingClientRect();
   const x = (event.clientX - rect.left) / rect.width - 0.5;
@@ -25,7 +39,7 @@ const tiltTo = (event: PointerEvent<HTMLElement>, strength: number) => {
 };
 
 const tiltReset = (event: PointerEvent<HTMLElement>) => {
-  gsap.to(event.currentTarget, { rotateY: 0, rotateX: 0, duration: 0.8, ease: 'elastic.out(1, 0.5)' });
+  gsap.to(event.currentTarget, { rotateY: 0, rotateX: 0, duration: 0.6, ease: 'power3.out' });
 };
 
 const MarqueeRow = ({ words, direction }: { words: readonly string[]; direction: 'left' | 'right' }) => (
@@ -77,12 +91,12 @@ export const HomeMotion = () => {
 
       mm.add(ANY_MOTION, () => {
         // 1 · Hero intro: logo rises out of depth, tagline words flip in.
-        const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
+        const intro = gsap.timeline({ defaults: { ease: 'expo.out' }, paused: !shouldPlayIntro() });
         intro
           .from('.hm-hero__halo', { scale: 0.2, opacity: 0, duration: 2.2 })
           .from(
             '.hm-hero__logo',
-            { scale: 0.55, rotateX: 65, y: 120, opacity: 0, filter: 'blur(24px)', duration: 2 },
+            { scale: 0.55, rotateX: 65, y: 120, opacity: 0, filter: 'blur(16px)', duration: 2 },
             0.1,
           )
           .from(
@@ -91,13 +105,14 @@ export const HomeMotion = () => {
             0.9,
           )
           .from('.hm-hero__cue', { opacity: 0, y: -10, duration: 0.8 }, 1.8);
+        if (intro.paused()) intro.progress(1);
 
         gsap.to('.hm-hero__float', { y: -18, rotate: 1.5, duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
         gsap.to('.hm-hero__halo', { scale: 1.12, opacity: 0.75, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
 
         // 1b · Hero on scroll: logo tilts back, grows and dissolves; tagline lifts away.
         gsap
-          .timeline({ scrollTrigger: { trigger: '.hm-hero', start: 'top top', end: 'bottom top', scrub: 0.6 } })
+          .timeline({ scrollTrigger: { trigger: '.hm-hero', start: 'top top', end: 'bottom top', scrub: true } })
           .to('.hm-hero__stage', { rotateX: 38, scale: 1.45, yPercent: -18, opacity: 0, filter: 'blur(14px)', ease: 'none' }, 0)
           .to('.hm-hero__title', { yPercent: -120, opacity: 0, ease: 'none' }, 0)
           .to('.hm-hero__cue', { opacity: 0, ease: 'none' }, 0);
@@ -111,7 +126,7 @@ export const HomeMotion = () => {
             {
               xPercent: toLeft ? -33.333 : 0,
               ease: 'none',
-              scrollTrigger: { trigger: '.hm-marquee', start: 'top bottom', end: 'bottom top', scrub: 0.4 },
+              scrollTrigger: { trigger: '.hm-marquee', start: 'top bottom', end: 'bottom top', scrub: true },
             },
           );
         });
@@ -122,10 +137,9 @@ export const HomeMotion = () => {
             yPercent: 120,
             rotateX: -80,
             opacity: 0,
-            stagger: 0.06,
-            duration: 1,
-            ease: 'expo.out',
-            scrollTrigger: { trigger: heading, start: 'top 85%', end: 'bottom 40%', toggleActions: 'play none none reverse' },
+            stagger: 0.08,
+            ease: 'none',
+            scrollTrigger: { trigger: heading, start: 'top 95%', end: 'top 55%', scrub: true },
           });
         });
 
@@ -135,9 +149,8 @@ export const HomeMotion = () => {
           z: -300,
           opacity: 0,
           stagger: 0.12,
-          duration: 1.3,
-          ease: 'back.out(1.4)',
-          scrollTrigger: { trigger: '.hm-principles__grid', start: 'top 80%', end: 'bottom 60%', toggleActions: 'play none none reverse' },
+          ease: 'none',
+          scrollTrigger: { trigger: '.hm-principles__grid', start: 'top 95%', end: 'center 60%', scrub: true },
         });
 
         // 5 · Chain diagram: clip-path wipe.
@@ -147,7 +160,7 @@ export const HomeMotion = () => {
           {
             clipPath: 'inset(0 0% 0 0 round 28px)',
             ease: 'none',
-            scrollTrigger: { trigger: '.hm-chain', start: 'top 75%', end: 'center 55%', scrub: 0.5 },
+            scrollTrigger: { trigger: '.hm-chain', start: 'top 75%', end: 'center 55%', scrub: true },
           },
         );
 
@@ -161,16 +174,14 @@ export const HomeMotion = () => {
             filter: 'blur(0px)',
             letterSpacing: '-0.02em',
             ease: 'none',
-            scrollTrigger: { trigger: '.hm-close', start: 'top 85%', end: 'center 55%', scrub: 0.6 },
+            scrollTrigger: { trigger: '.hm-close', start: 'top 85%', end: 'center 55%', scrub: true },
           },
         );
         gsap.from('.hm-close__cta', {
-          scale: 0.4,
+          scale: 0.9,
           opacity: 0,
-          rotate: -8,
-          duration: 1,
-          ease: 'elastic.out(1, 0.55)',
-          scrollTrigger: { trigger: '.hm-close__cta', start: 'top 92%', end: 'bottom 60%', toggleActions: 'play none none reverse' },
+          ease: 'none',
+          scrollTrigger: { trigger: '.hm-close__cta', start: 'top 100%', end: 'top 75%', scrub: true },
         });
       });
 
@@ -187,7 +198,7 @@ export const HomeMotion = () => {
             trigger: '.hm-steps',
             start: 'top top',
             end: () => `+=${distance()}`,
-            scrub: 0.8,
+            scrub: true,
             pin: true,
             invalidateOnRefresh: true,
           },
@@ -232,9 +243,8 @@ export const HomeMotion = () => {
             y: 80,
             opacity: 0,
             transformOrigin: '50% 0%',
-            duration: 1.1,
-            ease: 'expo.out',
-            scrollTrigger: { trigger: card, start: 'top 88%', end: 'bottom 60%', toggleActions: 'play none none reverse' },
+            ease: 'none',
+            scrollTrigger: { trigger: card, start: 'top 100%', end: 'top 65%', scrub: true },
           });
         });
       });
@@ -246,9 +256,11 @@ export const HomeMotion = () => {
 
   const splitHeading = (text: string) =>
     text.split(' ').map((word, index) => (
-      <span key={`${word}-${index}`} className="hm-hword-mask">
-        <span className="hm-hword">{word}</span>{' '}
-      </span>
+      <Fragment key={`${word}-${index}`}>
+        <span className="hm-hword-mask">
+          <span className="hm-hword">{word}</span>
+        </span>{' '}
+      </Fragment>
     ));
 
   return (
@@ -271,9 +283,11 @@ export const HomeMotion = () => {
           {TAGLINE_LINES.map((line) => (
             <span key={line} className="hm-line">
               {line.split(' ').map((word, index) => (
-                <span key={`${word}-${index}`} className="hm-word-mask">
-                  <span className="hm-word">{word}</span>{' '}
-                </span>
+                <Fragment key={`${word}-${index}`}>
+                  <span className="hm-word-mask">
+                    <span className="hm-word">{word}</span>
+                  </span>{' '}
+                </Fragment>
               ))}
             </span>
           ))}
@@ -331,7 +345,9 @@ export const HomeMotion = () => {
       <section className="hm-chain">
         <h2 className="hm-heading">{splitHeading('NodeChain remembers every move.')}</h2>
         <div className="hm-chain__frame">
-          <ChainDiagram />
+          <Reveal as="div">
+            <ChainDiagram />
+          </Reveal>
         </div>
       </section>
 

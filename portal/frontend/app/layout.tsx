@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Sora, IBM_Plex_Mono } from 'next/font/google';
 import '../styles/globals.css';
 import '../styles/theme.css';
+import '../styles/home-motion.css';
 import { AppHeader } from '../components/layout/app-header';
 import { AppFooter } from '../components/layout/app-footer';
 import { GlobalBackground } from '../components/layout/global-background';

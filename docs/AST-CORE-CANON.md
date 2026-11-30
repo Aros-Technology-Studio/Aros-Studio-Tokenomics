@@ -385,12 +385,12 @@ below do not alter any invariant, formula, or hard prohibition above.
   rollback (§4.3), ArosCoin as an internal process and payment unit that is
   not sold (§VII, I8), and AFC per the 2026-09-22 ruling above.
 
-- **2026-11-30** — `portal/frontend-v2` added as a parallel **UI preview**
-  for product-owner review (spec: `docs/portal/V2-UI-PREVIEW-SPEC.md`).
-  Presentation only: fixture data, no BFF or Core calls, no mint, not
-  deployed; `portal/frontend` remains the live edge UI. No change to
-  admission, PoT, attestation, idempotency, OCR, auth, invariants,
-  formulas or prohibitions.
+- **2026-11-30** — `portal/frontend` home page motion redesign
+  (spec: `docs/portal/HOME-MOTION-SPEC.md`): big Aros mark hero and
+  scroll-linked 3D motion. Presentation only; copy restates §I, §III, §4.1
+  and §4.2 and adds no new claims. No change to admission, PoT, attestation,
+  idempotency, OCR, auth, invariants, formulas or prohibitions. The parallel
+  `portal/frontend-v2` preview was rejected by the owner and removed.
 
 ---
 
