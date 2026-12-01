@@ -23,7 +23,13 @@
   html { background: transparent; }
   html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   button { font: inherit; }
-  #field { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; display: block; }
+  /* the animation runs in a dark card in the centre; text sits left and right of it on the light page */
+  :root { --sw: min(46vw, 600px); --sh: min(calc(100vh - 220px), 470px); }
+  #field { position: fixed; left: 50%; top: calc(50% - 14px); transform: translate(-50%, -50%); width: var(--sw); height: var(--sh); z-index: 0; display: none;
+    border-radius: 22px; background: radial-gradient(120% 90% at 50% 40%, #101016 0%, #050506 70%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 0 0 1px rgba(20,20,24,.08), 0 30px 70px -24px rgba(10,10,20,.45); }
+  body.running #field { display: block; }
+  @media (max-width: 860px) { :root { --sw: calc(100vw - 32px); --sh: 42vh; } #field { top: calc(64px + var(--sh) / 2); } }
 
   /* ---------- top bar ---------- */
   .bar {
@@ -70,7 +76,7 @@
   /* ---------- story ---------- */
   .story { position: fixed; inset: 0; z-index: 1; pointer-events: none; display: none; }
   .story.on { display: block; }
-  .story section { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; padding: 70px 5vw 112px; opacity: 0; transform: translateY(10px); transition: opacity 420ms ease-out, transform 420ms ease-out; }
+  .story section { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) var(--sw) minmax(0, 1fr); column-gap: 32px; align-items: center; text-align: left; padding: 64px 3.5vw 112px; opacity: 0; transform: translateY(10px); transition: opacity 420ms ease-out, transform 420ms ease-out; }
   .story section.on { opacity: 1; transform: none; }
   .story section:not(.on) .panel { pointer-events: none; }
   .controls { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); z-index: 11; display: flex; align-items: center; gap: 8px; padding: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 0 0 1px var(--line); }
@@ -83,9 +89,13 @@
   .rail { pointer-events: auto !important; }
   .rail i { cursor: pointer; height: 4px !important; }
   @media (max-width: 860px) { .hint { display: none; } .controls { bottom: 34px; } }
-  .panel { pointer-events: auto; width: min(760px, 100%); }
+  .panel { pointer-events: auto; width: 100%; }
+  .panel.top { grid-column: 1; justify-self: end; max-width: 340px; }
+  .panel.bottom { grid-column: 3; justify-self: start; max-width: 360px; }
   .panel.top h2, .panel.top h3 { margin-bottom: 0; }
-  .panel.bottom p { max-width: 680px; margin: 0 auto; }
+  .story h2 { font-size: clamp(24px, 2.5vw, 38px) !important; }
+  .story h3 { font-size: clamp(22px, 2.1vw, 32px) !important; }
+  .story p { font-size: 14px !important; }
   .flowline { margin-top: 8px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; color: var(--ink-3); letter-spacing: .02em; }
   .flowline b { color: var(--ink); font-weight: 500; }
   .kicker { display: inline-flex; align-items: center; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
@@ -101,12 +111,13 @@
   .src { margin-top: 10px; font-size: 11px; color: var(--ink-3); }
   .src a { color: var(--ink-3); text-decoration: underline; text-underline-offset: 2px; }
 
-  .result .panel { width: min(760px, 100%); }
   .compare .row { justify-items: start; }
   /* text that sits over the animation gets a milky glass plate so it stays readable */
-  .panel.bottom { padding: 14px 18px; border-radius: 16px; background: rgba(255,255,255,.62); backdrop-filter: blur(12px) saturate(130%); -webkit-backdrop-filter: blur(12px) saturate(130%); box-shadow: 0 0 0 1px rgba(20,20,24,.06); }
-  .compare .row b { font-size: clamp(16px, 1.6vw, 22px) !important; }
-  .result .compare { margin-top: 6px; gap: 8px; } .result .actions { margin-top: 14px; justify-content: center; } .story .footnote { margin-top: 12px; }
+  .compare .row b { font-size: 16px !important; line-height: 1.3; }
+  .result .compare .row { grid-template-columns: 1fr; gap: 2px; }
+  .result .panel.bottom { max-height: calc(var(--sh) + 40px); overflow: auto; }
+  .story .footnote { font-size: 10px !important; line-height: 1.45; }
+  .result .compare { margin-top: 6px; gap: 8px; } .result .actions { margin-top: 14px; } .story .footnote { margin-top: 12px; }
   @media (max-width: 860px) { .result .panel { width: 100%; } }
   .compare { margin-top: 28px; display: grid; gap: 14px; }
   .compare .row { display: grid; grid-template-columns: 110px 1fr; gap: 16px; align-items: center; }
@@ -115,11 +126,12 @@
   .compare .row.t b { color: var(--today); }
   .compare .row.a b { color: var(--afc); }
   .compare .note { font-size: 12px; color: var(--ink-3); line-height: 1.5; max-width: 760px; }
-  .setup { margin: 16px auto 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: flex-end; max-width: 760px; }
+  .setup { margin: 14px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .setup .btn { grid-column: 1 / -1; justify-content: center; }
   .setup label { display: grid; gap: 4px; text-align: left; }
   .setup label span { font-size: 10px; font-family: 'IBM Plex Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
   .setup input, .setup select { font: inherit; font-size: 13px; height: 36px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255,255,255,.75); color: var(--ink); }
-  .setup input[type=number] { width: 140px; } .setup input[type=text] { width: 150px; }
+  .setup input, .setup select { width: 100%; min-width: 0; box-sizing: border-box; }
   .setup input:focus, .setup select:focus { outline: 2px solid var(--afc); outline-offset: 1px; }
   .setup .btn { height: 36px; padding: 0 16px; font-size: 13px; }
   .result .actions { margin-top: 30px; display: flex; gap: 10px; flex-wrap: wrap; }
@@ -131,7 +143,8 @@
   .story .footnote { margin-top: 26px; font-size: 11px; color: var(--ink-3); max-width: 760px; line-height: 1.5; }
 
   @media (max-width: 860px) {
-    .story section { padding: 64px 5vw 104px; }
+    .story section { display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; padding: calc(80px + var(--sh)) 16px 104px; overflow: auto; }
+    .panel.top, .panel.bottom { max-width: none; justify-self: auto; }
     .panel { width: 100%; }
   }
   /* ---------- scenario rail: perspective cards, one panorama across all of them ---------- */
@@ -213,7 +226,7 @@ const UI_KA = {
   'Twelve institutional processes. Watch each run today, then through the AFC process, managed by LacMusa.': 'თორმეტი ინსტიტუციური პროცესი. ნახეთ, როგორ მიმდინარეობს თითოეული დღეს და როგორ — AFC პროცესით, რომელსაც LacMusa მართავს.',
   '← All topics': '← ყველა თემა',
   'Run scenario →': 'სცენარის გაშვება →',
-  'Click, scroll or ← → to step · Space to pause': 'დააწკაპუნეთ, გადაახვიეთ ან ← → ნაბიჯისთვის · Space — პაუზა',
+  'Click, scroll or ← → to step · Space to pause': '← → ნაბიჯი · Space — პაუზა',
   'Today': 'დღეს',
   'step': 'ნაბიჯი', 'of': '-დან',
   'AFC process': 'AFC პროცესი',
@@ -802,13 +815,13 @@ if (LANG === 'ka') document.documentElement.lang = 'ka';
       ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = color; ctx.font = `${weight} ${size}px Inter, system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(text, x, y + dy); ctx.restore();
     };
-    const BLUE = '#3758d6', GOLD = '#b88a12', DIM = 'rgba(20,20,24,0.16)';
+    const BLUE = '#8fb0ff', GOLD = '#f5c96a', DIM = 'rgba(255,255,255,0.16)';
     // hierarchy: LacMusa → tier 1 → tier 2, no seams between levels
     const aiOn = ph >= 2;
     T1.forEach((t, i) => {
       const p1 = orbitPt(t);
       line(SYS.core, p1, aiOn ? BLUE : DIM, aiOn ? 1.6 : 1, 1);
-      [T2[i * 2], T2[i * 2 + 1]].forEach((t2) => line(p1, orbitPt(t2), aiOn ? 'rgba(55,88,214,0.7)' : DIM, 1, 1));
+      [T2[i * 2], T2[i * 2 + 1]].forEach((t2) => line(p1, orbitPt(t2), aiOn ? 'rgba(143,176,255,0.7)' : DIM, 1, 1));
     });
     // routes between parts of the system
     const on = (cond, color) => (cond ? color : DIM);
@@ -820,14 +833,14 @@ if (LANG === 'ka') document.documentElement.lang = 'ka';
     line(SYS.core, SYS.right, on(ph >= 6, BLUE), 1, 0.7, [3, 6]);
     // labels
     const L = sc.labelsSys;
-    label(SYS.inst, L.inst, ph >= 1 ? BLUE : 'rgba(20,20,24,0.6)', 0.2 * scale);
-    label(SYS.core, 'LacMusa', '#141418', -0.24 * scale, 13, 600);
-    label(SYS.core, tr('AI agents · one hierarchy'), 'rgba(20,20,24,0.5)', 0.62 * scale, 11, 400);
-    label(SYS.left, L.left, ph >= 3 ? BLUE : 'rgba(20,20,24,0.6)', 0.25 * scale);
-    label(SYS.right, L.right, ph >= 6 ? (sc.dstKind === 'crypto' ? GOLD : BLUE) : 'rgba(20,20,24,0.6)', 0.25 * scale);
+    label(SYS.inst, L.inst, ph >= 1 ? BLUE : 'rgba(244,244,245,0.6)', 0.2 * scale);
+    label(SYS.core, 'LacMusa', '#ffffff', -0.24 * scale, 13, 600);
+    label(SYS.core, tr('AI agents · one hierarchy'), 'rgba(244,244,245,0.5)', 0.62 * scale, 11, 400);
+    label(SYS.left, L.left, ph >= 3 ? BLUE : 'rgba(244,244,245,0.6)', 0.25 * scale);
+    label(SYS.right, L.right, ph >= 6 ? (sc.dstKind === 'crypto' ? GOLD : BLUE) : 'rgba(244,244,245,0.6)', 0.25 * scale);
     label(SYS.chain, 'NodeChain · AST', GOLD, -0.2 * scale, 12, 600);
-    if (ph >= 5) label(SYS.chain, tr('immutable record · ArosCoin issued'), 'rgba(184,134,18,0.75)', 0.2 * scale, 11, 400);
-    label(SYS.recv, L.recv, ph >= 6 ? GOLD : 'rgba(20,20,24,0.6)', 0.2 * scale);
+    if (ph >= 5) label(SYS.chain, tr('immutable record · ArosCoin issued'), 'rgba(245,201,106,0.75)', 0.2 * scale, 11, 400);
+    label(SYS.recv, L.recv, ph >= 6 ? GOLD : 'rgba(244,244,245,0.6)', 0.2 * scale);
     // the transaction as a comet along the active route
     const route = COMET[ph] && COMET[ph]();
     if (route) {
@@ -845,19 +858,19 @@ if (LANG === 'ka') document.documentElement.lang = 'ka';
     if (ph === 2 && !reduced) {
       const t = (time * 0.6) % 1;
       const [x, y] = P2(SYS.core);
-      ctx.save(); ctx.strokeStyle = `rgba(55,88,214,${1 - t})`; ctx.lineWidth = 2;
+      ctx.save(); ctx.strokeStyle = `rgba(143,176,255,${1 - t})`; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(x, y, (0.16 + t * 0.45) * scale, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
     }
   };
 
-  const COLORS = { base: [34, 36, 48], dim: [150, 152, 162], today: [217, 115, 26], afc: [55, 88, 214], gold: [184, 134, 18] };
+  const COLORS = { base: [230, 232, 245], dim: [120, 122, 135], today: [255, 179, 107], afc: [143, 176, 255], gold: [245, 201, 106] };
   let mouse = { x: -9999, y: -9999 }, time = 0, last = performance.now();
   let current = 0, from = 0;
   let visible = false;
 
-  const resize = () => { dpr = Math.min(devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight; canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  const resize = () => { dpr = Math.min(devicePixelRatio || 1, 2); const r = canvas.getBoundingClientRect(); w = Math.max(10, r.width || innerWidth); h = Math.max(10, r.height || innerHeight); canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
   addEventListener('resize', resize);
-  addEventListener('pointermove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
+  addEventListener('pointermove', (e) => { const r = canvas.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
 
   const frame = (now) => {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
@@ -866,10 +879,9 @@ if (LANG === 'ka') document.documentElement.lang = 'ka';
     ctx.clearRect(0, 0, w, h);
     if (visible && scenes.length) {
       const sc = scenes[current];
-      const narrow = w < 860;
-      const isResult = sc.id === 'result';
-      const cx = w * 0.5, cy = h * (isResult ? 0.37 : 0.43);
-      const scale = (sc.sys ? Math.min(narrow ? w * 0.3 : w * 0.2, h * 0.175) : Math.min(narrow ? w * 0.36 : w * 0.25, h * 0.2)) * (isResult ? 0.62 : 1);
+        const isResult = sc.id === 'result';
+      const cx = w * 0.5, cy = h * 0.5;
+      const scale = (sc.sys ? Math.min(w * 0.3, h * 0.42) : Math.min(w * 0.36, h * 0.44)) * (isResult ? 0.92 : 1);
       const spin = reduced ? 0 : (sc.glyph === 'globe' ? time * 0.3 : Math.sin(time * 0.7) * 0.55);
       const cosY = Math.cos(spin), sinY = Math.sin(spin);
       for (let i = 0; i < N; i++) {
@@ -910,7 +922,7 @@ if (LANG === 'ka') document.documentElement.lang = 'ka';
         const [r, g, b] = COLORS[col] || COLORS.base;
         const flick = p.role === 'amb' ? 0.6 + 0.4 * Math.sin(time * 2 + p.flow * 10) : 1;
         const strong = p.role !== 'amb';
-        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalCompositeOperation = p.role === 'glyph' ? 'lighter' : 'source-over';
         // glyph dots: one even, saturated tone; the contour reads through density, not glow
         const isG = p.role === 'glyph';
         const edgeK = isG ? (p.edge === 0 ? 0.72 : 0.9) : 1;
@@ -924,7 +936,7 @@ if (LANG === 'ka') document.documentElement.lang = 'ka';
       if (sc.glyphTone === 'gold' && sc.bus) {
         const t = (time * 0.6) % 1;
         const y = lerp(BUS_Y, CHAIN[1] + 0.3, ease(t));
-        ctx.fillStyle = `rgba(184,134,18,${1 - t})`;
+        ctx.fillStyle = `rgba(245,201,106,${1 - t})`;
         ctx.beginPath(); ctx.arc(cx, cy + y * scale, 4, 0, Math.PI * 2); ctx.fill();
       }
     }
@@ -948,23 +960,23 @@ if (LANG === 'ka') document.documentElement.lang = 'ka';
       // Today: the road, travelled part bright
       const pts = sc.path, n = pts.length;
       const cut = Math.max(1, Math.round(sc.litUntil * (n - 1)));
-      line(pts, 'rgba(20,20,24,0.16)', 1.2, a);
-      if (sc.active >= 0) line(pts.slice(0, cut + 1), '#d9731a', 2.4, a);
+      line(pts, 'rgba(255,255,255,0.16)', 1.2, a);
+      if (sc.active >= 0) line(pts.slice(0, cut + 1), '#ffb36b', 2.4, a);
     } else {
       const nodes = sc.nodes;
       // each institution connects up to the AFC bus; the bus connects up to NodeChain
-      nodes.forEach((nd, i) => line([[nd[0], nd[1] - 0.09], [nd[0], BUS_Y]], i <= sc.active ? '#3758d6' : 'rgba(55,88,214,0.45)', 2, a));
-      line([[nodes[0][0] - 0.15, BUS_Y], [nodes[nodes.length - 1][0] + 0.15, BUS_Y]], '#3758d6', 3, a);
-      line([[0, BUS_Y], [0, CHAIN[1] + 0.2]], 'rgba(184,134,18,0.85)', 2, a, [4, 5]);
-      label([nodes[0][0] - 0.15, BUS_Y], 'AFC', '#3758d6', -14, 'left');
-      label([0, CHAIN[1] - 0.22], 'NodeChain · AST', '#b88a12', -6);
+      nodes.forEach((nd, i) => line([[nd[0], nd[1] - 0.09], [nd[0], BUS_Y]], i <= sc.active ? '#8fb0ff' : 'rgba(143,176,255,0.45)', 2, a));
+      line([[nodes[0][0] - 0.15, BUS_Y], [nodes[nodes.length - 1][0] + 0.15, BUS_Y]], '#8fb0ff', 3, a);
+      line([[0, BUS_Y], [0, CHAIN[1] + 0.2]], 'rgba(245,201,106,0.85)', 2, a, [4, 5]);
+      label([nodes[0][0] - 0.15, BUS_Y], 'AFC', '#8fb0ff', -14, 'left');
+      label([0, CHAIN[1] - 0.22], 'NodeChain · AST', '#f5c96a', -6);
     }
     (sc.labels || []).forEach((t, i) => {
       const nd = sc.nodes[i]; if (!nd) return;
       const active = i === sc.active, many = sc.labels.length > 6, near = !many || sc.active < 0;
       const dy = (nd[1] > 0.3 || sc.bus ? 0.2 : -0.2) * scale * 1;
-      if (many && !near && !active) { label(nd, String(i + 1), 'rgba(20,20,24,0.45)', dy); return; }
-      label(nd, t, active ? (sc.bus ? '#3758d6' : '#d9731a') : 'rgba(20,20,24,0.55)', dy);
+      if (many && !near && !active) { label(nd, String(i + 1), 'rgba(244,244,245,0.45)', dy); return; }
+      label(nd, t, active ? (sc.bus ? '#8fb0ff' : '#ffb36b') : 'rgba(244,244,245,0.55)', dy);
     });
   };
 
@@ -1159,14 +1171,14 @@ if (LANG === 'ka') document.documentElement.lang = 'ka';
     story.querySelectorAll('[data-act=topics]').forEach((b) => b.addEventListener('click', close));
 
     rail.innerHTML = scenes.map((s) => `<i class="${s.id.startsWith('t') ? 'today' : s.id.startsWith('a') || s.id === 'switch' ? 'afc' : 'neutral'}"></i>`).join('');
-    topics.style.display = 'none'; story.classList.add('on'); rail.hidden = false; back.hidden = false;
+    topics.style.display = 'none'; story.classList.add('on'); document.body.classList.add('running'); resize(); rail.hidden = false; back.hidden = false;
     document.getElementById('controls').hidden = false; document.getElementById('hint').hidden = false; document.body.style.overflow = 'hidden';
     visible = true;
     current = -1; playing = true; goScene(0);
   };
 
   const close = () => {
-    clearTimeout(timer); story.classList.remove('on'); story.innerHTML = ''; topics.style.display = ''; rail.hidden = true; back.hidden = true; visible = false;
+    clearTimeout(timer); document.body.classList.remove('running'); story.classList.remove('on'); story.innerHTML = ''; topics.style.display = ''; rail.hidden = true; back.hidden = true; visible = false;
     document.getElementById('controls').hidden = true; document.getElementById('hint').hidden = true; document.body.style.overflow = '';
     scrollTo({ top: 0 }); requestAnimationFrame(layoutRail);
   };
