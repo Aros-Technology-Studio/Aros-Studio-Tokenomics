@@ -25,6 +25,12 @@ EXCLUDES=(
   --exclude=rules.md
   --exclude=AST_RULES.yaml
   --exclude-dir=rules
+  # Settlement Simulator (portal edge, illustrative model) names LacMusa and the
+  # anchors to show the AFC process. Product-owner ruling 2026-12-01: the firewall
+  # does not apply to the simulator spec, its source or its built embed.
+  --exclude=SETTLEMENT-SIMULATOR.md
+  --exclude-dir=simulator-source
+  --exclude=settlement-simulator.html
 )
 
 # Case-sensitive: "ALB" matches only the literal epoch acronym, never words like "totalBurned".
