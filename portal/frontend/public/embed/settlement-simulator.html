@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Settlement Simulator</title>
 <style>
-  :root { --bg: #050506; --ink: #f4f4f5; --ink-2: rgba(244,244,245,.62); --ink-3: rgba(244,244,245,.38); --line: rgba(255,255,255,.1); --afc: #8fb0ff; }
+  :root { --bg: #eceae6; --ink: #141418; --ink-2: rgba(20,20,24,.62); --ink-3: rgba(20,20,24,.4); --line: rgba(20,20,24,.1); --afc: #3758d6; }
   * { box-sizing: border-box; }
   html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--ink); font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   .page { min-height: 100vh; display: grid; place-items: center; padding: 48px 16px; }
-  .win { width: min(1240px, 100%); height: min(760px, 84vh); display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: #000;
-    box-shadow: 0 0 0 1px var(--line), 0 40px 120px -30px rgba(143,176,255,.25); transition: width 420ms cubic-bezier(.2,.8,.2,1), height 420ms cubic-bezier(.2,.8,.2,1), border-radius 420ms; }
+  .win { width: min(1240px, 100%); height: min(760px, 84vh); display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: rgba(255,255,255,.55); backdrop-filter: blur(24px) saturate(140%); -webkit-backdrop-filter: blur(24px) saturate(140%);
+    box-shadow: 0 0 0 1px rgba(255,255,255,.7), 0 0 0 2px var(--line), 0 40px 100px -40px rgba(20,24,40,.35); transition: width 420ms cubic-bezier(.2,.8,.2,1), height 420ms cubic-bezier(.2,.8,.2,1), border-radius 420ms; }
   .win.small { width: min(940px, 100%); height: min(580px, 70vh); }
   .win.full { position: fixed; inset: 0; width: 100vw; height: 100vh; border-radius: 0; z-index: 50; }
-  .chrome { flex: none; height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 12px 0 16px; border-bottom: 1px solid var(--line); background: #0b0b0e; }
-  .chrome .dots { display: flex; gap: 6px; } .chrome .dots i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.14); }
+  .chrome { flex: none; height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 12px 0 16px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.6); }
+  .chrome .dots { display: flex; gap: 6px; } .chrome .dots i { width: 10px; height: 10px; border-radius: 50%; background: rgba(20,20,24,.14); }
   .chrome .name { flex: 1; font-size: 12px; color: var(--ink-2); letter-spacing: .02em; }
   .chrome button { all: unset; cursor: pointer; display: grid; place-items: center; width: 30px; height: 28px; border-radius: 8px; color: var(--ink-2); transition: background-color 150ms, color 150ms; }
-  .chrome button:hover { background: rgba(255,255,255,.07); color: var(--ink); }
+  .chrome button:hover { background: rgba(20,20,24,.06); color: var(--ink); }
   .chrome button:focus-visible { outline: 2px solid var(--afc); }
   .chrome button[aria-pressed="true"] { color: var(--afc); }
   /* embedded in the portal page: no page padding, the parent iframe takes the window's height */
@@ -25,7 +25,7 @@
   html.embed .page { min-height: 0; padding: 0; display: block; }
   html.embed .win { width: 100%; height: 760px; margin: 0 auto; }
   html.embed .win.small { width: min(940px, 100%); height: 580px; }
-  iframe { flex: 1; width: 100%; border: 0; display: block; background: #050506; }
+  iframe { flex: 1; width: 100%; border: 0; display: block; background: transparent; }
 </style>
 </head>
 <body>
@@ -50,17 +50,18 @@
 &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap&quot; rel=&quot;stylesheet&quot; /&gt;
 &lt;style&gt;
   :root {
-    --bg: #050506;
-    --ink: #f4f4f5;
-    --ink-2: rgba(244, 244, 245, 0.62);
-    --ink-3: rgba(244, 244, 245, 0.38);
-    --line: rgba(255, 255, 255, 0.09);
-    --today: #ffb36b;
-    --afc: #8fb0ff;
-    --gold: #f5c96a;
+    --bg: rgba(250, 250, 247, 0.62);
+    --ink: #141418;
+    --ink-2: rgba(20, 20, 24, 0.66);
+    --ink-3: rgba(20, 20, 24, 0.44);
+    --line: rgba(20, 20, 24, 0.1);
+    --today: #d9731a;
+    --afc: #3758d6;
+    --gold: #b88a12;
   }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
+  html { background: transparent; }
   html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   button { font: inherit; }
   #field { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; display: block; }
@@ -70,7 +71,7 @@
     position: fixed; top: 0; left: 0; right: 0; z-index: 10;
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
     padding: 18px 5vw;
-    background: linear-gradient(var(--bg) 40%, rgba(5, 5, 6, 0));
+    background: transparent;
   }
   .bar .title { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
   .bar .title span { color: var(--ink-3); font-weight: 400; }
@@ -79,24 +80,24 @@
     padding: 8px 14px; border-radius: 999px; box-shadow: 0 0 0 1px var(--line);
     transition: color 150ms ease, background-color 150ms ease;
   }
-  .bar button:hover { color: var(--ink); background: rgba(255, 255, 255, 0.05); }
+  .bar button:hover { color: var(--ink); background: rgba(20, 20, 24, 0.05); }
   .bar button:focus-visible { outline: 2px solid var(--afc); outline-offset: 2px; }
 
   /* ---------- rail: where am I in the story ---------- */
   .rail { position: fixed; left: 5vw; right: 5vw; bottom: 22px; z-index: 10; display: flex; gap: 4px; pointer-events: none; }
-  .rail i { flex: 1; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, 0.1); transition: background-color 300ms ease; }
+  .rail i { flex: 1; height: 3px; border-radius: 3px; background: rgba(20, 20, 24, 0.1); transition: background-color 300ms ease; }
   .rail i.today.on { background: var(--today); }
   .rail i.afc.on { background: var(--afc); }
   .rail i.neutral.on { background: var(--ink-2); }
 
   /* ---------- topic picker ---------- */
-  .topics { position: relative; z-index: 2; min-height: 100vh; padding: 120px 5vw 80px; background: radial-gradient(60vw 50vh at 70% 30%, rgba(143, 176, 255, 0.08), transparent 70%), var(--bg); }
+  .topics { position: relative; z-index: 2; min-height: 100vh; padding: 120px 5vw 80px; background: transparent; }
   .topics h1 { margin: 0 0 10px; font-size: clamp(36px, 5vw, 68px); font-weight: 500; letter-spacing: -0.04em; line-height: 1; }
   .topics p.lead { margin: 0 0 40px; max-width: 560px; color: var(--ink-2); font-size: 16px; line-height: 1.55; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
   .card {
     all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 10px;
-    min-height: 168px; padding: 18px; border-radius: 16px; background: rgba(255, 255, 255, 0.03);
+    min-height: 168px; padding: 18px; border-radius: 16px; background: rgba(255, 255, 255, 0.5);
     box-shadow: 0 0 0 1px var(--line); transition: box-shadow 200ms ease, transform 200ms ease, background-color 200ms ease;
   }
   .card:hover { box-shadow: 0 0 0 1px rgba(143, 176, 255, 0.5); background: rgba(143, 176, 255, 0.05); transform: translateY(-2px); }
@@ -110,12 +111,12 @@
   /* ---------- story ---------- */
   .story { position: fixed; inset: 0; z-index: 1; pointer-events: none; display: none; }
   .story.on { display: block; }
-  .story section { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 5vw; opacity: 0; transform: translateY(10px); transition: opacity 420ms ease-out, transform 420ms ease-out; }
+  .story section { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; padding: 70px 5vw 112px; opacity: 0; transform: translateY(10px); transition: opacity 420ms ease-out, transform 420ms ease-out; }
   .story section.on { opacity: 1; transform: none; }
   .story section:not(.on) .panel { pointer-events: none; }
-  .controls { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); z-index: 11; display: flex; align-items: center; gap: 8px; padding: 6px; border-radius: 999px; background: rgba(20, 20, 24, 0.8); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 0 0 1px var(--line); }
+  .controls { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); z-index: 11; display: flex; align-items: center; gap: 8px; padding: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 0 0 1px var(--line); }
   .controls button { all: unset; cursor: pointer; display: grid; place-items: center; min-width: 40px; height: 40px; padding: 0 12px; border-radius: 999px; color: var(--ink); font-size: 13px; transition: background-color 150ms ease, transform 150ms ease-out; }
-  .controls button:hover { background: rgba(255, 255, 255, 0.08); }
+  .controls button:hover { background: rgba(20, 20, 24, 0.06); }
   .controls button:active { transform: scale(0.95); }
   .controls button:focus-visible { outline: 2px solid var(--afc); outline-offset: 2px; }
   .controls .count { font-family: &#x27;IBM Plex Mono&#x27;, monospace; font-size: 12px; color: var(--ink-3); padding: 0 8px; font-variant-numeric: tabular-nums; }
@@ -123,7 +124,11 @@
   .rail { pointer-events: auto !important; }
   .rail i { cursor: pointer; height: 4px !important; }
   @media (max-width: 860px) { .hint { display: none; } .controls { bottom: 34px; } }
-  .panel { width: min(420px, 38vw); pointer-events: auto; }
+  .panel { pointer-events: auto; width: min(760px, 100%); }
+  .panel.top h2, .panel.top h3 { margin-bottom: 0; }
+  .panel.bottom p { max-width: 680px; margin: 0 auto; }
+  .flowline { margin-top: 8px; font-size: 12px; font-family: &#x27;IBM Plex Mono&#x27;, monospace; color: var(--ink-3); letter-spacing: .02em; }
+  .flowline b { color: var(--ink); font-weight: 500; }
   .kicker { display: inline-flex; align-items: center; gap: 8px; font-family: &#x27;IBM Plex Mono&#x27;, monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
   .kicker b { font-weight: 500; }
   .kicker .dot { width: 7px; height: 7px; border-radius: 50%; }
@@ -132,12 +137,17 @@
   .story h2 { margin: 12px 0 12px; font-size: clamp(28px, 3.2vw, 46px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.06; text-wrap: balance; }
   .story h3 { margin: 12px 0 10px; font-size: clamp(24px, 2.6vw, 36px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; }
   .story p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
-  .chip { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 7px 12px; border-radius: 999px; font-size: 12px; font-family: &#x27;IBM Plex Mono&#x27;, monospace; box-shadow: 0 0 0 1px var(--line); color: var(--ink); background: rgba(255, 255, 255, 0.03); }
+  .chip { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 7px 12px; border-radius: 999px; font-size: 12px; font-family: &#x27;IBM Plex Mono&#x27;, monospace; box-shadow: 0 0 0 1px var(--line); color: var(--ink); background: rgba(255, 255, 255, 0.5); }
   .chip small { color: var(--ink-3); font-size: 11px; }
   .src { margin-top: 10px; font-size: 11px; color: var(--ink-3); }
   .src a { color: var(--ink-3); text-decoration: underline; text-underline-offset: 2px; }
 
-  .result .panel { width: min(560px, 46vw); }
+  .result .panel { width: min(760px, 100%); }
+  .compare .row { justify-items: start; }
+  /* text that sits over the animation gets a milky glass plate so it stays readable */
+  .panel.bottom { padding: 14px 18px; border-radius: 16px; background: rgba(255,255,255,.62); backdrop-filter: blur(12px) saturate(130%); -webkit-backdrop-filter: blur(12px) saturate(130%); box-shadow: 0 0 0 1px rgba(20,20,24,.06); }
+  .compare .row b { font-size: clamp(16px, 1.6vw, 22px) !important; }
+  .result .compare { margin-top: 6px; gap: 8px; } .result .actions { margin-top: 14px; justify-content: center; } .story .footnote { margin-top: 12px; }
   @media (max-width: 860px) { .result .panel { width: 100%; } }
   .compare { margin-top: 28px; display: grid; gap: 14px; }
   .compare .row { display: grid; grid-template-columns: 110px 1fr; gap: 16px; align-items: center; }
@@ -146,17 +156,24 @@
   .compare .row.t b { color: var(--today); }
   .compare .row.a b { color: var(--afc); }
   .compare .note { font-size: 12px; color: var(--ink-3); line-height: 1.5; max-width: 760px; }
+  .setup { margin: 16px auto 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: flex-end; max-width: 760px; }
+  .setup label { display: grid; gap: 4px; text-align: left; }
+  .setup label span { font-size: 10px; font-family: &#x27;IBM Plex Mono&#x27;, monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .setup input, .setup select { font: inherit; font-size: 13px; height: 36px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255,255,255,.75); color: var(--ink); }
+  .setup input[type=number] { width: 140px; } .setup input[type=text] { width: 150px; }
+  .setup input:focus, .setup select:focus { outline: 2px solid var(--afc); outline-offset: 1px; }
+  .setup .btn { height: 36px; padding: 0 16px; font-size: 13px; }
   .result .actions { margin-top: 30px; display: flex; gap: 10px; flex-wrap: wrap; }
   .btn { all: unset; cursor: pointer; display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 999px; font-size: 14px; font-weight: 500; transition: transform 150ms ease-out, background-color 150ms ease; }
   .btn:active { transform: scale(0.97); }
-  .btn.light { background: var(--ink); color: #0a0a0a; }
-  .btn.ghost { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2); color: var(--ink); }
+  .btn.light { background: var(--ink); color: #fff; }
+  .btn.ghost { box-shadow: 0 0 0 1px rgba(20, 20, 24, 0.2); color: var(--ink); }
   .btn:focus-visible { outline: 2px solid var(--afc); outline-offset: 3px; }
   .story .footnote { margin-top: 26px; font-size: 11px; color: var(--ink-3); max-width: 760px; line-height: 1.5; }
 
   @media (max-width: 860px) {
-    .story section { align-items: flex-end; padding-bottom: 12vh; }
-    .panel { width: 100%; background: linear-gradient(rgba(5,5,6,0), rgba(5,5,6,0.85) 18%); padding-top: 24px; }
+    .story section { padding: 64px 5vw 104px; }
+    .panel { width: 100%; }
   }
   /* ---------- scenario rail: perspective cards, one panorama across all of them ---------- */
   .topics { display: flex; flex-direction: column; height: 100vh; min-height: 520px; padding: 84px 0 0; }
@@ -166,9 +183,15 @@
   .prail { position: relative; flex: 1; min-height: 430px; outline: none; touch-action: pan-y; user-select: none; }
   .prail .stage { position: absolute; inset: 0 0 64px; overflow: hidden; perspective: 1180px; }
   .prail .track { position: absolute; top: 50%; display: flex; align-items: center; gap: var(--gap); width: max-content; transform-style: preserve-3d; transition: transform 700ms cubic-bezier(.22,.9,.2,1); }
-  .pcard { all: unset; position: relative; flex: 0 0 var(--cw); cursor: pointer; transform-style: preserve-3d; transition: transform 700ms cubic-bezier(.22,.9,.2,1), opacity 500ms ease; text-align: left; }
-  .pcard .face { position: relative; display: block; width: 100%; aspect-ratio: 300 / 384; border-radius: 18px; overflow: hidden; background: #0a0a0d; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 10px 28px rgba(0,0,0,.5); transition: box-shadow 400ms ease; }
-  .pcard[aria-current=true] .face { box-shadow: 0 0 0 1px rgba(143,176,255,.45), 0 30px 70px -10px rgba(143,176,255,.25), 0 3px 12px rgba(0,0,0,.5); }
+  .pcard { --ink: #f4f4f5; --ink-2: rgba(244,244,245,.7); --ink-3: rgba(244,244,245,.45); all: unset; position: relative; flex: 0 0 var(--cw); cursor: pointer; transform-style: preserve-3d; transition: transform 700ms cubic-bezier(.22,.9,.2,1), opacity 500ms ease; text-align: left; }
+  .pcard .face { position: relative; display: block; width: 100%; aspect-ratio: 300 / 384; border-radius: 20px; overflow: hidden;
+    background: linear-gradient(155deg, rgba(44,46,62,.78) 0%, rgba(14,14,20,.84) 55%, rgba(6,6,10,.9) 100%);
+    backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 0 0 1px rgba(255,255,255,.1), 0 18px 40px -12px rgba(20,20,30,.45); transition: box-shadow 400ms ease; }
+  .pcard .face::before { content: &#x27;&#x27;; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit;
+    background: linear-gradient(125deg, rgba(255,255,255,.2) 0%, rgba(255,255,255,.05) 28%, rgba(255,255,255,0) 46%), radial-gradient(120% 60% at 80% 110%, rgba(143,176,255,.14), transparent 60%); }
+  .pcard .meta, .pcard .bottom { z-index: 3; }
+  .pcard[aria-current=true] .face { box-shadow: inset 0 1px 0 rgba(255,255,255,.3), inset 0 0 0 1px rgba(143,176,255,.4), 0 34px 70px -18px rgba(30,40,90,.5), 0 4px 14px rgba(20,20,30,.25); }
   .pcard canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
   .pcard .meta { position: absolute; left: 18px; right: 18px; top: 16px; display: flex; justify-content: space-between; font-family: &#x27;IBM Plex Mono&#x27;, monospace; font-size: 11px; letter-spacing: .1em; color: var(--ink-3); text-transform: uppercase; }
   .pcard .meta b { color: var(--ink-2); font-weight: 500; }
@@ -178,12 +201,12 @@
   .pcard .go { display: inline-block; margin-top: 12px; padding: 7px 12px; border-radius: 999px; font-size: 12px; background: var(--ink); color: #050506; opacity: 0; transform: translateY(4px); transition: opacity 300ms ease, transform 300ms ease; }
   .pcard[aria-current=true] .go { opacity: 1; transform: none; }
   .pcard:focus-visible .face { outline: 2px solid var(--afc); outline-offset: 3px; }
-  .pnav { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 5px 8px; border-radius: 999px; background: rgba(20,20,24,.8); box-shadow: 0 0 0 1px var(--line); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .pnav { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 5px 8px; border-radius: 999px; background: rgba(255,255,255,.7); box-shadow: 0 0 0 1px var(--line); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
   .pnav button { all: unset; cursor: pointer; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 999px; color: var(--ink); }
-  .pnav button:hover { background: rgba(255,255,255,.07); }
+  .pnav button:hover { background: rgba(20,20,24,.06); }
   .pnav button:disabled { opacity: .3; cursor: default; }
   .pnav .dots { display: flex; gap: 6px; }
-  .pnav .dots i { width: 6px; height: 6px; border-radius: 6px; background: rgba(255,255,255,.25); cursor: pointer; transition: width 300ms ease, background-color 300ms ease; }
+  .pnav .dots i { width: 6px; height: 6px; border-radius: 6px; background: rgba(20,20,24,.2); cursor: pointer; transition: width 300ms ease, background-color 300ms ease; }
   .pnav .dots i.on { width: 22px; background: var(--ink); }
   @media (prefers-reduced-motion: reduce) { .prail .track, .pcard { transition: none; } }
   @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
@@ -392,7 +415,8 @@ const DATA = {
     &quot;srcKind&quot;: &quot;fiat&quot;,
     &quot;dst&quot;: &quot;BTC&quot;,
     &quot;dstKind&quot;: &quot;crypto&quot;,
-    &quot;before&quot;: &quot;&quot;
+    &quot;before&quot;: &quot;&quot;,
+    &quot;amount&quot;: 25000000
    }
   },
   {
@@ -554,7 +578,8 @@ const DATA = {
     &quot;srcKind&quot;: &quot;fiat&quot;,
     &quot;dst&quot;: &quot;EUR&quot;,
     &quot;dstKind&quot;: &quot;fiat&quot;,
-    &quot;before&quot;: &quot;&quot;
+    &quot;before&quot;: &quot;&quot;,
+    &quot;amount&quot;: 12000000
    }
   },
   {
@@ -723,7 +748,8 @@ const DATA = {
     &quot;srcKind&quot;: &quot;fiat&quot;,
     &quot;dst&quot;: &quot;EUR&quot;,
     &quot;dstKind&quot;: &quot;fiat&quot;,
-    &quot;before&quot;: &quot;Invoice approval: days–weeks, unchanged&quot;
+    &quot;before&quot;: &quot;Invoice approval: days–weeks, unchanged&quot;,
+    &quot;amount&quot;: 18000000
    }
   },
   {
@@ -878,7 +904,8 @@ const DATA = {
     &quot;srcKind&quot;: &quot;fiat&quot;,
     &quot;dst&quot;: &quot;EUR&quot;,
     &quot;dstKind&quot;: &quot;fiat&quot;,
-    &quot;before&quot;: &quot;EU assessment and Council decision: about 4–8 weeks, unchanged&quot;
+    &quot;before&quot;: &quot;EU assessment and Council decision: about 4–8 weeks, unchanged&quot;,
+    &quot;amount&quot;: 500000000
    }
   },
   {
@@ -1041,7 +1068,8 @@ const DATA = {
     &quot;srcKind&quot;: &quot;fiat&quot;,
     &quot;dst&quot;: &quot;HKD&quot;,
     &quot;dstKind&quot;: &quot;fiat&quot;,
-    &quot;before&quot;: &quot;Coupon and redemption dates are fixed by the bond terms&quot;
+    &quot;before&quot;: &quot;Coupon and redemption dates are fixed by the bond terms&quot;,
+    &quot;amount&quot;: 120000000
    }
   },
   {
@@ -1194,7 +1222,8 @@ const DATA = {
     &quot;srcKind&quot;: &quot;crypto&quot;,
     &quot;dst&quot;: &quot;OUSG&quot;,
     &quot;dstKind&quot;: &quot;crypto&quot;,
-    &quot;before&quot;: &quot;Ondo still decides eligibility and issuance&quot;
+    &quot;before&quot;: &quot;Ondo still decides eligibility and issuance&quot;,
+    &quot;amount&quot;: 40000000
    }
   },
   {
@@ -1355,7 +1384,8 @@ const DATA = {
     &quot;srcKind&quot;: &quot;fiat&quot;,
     &quot;dst&quot;: &quot;GEL&quot;,
     &quot;dstKind&quot;: &quot;fiat&quot;,
-    &quot;before&quot;: &quot;Fund redemption: instant – next business day&quot;
+    &quot;before&quot;: &quot;Fund redemption: instant – next business day&quot;,
+    &quot;amount&quot;: 15000000
    }
   },
   {
@@ -1518,7 +1548,8 @@ const DATA = {
     &quot;srcKind&quot;: &quot;fiat&quot;,
     &quot;dst&quot;: &quot;CHF&quot;,
     &quot;dstKind&quot;: &quot;fiat&quot;,
-    &quot;before&quot;: &quot;The venue settles the bond on its own cycle&quot;
+    &quot;before&quot;: &quot;The venue settles the bond on its own cycle&quot;,
+    &quot;amount&quot;: 30000000
    }
   },
   {
@@ -1673,7 +1704,8 @@ const DATA = {
     &quot;srcKind&quot;: &quot;crypto&quot;,
     &quot;dst&quot;: &quot;USD&quot;,
     &quot;dstKind&quot;: &quot;fiat&quot;,
-    &quot;before&quot;: &quot;&quot;
+    &quot;before&quot;: &quot;&quot;,
+    &quot;amount&quot;: 50000000
    }
   },
   {
@@ -1825,7 +1857,8 @@ const DATA = {
     &quot;srcKind&quot;: &quot;fiat&quot;,
     &quot;dst&quot;: &quot;SGD&quot;,
     &quot;dstKind&quot;: &quot;fiat&quot;,
-    &quot;before&quot;: &quot;&quot;
+    &quot;before&quot;: &quot;&quot;,
+    &quot;amount&quot;: 20000000
    }
   },
   {
@@ -1988,7 +2021,8 @@ const DATA = {
     &quot;srcKind&quot;: &quot;fiat&quot;,
     &quot;dst&quot;: &quot;JPY&quot;,
     &quot;dstKind&quot;: &quot;fiat&quot;,
-    &quot;before&quot;: &quot;Needs an authorised JPY provider with liquidity&quot;
+    &quot;before&quot;: &quot;Needs an authorised JPY provider with liquidity&quot;,
+    &quot;amount&quot;: 10000000
    }
   },
   {
@@ -2141,7 +2175,8 @@ const DATA = {
     &quot;srcKind&quot;: &quot;fiat&quot;,
     &quot;dst&quot;: &quot;CHF&quot;,
     &quot;dstKind&quot;: &quot;fiat&quot;,
-    &quot;before&quot;: &quot;Pilot conversion stays under SNB rules&quot;
+    &quot;before&quot;: &quot;Pilot conversion stays under SNB rules&quot;,
+    &quot;amount&quot;: 75000000
    }
   }
  ]
@@ -2433,7 +2468,7 @@ const DATA = {
     }
     return out;
   };
-  const SYMBOL = { USD: &#x27;$&#x27;, EUR: &#x27;€&#x27;, BTC: &#x27;₿&#x27;, USDC: &#x27;$&#x27;, OUSG: &#x27;OUSG&#x27;, GBP: &#x27;£&#x27;, JPY: &#x27;¥&#x27;, SGD: &#x27;S$&#x27;, GEL: &#x27;₾&#x27;, HKD: &#x27;HK$&#x27;, CHF: &#x27;Fr&#x27; };
+  const SYMBOL = { USD: &#x27;$&#x27;, EUR: &#x27;€&#x27;, BTC: &#x27;₿&#x27;, USDC: &#x27;$&#x27;, OUSG: &#x27;OUSG&#x27;, GBP: &#x27;£&#x27;, JPY: &#x27;¥&#x27;, SGD: &#x27;S$&#x27;, GEL: &#x27;₾&#x27;, HKD: &#x27;HK$&#x27;, CHF: &#x27;Fr&#x27;, ETH: &#x27;Ξ&#x27;, USDT: &#x27;₮&#x27;, AED: &#x27;AED&#x27;, CNY: &#x27;¥&#x27; };
   const symOf = (code) =&gt; &#x27;text:&#x27; + (SYMBOL[code] || code);
   // glyph resolver: icon names, text:… currency signs, and the few true 3D solids
   const glyphPts = (name, n) =&gt; {
@@ -2587,7 +2622,7 @@ const DATA = {
 
     const aLabels = aNodes.map((_, i) =&gt; (i === 0 ? &#x27;Institution&#x27; : i === aNodes.length - 1 ? &#x27;Receiver&#x27; : &#x27;Anchor&#x27;));
     const pack = PACKS[sc.no] || { hero: &#x27;globe&#x27;, inst: &#x27;stackcube&#x27;, recv: &#x27;coins&#x27; };
-    scenes.push({ id: &#x27;intro&#x27;, nodes: tNodes, active: -1, path: tPath, litUntil: 0, tone: &#x27;today&#x27;, glyph: pack.hero, glyphAt: [0, -0.02], glyphScale: 0.6, glyphTone: &#x27;base&#x27;, spin: true });
+    scenes.push({ id: &#x27;intro&#x27;, nodes: tNodes, active: -1, path: tPath, litUntil: 0, tone: &#x27;today&#x27;, glyph: pack.hero, glyphAt: [0, -0.04], glyphScale: 0.4, glyphTone: &#x27;base&#x27;, spin: true });
     sc.today.forEach((st, i) =&gt; {
       const nd = tNodes[i];
       scenes.push({ id: &#x27;t&#x27; + i, nodes: tNodes, active: i, path: tPath, litUntil: tN === 1 ? 1 : i / (tN - 1), tone: &#x27;today&#x27;,
@@ -2707,13 +2742,13 @@ const DATA = {
       ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = color; ctx.font = `${weight} ${size}px Inter, system-ui, sans-serif`; ctx.textAlign = &#x27;center&#x27;; ctx.textBaseline = &#x27;middle&#x27;;
       ctx.fillText(text, x, y + dy); ctx.restore();
     };
-    const BLUE = &#x27;#8fb0ff&#x27;, GOLD = &#x27;#f5c96a&#x27;, DIM = &#x27;rgba(255,255,255,0.16)&#x27;;
+    const BLUE = &#x27;#3758d6&#x27;, GOLD = &#x27;#b88a12&#x27;, DIM = &#x27;rgba(20,20,24,0.16)&#x27;;
     // hierarchy: LacMusa → tier 1 → tier 2, no seams between levels
     const aiOn = ph &gt;= 2;
     T1.forEach((t, i) =&gt; {
       const p1 = orbitPt(t);
       line(SYS.core, p1, aiOn ? BLUE : DIM, aiOn ? 1.6 : 1, 1);
-      [T2[i * 2], T2[i * 2 + 1]].forEach((t2) =&gt; line(p1, orbitPt(t2), aiOn ? &#x27;rgba(143,176,255,0.7)&#x27; : DIM, 1, 1));
+      [T2[i * 2], T2[i * 2 + 1]].forEach((t2) =&gt; line(p1, orbitPt(t2), aiOn ? &#x27;rgba(55,88,214,0.7)&#x27; : DIM, 1, 1));
     });
     // routes between parts of the system
     const on = (cond, color) =&gt; (cond ? color : DIM);
@@ -2725,14 +2760,14 @@ const DATA = {
     line(SYS.core, SYS.right, on(ph &gt;= 6, BLUE), 1, 0.7, [3, 6]);
     // labels
     const L = sc.labelsSys;
-    label(SYS.inst, L.inst, ph &gt;= 1 ? BLUE : &#x27;rgba(244,244,245,0.6)&#x27;, 0.2 * scale);
-    label(SYS.core, &#x27;LacMusa&#x27;, &#x27;#ffffff&#x27;, -0.24 * scale, 13, 600);
-    label(SYS.core, &#x27;AI agents · one hierarchy&#x27;, &#x27;rgba(244,244,245,0.5)&#x27;, 0.62 * scale, 11, 400);
-    label(SYS.left, L.left, ph &gt;= 3 ? BLUE : &#x27;rgba(244,244,245,0.6)&#x27;, 0.25 * scale);
-    label(SYS.right, L.right, ph &gt;= 6 ? (sc.dstKind === &#x27;crypto&#x27; ? GOLD : BLUE) : &#x27;rgba(244,244,245,0.6)&#x27;, 0.25 * scale);
+    label(SYS.inst, L.inst, ph &gt;= 1 ? BLUE : &#x27;rgba(20,20,24,0.6)&#x27;, 0.2 * scale);
+    label(SYS.core, &#x27;LacMusa&#x27;, &#x27;#141418&#x27;, -0.24 * scale, 13, 600);
+    label(SYS.core, &#x27;AI agents · one hierarchy&#x27;, &#x27;rgba(20,20,24,0.5)&#x27;, 0.62 * scale, 11, 400);
+    label(SYS.left, L.left, ph &gt;= 3 ? BLUE : &#x27;rgba(20,20,24,0.6)&#x27;, 0.25 * scale);
+    label(SYS.right, L.right, ph &gt;= 6 ? (sc.dstKind === &#x27;crypto&#x27; ? GOLD : BLUE) : &#x27;rgba(20,20,24,0.6)&#x27;, 0.25 * scale);
     label(SYS.chain, &#x27;NodeChain · AST&#x27;, GOLD, -0.2 * scale, 12, 600);
-    if (ph &gt;= 5) label(SYS.chain, &#x27;immutable record · ArosCoin issued&#x27;, &#x27;rgba(245,201,106,0.75)&#x27;, 0.2 * scale, 11, 400);
-    label(SYS.recv, L.recv, ph &gt;= 6 ? GOLD : &#x27;rgba(244,244,245,0.6)&#x27;, 0.2 * scale);
+    if (ph &gt;= 5) label(SYS.chain, &#x27;immutable record · ArosCoin issued&#x27;, &#x27;rgba(184,134,18,0.75)&#x27;, 0.2 * scale, 11, 400);
+    label(SYS.recv, L.recv, ph &gt;= 6 ? GOLD : &#x27;rgba(20,20,24,0.6)&#x27;, 0.2 * scale);
     // the transaction as a comet along the active route
     const route = COMET[ph] &amp;&amp; COMET[ph]();
     if (route) {
@@ -2750,12 +2785,12 @@ const DATA = {
     if (ph === 2 &amp;&amp; !reduced) {
       const t = (time * 0.6) % 1;
       const [x, y] = P2(SYS.core);
-      ctx.save(); ctx.strokeStyle = `rgba(143,176,255,${1 - t})`; ctx.lineWidth = 2;
+      ctx.save(); ctx.strokeStyle = `rgba(55,88,214,${1 - t})`; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(x, y, (0.16 + t * 0.45) * scale, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
     }
   };
 
-  const COLORS = { base: [230, 232, 245], dim: [120, 122, 135], today: [255, 179, 107], afc: [143, 176, 255], gold: [245, 201, 106] };
+  const COLORS = { base: [34, 36, 48], dim: [150, 152, 162], today: [217, 115, 26], afc: [55, 88, 214], gold: [184, 134, 18] };
   let mouse = { x: -9999, y: -9999 }, time = 0, last = performance.now();
   let current = 0, from = 0;
   let visible = false;
@@ -2773,8 +2808,8 @@ const DATA = {
       const sc = scenes[current];
       const narrow = w &lt; 860;
       const isResult = sc.id === &#x27;result&#x27;;
-      const cx = narrow ? w * 0.5 : w * (isResult ? 0.74 : 0.66), cy = narrow ? h * 0.36 : h * 0.5;
-      const scale = (sc.sys ? Math.min(narrow ? w * 0.3 : w * 0.215, h * 0.38) : Math.min(narrow ? w * 0.33 : w * 0.24, h * 0.42)) * (isResult &amp;&amp; !narrow ? 0.7 : 1);
+      const cx = w * 0.5, cy = h * (isResult ? 0.37 : 0.43);
+      const scale = (sc.sys ? Math.min(narrow ? w * 0.3 : w * 0.2, h * 0.175) : Math.min(narrow ? w * 0.36 : w * 0.25, h * 0.2)) * (isResult ? 0.62 : 1);
       const spin = reduced ? 0 : (sc.glyph === &#x27;globe&#x27; ? time * 0.3 : Math.sin(time * 0.7) * 0.55);
       const cosY = Math.cos(spin), sinY = Math.sin(spin);
       for (let i = 0; i &lt; N; i++) {
@@ -2815,7 +2850,7 @@ const DATA = {
         const [r, g, b] = COLORS[col] || COLORS.base;
         const flick = p.role === &#x27;amb&#x27; ? 0.6 + 0.4 * Math.sin(time * 2 + p.flow * 10) : 1;
         const strong = p.role !== &#x27;amb&#x27;;
-        ctx.globalCompositeOperation = p.role === &#x27;glyph&#x27; ? &#x27;lighter&#x27; : &#x27;source-over&#x27;;
+        ctx.globalCompositeOperation = &#x27;source-over&#x27;;
         // glyph dots: one even, saturated tone; the contour reads through density, not glow
         const isG = p.role === &#x27;glyph&#x27;;
         const edgeK = isG ? (p.edge === 0 ? 0.72 : 0.9) : 1;
@@ -2829,7 +2864,7 @@ const DATA = {
       if (sc.glyphTone === &#x27;gold&#x27; &amp;&amp; sc.bus) {
         const t = (time * 0.6) % 1;
         const y = lerp(BUS_Y, CHAIN[1] + 0.3, ease(t));
-        ctx.fillStyle = `rgba(245,201,106,${1 - t})`;
+        ctx.fillStyle = `rgba(184,134,18,${1 - t})`;
         ctx.beginPath(); ctx.arc(cx, cy + y * scale, 4, 0, Math.PI * 2); ctx.fill();
       }
     }
@@ -2853,23 +2888,23 @@ const DATA = {
       // Today: the road, travelled part bright
       const pts = sc.path, n = pts.length;
       const cut = Math.max(1, Math.round(sc.litUntil * (n - 1)));
-      line(pts, &#x27;rgba(255,255,255,0.18)&#x27;, 1.2, a);
-      if (sc.active &gt;= 0) line(pts.slice(0, cut + 1), &#x27;#ffb36b&#x27;, 2.4, a);
+      line(pts, &#x27;rgba(20,20,24,0.16)&#x27;, 1.2, a);
+      if (sc.active &gt;= 0) line(pts.slice(0, cut + 1), &#x27;#d9731a&#x27;, 2.4, a);
     } else {
       const nodes = sc.nodes;
       // each institution connects up to the AFC bus; the bus connects up to NodeChain
-      nodes.forEach((nd, i) =&gt; line([[nd[0], nd[1] - 0.09], [nd[0], BUS_Y]], i &lt;= sc.active ? &#x27;#8fb0ff&#x27; : &#x27;rgba(143,176,255,0.45)&#x27;, 2, a));
-      line([[nodes[0][0] - 0.15, BUS_Y], [nodes[nodes.length - 1][0] + 0.15, BUS_Y]], &#x27;#8fb0ff&#x27;, 3, a);
-      line([[0, BUS_Y], [0, CHAIN[1] + 0.2]], &#x27;rgba(245,201,106,0.85)&#x27;, 2, a, [4, 5]);
-      label([nodes[0][0] - 0.15, BUS_Y], &#x27;AFC&#x27;, &#x27;#8fb0ff&#x27;, -14, &#x27;left&#x27;);
-      label([0, CHAIN[1] - 0.22], &#x27;NodeChain · AST&#x27;, &#x27;#f5c96a&#x27;, -6);
+      nodes.forEach((nd, i) =&gt; line([[nd[0], nd[1] - 0.09], [nd[0], BUS_Y]], i &lt;= sc.active ? &#x27;#3758d6&#x27; : &#x27;rgba(55,88,214,0.45)&#x27;, 2, a));
+      line([[nodes[0][0] - 0.15, BUS_Y], [nodes[nodes.length - 1][0] + 0.15, BUS_Y]], &#x27;#3758d6&#x27;, 3, a);
+      line([[0, BUS_Y], [0, CHAIN[1] + 0.2]], &#x27;rgba(184,134,18,0.85)&#x27;, 2, a, [4, 5]);
+      label([nodes[0][0] - 0.15, BUS_Y], &#x27;AFC&#x27;, &#x27;#3758d6&#x27;, -14, &#x27;left&#x27;);
+      label([0, CHAIN[1] - 0.22], &#x27;NodeChain · AST&#x27;, &#x27;#b88a12&#x27;, -6);
     }
     (sc.labels || []).forEach((t, i) =&gt; {
       const nd = sc.nodes[i]; if (!nd) return;
       const active = i === sc.active, many = sc.labels.length &gt; 6, near = !many || sc.active &lt; 0;
       const dy = (nd[1] &gt; 0.3 || sc.bus ? 0.2 : -0.2) * scale * 1;
-      if (many &amp;&amp; !near &amp;&amp; !active) { label(nd, String(i + 1), &#x27;rgba(244,244,245,0.45)&#x27;, dy); return; }
-      label(nd, t, active ? (sc.bus ? &#x27;#8fb0ff&#x27; : &#x27;#ffb36b&#x27;) : &#x27;rgba(244,244,245,0.55)&#x27;, dy);
+      if (many &amp;&amp; !near &amp;&amp; !active) { label(nd, String(i + 1), &#x27;rgba(20,20,24,0.45)&#x27;, dy); return; }
+      label(nd, t, active ? (sc.bus ? &#x27;#3758d6&#x27; : &#x27;#d9731a&#x27;) : &#x27;rgba(20,20,24,0.55)&#x27;, dy);
     });
   };
 
@@ -2930,7 +2965,7 @@ const DATA = {
       const cv = b.querySelector(&#x27;canvas&#x27;), dpr = Math.min(devicePixelRatio || 1, 2);
       cv.width = Math.round(CW * dpr); cv.height = Math.round(H * dpr);
       const g = cv.getContext(&#x27;2d&#x27;); g.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, &#x27;#0d0d12&#x27;); bg.addColorStop(1, &#x27;#060608&#x27;); g.fillStyle = bg; g.fillRect(0, 0, CW, H);
+      g.clearRect(0, 0, CW, H);
       const x0 = i * (CW + GAP);
       PANO.forEach(([x, y, k]) =&gt; {
         const lx = x - x0; if (lx &lt; -2 || lx &gt; CW + 2) return;
@@ -2992,19 +3027,54 @@ const DATA = {
   const chip = (d) =&gt; (d &amp;&amp; d.time ? `&lt;span class=&quot;chip&quot;&gt;${esc(d.time)}${d.note ? ` &lt;small&gt;${esc(d.note)}&lt;/small&gt;` : &#x27;&#x27;}&lt;/span&gt;` : &#x27;&#x27;);
   const srcLine = (d) =&gt; (d &amp;&amp; d.src ? `&lt;div class=&quot;src&quot;&gt;Source: &lt;a href=&quot;${esc(d.src)}&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;${esc(d.srcLabel || new URL(d.src).hostname)}&lt;/a&gt;&lt;/div&gt;` : &#x27;&#x27;);
 
-  const open = (sc) =&gt; {
+  /* the viewer&#x27;s own values: amount, currencies, institution names */
+  const CRYPTO = [&#x27;BTC&#x27;, &#x27;ETH&#x27;, &#x27;USDC&#x27;, &#x27;USDT&#x27;, &#x27;OUSG&#x27;];
+  const CURS = [&#x27;USD&#x27;, &#x27;EUR&#x27;, &#x27;GBP&#x27;, &#x27;CHF&#x27;, &#x27;JPY&#x27;, &#x27;SGD&#x27;, &#x27;HKD&#x27;, &#x27;GEL&#x27;, &#x27;AED&#x27;, &#x27;CNY&#x27;, &#x27;BTC&#x27;, &#x27;ETH&#x27;, &#x27;USDC&#x27;, &#x27;USDT&#x27;, &#x27;OUSG&#x27;];
+  const VALS = {};
+  const fmtAmt = (n, c) =&gt; `${c} ${Number(n).toLocaleString(&#x27;en-US&#x27;, { maximumFractionDigits: 2 })}`;
+  const withVals = (base) =&gt; {
+    const v = VALS[base.no]; if (!v) return base;
+    const B = base.flow;
+    const flow = { ...B, ...v, srcKind: CRYPTO.includes(v.src) ? &#x27;crypto&#x27; : &#x27;fiat&#x27;, dstKind: CRYPTO.includes(v.dst) ? &#x27;crypto&#x27; : &#x27;fiat&#x27; };
+    // carry the viewer&#x27;s amount, currencies and names into the step texts
+    const pairs = [[fmtAmt(B.amount, B.src), fmtAmt(v.amount, v.src)], [B.inst, v.inst], [B.recv, v.recv]];
+    if (B.dst !== B.src) pairs.push([B.dst, v.dst], [B.src, v.src]); else pairs.push([B.src, v.src]);
+    const sub = (s) =&gt; {
+      if (typeof s !== &#x27;string&#x27;) return s;
+      // two passes through placeholders so a swap (USD↔EUR) cannot collide
+      let out = s; pairs.forEach(([a, b2], k) =&gt; { if (a &amp;&amp; b2 &amp;&amp; a !== b2) out = out.split(new RegExp(`\\b${a.replace(/[.*+?^${}()|[\]\\]/g, &#x27;\\$&amp;&#x27;)}\\b`, &#x27;g&#x27;)).join(`\u0000${k}\u0000`); });
+      pairs.forEach(([, b2], k) =&gt; { out = out.split(`\u0000${k}\u0000`).join(b2); });
+      return out;
+    };
+    const steps = (arr) =&gt; arr.map(([a, b2, m]) =&gt; [sub(a), sub(b2), m]);
+    return { ...base, flow, mandate: sub(base.mandate), outcome: sub(base.outcome), verdict: sub(base.verdict), today: steps(base.today), next: steps(base.next),
+      windows: { ...base.windows, note: sub((base.windows || {}).note) } };
+  };
+  const curSel = (id, val) =&gt; `&lt;select id=&quot;${id}&quot;&gt;${CURS.map((c) =&gt; `&lt;option${c === val ? &#x27; selected&#x27; : &#x27;&#x27;}&gt;${c}&lt;/option&gt;`).join(&#x27;&#x27;)}&lt;/select&gt;`;
+  const setupForm = (F) =&gt; `&lt;form class=&quot;setup&quot; id=&quot;setup&quot;&gt;
+      &lt;label&gt;&lt;span&gt;Amount&lt;/span&gt;&lt;input id=&quot;v-amount&quot; type=&quot;number&quot; min=&quot;0&quot; step=&quot;any&quot; value=&quot;${esc(F.amount || 1000000)}&quot;&gt;&lt;/label&gt;
+      &lt;label&gt;&lt;span&gt;Send in&lt;/span&gt;${curSel(&#x27;v-src&#x27;, F.src)}&lt;/label&gt;
+      &lt;label&gt;&lt;span&gt;Deliver as&lt;/span&gt;${curSel(&#x27;v-dst&#x27;, F.dst)}&lt;/label&gt;
+      &lt;label&gt;&lt;span&gt;Sender&lt;/span&gt;&lt;input id=&quot;v-inst&quot; type=&quot;text&quot; maxlength=&quot;28&quot; value=&quot;${esc(F.inst)}&quot;&gt;&lt;/label&gt;
+      &lt;label&gt;&lt;span&gt;Recipient&lt;/span&gt;&lt;input id=&quot;v-recv&quot; type=&quot;text&quot; maxlength=&quot;28&quot; value=&quot;${esc(F.recv)}&quot;&gt;&lt;/label&gt;
+      &lt;button class=&quot;btn light&quot; type=&quot;submit&quot;&gt;Run with these values&lt;/button&gt;
+    &lt;/form&gt;`;
+  const open = (base) =&gt; {
+    const sc = withVals(base);
     buildScenes(sc);
+    const F = sc.flow || {};
+    const flowLine = `&lt;div class=&quot;flowline&quot;&gt;&lt;b&gt;${esc(F.inst)}&lt;/b&gt; → &lt;b&gt;${esc(F.recv)}&lt;/b&gt; · ${esc(fmtAmt(F.amount || 0, F.src))}${F.dst !== F.src ? ` → ${esc(F.dst)}` : &#x27;&#x27;}&lt;/div&gt;`;
     const tN = sc.today.length, aN = sc.next.length;
-    let html = `&lt;section data-i=&quot;0&quot;&gt;&lt;div class=&quot;panel&quot;&gt;&lt;span class=&quot;kicker&quot;&gt;${esc(sc.no)} · ${esc(sc.group)}&lt;/span&gt;&lt;h2&gt;${esc(sc.name)}&lt;/h2&gt;&lt;p&gt;${esc(sc.mandate)}&lt;/p&gt;&lt;div class=&quot;chip&quot;&gt;Today ${esc((sc.windows||{}).today||&#x27;&#x27;)}&lt;/div&gt;${sc.assumption ? `&lt;p class=&quot;src&quot;&gt;${esc(sc.assumption)}&lt;/p&gt;` : &#x27;&#x27;}&lt;/div&gt;&lt;/section&gt;`;
+    let html = `&lt;section data-i=&quot;0&quot;&gt;&lt;div class=&quot;panel top&quot;&gt;&lt;span class=&quot;kicker&quot;&gt;${esc(sc.no)} · ${esc(sc.group)}&lt;/span&gt;&lt;h2&gt;${esc(sc.name)}&lt;/h2&gt;${flowLine}&lt;/div&gt;&lt;div class=&quot;panel bottom&quot;&gt;&lt;p&gt;${esc(sc.mandate)}&lt;/p&gt;${setupForm(F)}&lt;div class=&quot;chip&quot;&gt;Today ${esc((sc.windows||{}).today||&#x27;&#x27;)}&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;`;
     sc.today.forEach((st, i) =&gt; {
-      html += `&lt;section class=&quot;today&quot; data-i=&quot;${1 + i}&quot;&gt;&lt;div class=&quot;panel&quot;&gt;&lt;span class=&quot;kicker&quot;&gt;&lt;i class=&quot;dot&quot;&gt;&lt;/i&gt;&lt;b&gt;Today&lt;/b&gt; · step ${i + 1} of ${tN}&lt;/span&gt;&lt;h3&gt;${esc(st[0])}&lt;/h3&gt;&lt;p&gt;${esc(st[1])}&lt;/p&gt;${chip(st[2])}${srcLine(st[2])}&lt;/div&gt;&lt;/section&gt;`;
+      html += `&lt;section class=&quot;today&quot; data-i=&quot;${1 + i}&quot;&gt;&lt;div class=&quot;panel top&quot;&gt;&lt;span class=&quot;kicker&quot;&gt;&lt;i class=&quot;dot&quot;&gt;&lt;/i&gt;&lt;b&gt;Today&lt;/b&gt; · step ${i + 1} of ${tN}&lt;/span&gt;&lt;h3&gt;${esc(st[0])}&lt;/h3&gt;${flowLine}&lt;/div&gt;&lt;div class=&quot;panel bottom&quot;&gt;&lt;p&gt;${esc(st[1])}&lt;/p&gt;${chip(st[2])}${srcLine(st[2])}&lt;/div&gt;&lt;/section&gt;`;
     });
-    html += `&lt;section class=&quot;afc&quot; data-i=&quot;${1 + tN}&quot;&gt;&lt;div class=&quot;panel&quot;&gt;&lt;span class=&quot;kicker&quot;&gt;&lt;i class=&quot;dot&quot;&gt;&lt;/i&gt;&lt;b&gt;AFC process&lt;/b&gt;&lt;/span&gt;&lt;h2&gt;One process. LacMusa runs it.&lt;/h2&gt;&lt;p&gt;The institution sends its verified transaction into the AFC process. LacMusa, the system manager above the architecture, receives it, routes it to an anchor, has AST record it on NodeChain and directs the payout. The anchors move the money from their own reserves.&lt;/p&gt;&lt;div class=&quot;chip&quot;&gt;LacMusa receives the request → completion · 11–57 s&lt;/div&gt;${sc.flow &amp;&amp; sc.flow.before ? `&lt;div class=&quot;src&quot;&gt;Before the AFC process: ${esc(sc.flow.before)}&lt;/div&gt;` : &#x27;&#x27;}&lt;/div&gt;&lt;/section&gt;`;
+    html += `&lt;section class=&quot;afc&quot; data-i=&quot;${1 + tN}&quot;&gt;&lt;div class=&quot;panel top&quot;&gt;&lt;span class=&quot;kicker&quot;&gt;&lt;i class=&quot;dot&quot;&gt;&lt;/i&gt;&lt;b&gt;AFC process&lt;/b&gt;&lt;/span&gt;&lt;h2&gt;One process. LacMusa runs it.&lt;/h2&gt;${flowLine}&lt;/div&gt;&lt;div class=&quot;panel bottom&quot;&gt;&lt;p&gt;The institution sends its verified transaction into the AFC process. LacMusa, the system manager above the architecture, receives it, routes it to an anchor, has AST record it on NodeChain and directs the payout. The anchors move the money from their own reserves.&lt;/p&gt;&lt;div class=&quot;chip&quot;&gt;LacMusa receives the request → completion · 11–57 s&lt;/div&gt;${sc.flow &amp;&amp; sc.flow.before ? `&lt;div class=&quot;src&quot;&gt;Before the AFC process: ${esc(sc.flow.before)}&lt;/div&gt;` : &#x27;&#x27;}&lt;/div&gt;&lt;/section&gt;`;
     sc.next.forEach((st, i) =&gt; {
-      html += `&lt;section class=&quot;afc&quot; data-i=&quot;${2 + tN + i}&quot;&gt;&lt;div class=&quot;panel&quot;&gt;&lt;span class=&quot;kicker&quot;&gt;&lt;i class=&quot;dot&quot;&gt;&lt;/i&gt;&lt;b&gt;AFC process&lt;/b&gt; · step ${i + 1} of ${aN}&lt;/span&gt;&lt;h3&gt;${esc(st[0])}&lt;/h3&gt;&lt;p&gt;${esc(st[1])}&lt;/p&gt;${chip(st[2])}${srcLine(st[2])}&lt;/div&gt;&lt;/section&gt;`;
+      html += `&lt;section class=&quot;afc&quot; data-i=&quot;${2 + tN + i}&quot;&gt;&lt;div class=&quot;panel top&quot;&gt;&lt;span class=&quot;kicker&quot;&gt;&lt;i class=&quot;dot&quot;&gt;&lt;/i&gt;&lt;b&gt;AFC process&lt;/b&gt; · step ${i + 1} of ${aN}&lt;/span&gt;&lt;h3&gt;${esc(st[0])}&lt;/h3&gt;${flowLine}&lt;/div&gt;&lt;div class=&quot;panel bottom&quot;&gt;&lt;p&gt;${esc(st[1])}&lt;/p&gt;${chip(st[2])}${srcLine(st[2])}&lt;/div&gt;&lt;/section&gt;`;
     });
     const tw = sc.windows || {};
-    html += `&lt;section class=&quot;result&quot; data-i=&quot;${2 + tN + aN}&quot;&gt;&lt;div class=&quot;panel&quot;&gt;&lt;span class=&quot;kicker&quot;&gt;Result · ${esc(sc.outcome || &#x27;&#x27;)}&lt;/span&gt;&lt;h2&gt;${esc(sc.verdict || &#x27;Same end point.&#x27;)}&lt;/h2&gt;
+    html += `&lt;section class=&quot;result&quot; data-i=&quot;${2 + tN + aN}&quot;&gt;&lt;div class=&quot;panel top&quot;&gt;&lt;span class=&quot;kicker&quot;&gt;Result · ${esc(sc.outcome || &#x27;&#x27;)}&lt;/span&gt;&lt;h2&gt;${esc(sc.verdict || &#x27;Same end point.&#x27;)}&lt;/h2&gt;${flowLine}&lt;/div&gt;&lt;div class=&quot;panel bottom&quot;&gt;
       &lt;div class=&quot;compare&quot;&gt;
         &lt;div class=&quot;row t&quot;&gt;&lt;span&gt;Today&lt;/span&gt;&lt;b&gt;${esc(tw.today || &#x27;varies by corridor&#x27;)}&lt;/b&gt;&lt;/div&gt;
         &lt;div class=&quot;row a&quot;&gt;&lt;span&gt;AFC process&lt;/span&gt;&lt;b&gt;${esc(tw.next || &#x27;local rail time + PoT ≤ 15 min&#x27;)}&lt;/b&gt;&lt;/div&gt;
@@ -3013,6 +3083,17 @@ const DATA = {
       &lt;div class=&quot;actions&quot;&gt;&lt;button class=&quot;btn light&quot; data-act=&quot;replay&quot;&gt;Replay&lt;/button&gt;&lt;button class=&quot;btn ghost&quot; data-act=&quot;topics&quot;&gt;Choose another topic&lt;/button&gt;&lt;/div&gt;
       &lt;p class=&quot;footnote&quot;&gt;Illustrative. Ranges are operating windows from public sources (checked December 2026), not quotes or SLAs. AFC process: 11–57 s from LacMusa receiving the request to completion (Aros figure), within the Canon §XII PoT limit of 15 minutes. Steps before the request and decisions by authorities keep their own timing.${sc.source ? ` Reference: ${esc(sc.source)}` : &#x27;&#x27;}&lt;/p&gt;&lt;/div&gt;&lt;/section&gt;`;
     story.innerHTML = html;
+    const form = story.querySelector(&#x27;#setup&#x27;);
+    if (form) {
+      form.addEventListener(&#x27;focusin&#x27;, () =&gt; { if (playing) setPlaying(false); });
+      form.addEventListener(&#x27;submit&#x27;, (e) =&gt; {
+        e.preventDefault();
+        const g = (id) =&gt; story.querySelector(id).value.trim();
+        const amount = Math.max(1, Number(g(&#x27;#v-amount&#x27;)) || 1);
+        VALS[base.no] = { amount, src: g(&#x27;#v-src&#x27;), dst: g(&#x27;#v-dst&#x27;), inst: g(&#x27;#v-inst&#x27;) || base.flow.inst, recv: g(&#x27;#v-recv&#x27;) || base.flow.recv };
+        open(base); setPlaying(true);
+      });
+    }
     story.querySelectorAll(&#x27;[data-act=replay]&#x27;).forEach((b) =&gt; b.addEventListener(&#x27;click&#x27;, (e) =&gt; { e.stopPropagation(); playing = true; setPlaying(true); goScene(0); }));
     story.querySelectorAll(&#x27;[data-act=topics]&#x27;).forEach((b) =&gt; b.addEventListener(&#x27;click&#x27;, close));
 
@@ -3062,7 +3143,7 @@ const DATA = {
     if (i &gt;= 0) goScene(i);
   });
   addEventListener(&#x27;click&#x27;, (e) =&gt; {
-    if (!visible || e.target.closest(&#x27;button, a, .controls, .bar&#x27;)) return;
+    if (!visible || e.target.closest(&#x27;button, a, .controls, .bar, form, input, select, label&#x27;)) return;
     step(1);
   });
   addEventListener(&#x27;wheel&#x27;, (e) =&gt; {
@@ -3073,7 +3154,7 @@ const DATA = {
     step(e.deltaY &gt; 0 ? 1 : -1);
   }, { passive: true });
   addEventListener(&#x27;keydown&#x27;, (e) =&gt; {
-    if (!visible) return;
+    if (!visible || e.target.closest &amp;&amp; e.target.closest(&#x27;input, select, textarea&#x27;)) return;
     if (e.key === &#x27;ArrowRight&#x27; || e.key === &#x27;ArrowDown&#x27;) step(1);
     if (e.key === &#x27;ArrowLeft&#x27; || e.key === &#x27;ArrowUp&#x27;) step(-1);
     if (e.key === &#x27; &#x27;) { e.preventDefault(); setPlaying(!playing); }
