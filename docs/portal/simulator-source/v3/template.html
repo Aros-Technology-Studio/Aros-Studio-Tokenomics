@@ -200,7 +200,47 @@
 <div class="hint" id="hint" hidden>Click, scroll or ← → to step · Space to pause</div>
 
 <script>
-const DATA = __DATA__;
+/* Language: Georgian when the portal's ast.locale cookie is "ka" (or ?lang=ka on this page or the page that embeds it).
+   Headings, scenario names, step titles and brand names stay English (owner direction, 2026-11-22). */
+const LANG = (() => {
+  const q = (s) => /[?&]lang=ka(?:&|$)/.test(s || '');
+  try { if (/(?:^|; )ast\.locale=ka(?:;|$)/.test(document.cookie)) return 'ka'; } catch (e) { /* no cookie access */ }
+  try { if (q(location.search) || q(parent.location.search) || q(top.location.search)) return 'ka'; } catch (e) { /* cross-origin */ }
+  return 'en';
+})();
+const DATA = LANG === 'ka' ? __DATA_KA__ : __DATA__;
+const UI_KA = {
+  'Twelve institutional processes. Watch each run today, then through the AFC process, managed by LacMusa.': 'თორმეტი ინსტიტუციური პროცესი. ნახეთ, როგორ მიმდინარეობს თითოეული დღეს და როგორ — AFC პროცესით, რომელსაც LacMusa მართავს.',
+  '← All topics': '← ყველა თემა',
+  'Run scenario →': 'სცენარის გაშვება →',
+  'Click, scroll or ← → to step · Space to pause': 'დააწკაპუნეთ, გადაახვიეთ ან ← → ნაბიჯისთვის · Space — პაუზა',
+  'Today': 'დღეს',
+  'step': 'ნაბიჯი', 'of': '-დან',
+  'AFC process': 'AFC პროცესი',
+  'Result': 'შედეგი',
+  'Replay': 'თავიდან',
+  'Choose another topic': 'სხვა თემის არჩევა',
+  'Amount': 'თანხა', 'Send in': 'გაგზავნის ვალუტა', 'Deliver as': 'მიწოდების ვალუტა', 'Sender': 'გამგზავნი', 'Recipient': 'მიმღები',
+  'Run with these values': 'ამ მნიშვნელობებით გაშვება',
+  'Source:': 'წყარო:',
+  'Before the AFC process:': 'AFC პროცესამდე:',
+  'LacMusa receives the request → completion · 11–57 s': 'LacMusa იღებს მოთხოვნას → დასრულება · 11–57 წმ',
+  'The institution sends its verified transaction into the AFC process. LacMusa, the system manager above the architecture, receives it, routes it to an anchor, has AST record it on NodeChain and directs the payout. The anchors move the money from their own reserves.':
+    'ინსტიტუცია თავის დადასტურებულ ტრანზაქციას AFC პროცესში აგზავნის. LacMusa — სისტემის მმართველი არქიტექტურის თავზე — იღებს მას, მიმართავს ანკერისკენ, AST-ს NodeChain-ზე ჩააწერინებს და მართავს გადახდას. ანკერები ფულს საკუთარი რეზერვებიდან გადაადგილებენ.',
+  'Illustrative. Ranges are operating windows from public sources (checked December 2026), not quotes or SLAs. AFC process: 11–57 s from LacMusa receiving the request to completion (Aros figure), within the Canon §XII PoT limit of 15 minutes. Steps before the request and decisions by authorities keep their own timing.':
+    'საილუსტრაციო მოდელი. დიაპაზონები საჯარო წყაროებიდან აღებული სამუშაო ფანჯრებია (შემოწმებულია 2026 წლის დეკემბერში) და არა კოტირება ან SLA. AFC პროცესი: 11–57 წმ LacMusa-ს მიერ მოთხოვნის მიღებიდან დასრულებამდე (Aros-ის მონაცემი), Canon §XII-ის PoT ლიმიტის — 15 წუთის — ფარგლებში. მოთხოვნამდე არსებული ნაბიჯები და უწყებების გადაწყვეტილებები საკუთარ ვადებს ინარჩუნებს.',
+  'Reference:': 'წყარო:',
+  'AI agents · one hierarchy': 'AI აგენტები · ერთი იერარქია',
+  'immutable record · ArosCoin issued': 'უცვლელი ჩანაწერი · ArosCoin გამოშვებულია',
+  'fiat anchor': 'ფიატ-ანკერი', 'crypto anchor': 'კრიპტო-ანკერი',
+  'Commercial': 'კომერციული', 'Government': 'სახელმწიფო', 'Capital markets': 'კაპიტალის ბაზრები', 'Bank treasury': 'საბანკო ხაზინა', 'Central bank money': 'ცენტრალური ბანკის ფული', 'Digital assets': 'ციფრული აქტივები',
+  'Today  →  the AFC process  ·  twelve institutional cases  ·  one request, one record': 'დღეს  →  AFC პროცესი  ·  თორმეტი ინსტიტუციური შემთხვევა  ·  ერთი მოთხოვნა, ერთი ჩანაწერი',
+  'Previous step': 'წინა ნაბიჯი', 'Next step': 'შემდეგი ნაბიჯი', 'Pause': 'პაუზა', 'Play': 'გაშვება', 'Play again': 'თავიდან გაშვება',
+  'Previous scenario': 'წინა სცენარი', 'Next scenario': 'შემდეგი სცენარი', 'Choose scenario': 'სცენარის არჩევა',
+};
+const tr = (s) => (LANG === 'ka' && UI_KA[s]) || s;
+const tAnchor = (kind) => tr(`${kind} anchor`);
+if (LANG === 'ka') document.documentElement.lang = 'ka';
 </script>
 <script>
 (() => {
@@ -649,7 +689,7 @@ const DATA = __DATA__;
         glyph: stepIcon((st[2] && st[2].kind) || kindOf(st[0]), i, tN, sc), glyphAt: [Math.max(-0.72, Math.min(1.0, nd[0])), nd[1] > 0 ? nd[1] - 0.5 : nd[1] + 0.5], glyphScale: 0.3, glyphTone: 'today', labels: sc.today.map((s) => s[0]) });
     });
     const F = sc.flow;
-    const labelsSys = { inst: F.inst, recv: F.recv, left: `${F.srcKind} anchor · ${F.src}`, right: `${F.dstKind} anchor · ${F.dst}` };
+    const labelsSys = { inst: F.inst, recv: F.recv, left: `${tAnchor(F.srcKind)} · ${F.src}`, right: `${tAnchor(F.dstKind)} · ${F.dst}` };
     const base = { sys: true, tone: 'afc', dstKind: F.dstKind, labelsSys, pack, nodes: [], path: [], labels: [] };
     scenes.push({ ...base, id: 'switch', phase: 0 });
     sc.next.forEach((st, i) => scenes.push({ ...base, id: 'a' + i, phase: i + 1 }));
@@ -782,11 +822,11 @@ const DATA = __DATA__;
     const L = sc.labelsSys;
     label(SYS.inst, L.inst, ph >= 1 ? BLUE : 'rgba(20,20,24,0.6)', 0.2 * scale);
     label(SYS.core, 'LacMusa', '#141418', -0.24 * scale, 13, 600);
-    label(SYS.core, 'AI agents · one hierarchy', 'rgba(20,20,24,0.5)', 0.62 * scale, 11, 400);
+    label(SYS.core, tr('AI agents · one hierarchy'), 'rgba(20,20,24,0.5)', 0.62 * scale, 11, 400);
     label(SYS.left, L.left, ph >= 3 ? BLUE : 'rgba(20,20,24,0.6)', 0.25 * scale);
     label(SYS.right, L.right, ph >= 6 ? (sc.dstKind === 'crypto' ? GOLD : BLUE) : 'rgba(20,20,24,0.6)', 0.25 * scale);
     label(SYS.chain, 'NodeChain · AST', GOLD, -0.2 * scale, 12, 600);
-    if (ph >= 5) label(SYS.chain, 'immutable record · ArosCoin issued', 'rgba(184,134,18,0.75)', 0.2 * scale, 11, 400);
+    if (ph >= 5) label(SYS.chain, tr('immutable record · ArosCoin issued'), 'rgba(184,134,18,0.75)', 0.2 * scale, 11, 400);
     label(SYS.recv, L.recv, ph >= 6 ? GOLD : 'rgba(20,20,24,0.6)', 0.2 * scale);
     // the transaction as a comet along the active route
     const route = COMET[ph] && COMET[ph]();
@@ -954,12 +994,12 @@ const DATA = __DATA__;
      Each card shows its own slice, so the picture passes from one card to the next. */
   const SCN = DATA.scenarios, NS = SCN.length;
   const prail = document.getElementById('prail'), pdots = document.getElementById('pdots');
-  const PANO_TEXT = 'Today  →  the AFC process  ·  twelve institutional cases  ·  one request, one record';
+  const PANO_TEXT = tr('Today  →  the AFC process  ·  twelve institutional cases  ·  one request, one record');
   let pIdx = 0, CW = 300, GAP = 10;
   const cards = SCN.map((sc, i) => {
     const b = document.createElement('button');
     b.className = 'pcard'; b.type = 'button';
-    b.innerHTML = `<span class="face"><canvas></canvas><span class="meta"><b>${esc(sc.no)}</b><span>${esc(sc.group)}</span></span><span class="bottom"><span class="name">${esc(sc.name)}</span><span class="out">${esc(sc.outcome || '')}</span><span class="go">Run scenario →</span></span></span>`;
+    b.innerHTML = `<span class="face"><canvas></canvas><span class="meta"><b>${esc(sc.no)}</b><span>${esc(tr(sc.group))}</span></span><span class="bottom"><span class="name">${esc(sc.name)}</span><span class="out">${esc(sc.outcome || '')}</span><span class="go">${tr('Run scenario →')}</span></span></span>`;
     b.addEventListener('click', () => { if (dragMoved) return; if (i === pIdx) open(sc); else setIdx(i); });
     grid.appendChild(b);
     const d = document.createElement('i'); d.addEventListener('click', () => setIdx(i)); pdots.appendChild(d);
@@ -1045,7 +1085,7 @@ const DATA = __DATA__;
   if (document.fonts) document.fonts.ready.then(() => { PANO = null; layoutRail(); });
 
   const chip = (d) => (d && d.time ? `<span class="chip">${esc(d.time)}${d.note ? ` <small>${esc(d.note)}</small>` : ''}</span>` : '');
-  const srcLine = (d) => (d && d.src ? `<div class="src">Source: <a href="${esc(d.src)}" target="_blank" rel="noopener">${esc(d.srcLabel || new URL(d.src).hostname)}</a></div>` : '');
+  const srcLine = (d) => (d && d.src ? `<div class="src">${tr('Source:')} <a href="${esc(d.src)}" target="_blank" rel="noopener">${esc(d.srcLabel || new URL(d.src).hostname)}</a></div>` : '');
 
   /* the viewer's own values: amount, currencies, institution names */
   const CRYPTO = ['BTC', 'ETH', 'USDC', 'USDT', 'OUSG'];
@@ -1072,36 +1112,37 @@ const DATA = __DATA__;
   };
   const curSel = (id, val) => `<select id="${id}">${CURS.map((c) => `<option${c === val ? ' selected' : ''}>${c}</option>`).join('')}</select>`;
   const setupForm = (F) => `<form class="setup" id="setup">
-      <label><span>Amount</span><input id="v-amount" type="number" min="0" step="any" value="${esc(F.amount || 1000000)}"></label>
-      <label><span>Send in</span>${curSel('v-src', F.src)}</label>
-      <label><span>Deliver as</span>${curSel('v-dst', F.dst)}</label>
-      <label><span>Sender</span><input id="v-inst" type="text" maxlength="28" value="${esc(F.inst)}"></label>
-      <label><span>Recipient</span><input id="v-recv" type="text" maxlength="28" value="${esc(F.recv)}"></label>
-      <button class="btn light" type="submit">Run with these values</button>
+      <label><span>${tr('Amount')}</span><input id="v-amount" type="number" min="0" step="any" value="${esc(F.amount || 1000000)}"></label>
+      <label><span>${tr('Send in')}</span>${curSel('v-src', F.src)}</label>
+      <label><span>${tr('Deliver as')}</span>${curSel('v-dst', F.dst)}</label>
+      <label><span>${tr('Sender')}</span><input id="v-inst" type="text" maxlength="28" value="${esc(F.inst)}"></label>
+      <label><span>${tr('Recipient')}</span><input id="v-recv" type="text" maxlength="28" value="${esc(F.recv)}"></label>
+      <button class="btn light" type="submit">${tr('Run with these values')}</button>
     </form>`;
+  const stepOf = (n, m) => (LANG === 'ka' ? `ნაბიჯი ${n} / ${m}` : `step ${n} of ${m}`);
   const open = (base) => {
     const sc = withVals(base);
     buildScenes(sc);
     const F = sc.flow || {};
     const flowLine = `<div class="flowline"><b>${esc(F.inst)}</b> → <b>${esc(F.recv)}</b> · ${esc(fmtAmt(F.amount || 0, F.src))}${F.dst !== F.src ? ` → ${esc(F.dst)}` : ''}</div>`;
     const tN = sc.today.length, aN = sc.next.length;
-    let html = `<section data-i="0"><div class="panel top"><span class="kicker">${esc(sc.no)} · ${esc(sc.group)}</span><h2>${esc(sc.name)}</h2>${flowLine}</div><div class="panel bottom"><p>${esc(sc.mandate)}</p>${setupForm(F)}<div class="chip">Today ${esc((sc.windows||{}).today||'')}</div></div></section>`;
+    let html = `<section data-i="0"><div class="panel top"><span class="kicker">${esc(sc.no)} · ${esc(tr(sc.group))}</span><h2>${esc(sc.name)}</h2>${flowLine}</div><div class="panel bottom"><p>${esc(sc.mandate)}</p>${setupForm(F)}<div class="chip">${tr('Today')} ${esc((sc.windows||{}).today||'')}</div></div></section>`;
     sc.today.forEach((st, i) => {
-      html += `<section class="today" data-i="${1 + i}"><div class="panel top"><span class="kicker"><i class="dot"></i><b>Today</b> · step ${i + 1} of ${tN}</span><h3>${esc(st[0])}</h3>${flowLine}</div><div class="panel bottom"><p>${esc(st[1])}</p>${chip(st[2])}${srcLine(st[2])}</div></section>`;
+      html += `<section class="today" data-i="${1 + i}"><div class="panel top"><span class="kicker"><i class="dot"></i><b>${tr('Today')}</b> · ${stepOf(i + 1, tN)}</span><h3>${esc(st[0])}</h3>${flowLine}</div><div class="panel bottom"><p>${esc(st[1])}</p>${chip(st[2])}${srcLine(st[2])}</div></section>`;
     });
-    html += `<section class="afc" data-i="${1 + tN}"><div class="panel top"><span class="kicker"><i class="dot"></i><b>AFC process</b></span><h2>One process. LacMusa runs it.</h2>${flowLine}</div><div class="panel bottom"><p>The institution sends its verified transaction into the AFC process. LacMusa, the system manager above the architecture, receives it, routes it to an anchor, has AST record it on NodeChain and directs the payout. The anchors move the money from their own reserves.</p><div class="chip">LacMusa receives the request → completion · 11–57 s</div>${sc.flow && sc.flow.before ? `<div class="src">Before the AFC process: ${esc(sc.flow.before)}</div>` : ''}</div></section>`;
+    html += `<section class="afc" data-i="${1 + tN}"><div class="panel top"><span class="kicker"><i class="dot"></i><b>${tr('AFC process')}</b></span><h2>One process. LacMusa runs it.</h2>${flowLine}</div><div class="panel bottom"><p>${tr('The institution sends its verified transaction into the AFC process. LacMusa, the system manager above the architecture, receives it, routes it to an anchor, has AST record it on NodeChain and directs the payout. The anchors move the money from their own reserves.')}</p><div class="chip">${tr('LacMusa receives the request → completion · 11–57 s')}</div>${sc.flow && sc.flow.before ? `<div class="src">${tr('Before the AFC process:')} ${esc(sc.flow.before)}</div>` : ''}</div></section>`;
     sc.next.forEach((st, i) => {
-      html += `<section class="afc" data-i="${2 + tN + i}"><div class="panel top"><span class="kicker"><i class="dot"></i><b>AFC process</b> · step ${i + 1} of ${aN}</span><h3>${esc(st[0])}</h3>${flowLine}</div><div class="panel bottom"><p>${esc(st[1])}</p>${chip(st[2])}${srcLine(st[2])}</div></section>`;
+      html += `<section class="afc" data-i="${2 + tN + i}"><div class="panel top"><span class="kicker"><i class="dot"></i><b>${tr('AFC process')}</b> · ${stepOf(i + 1, aN)}</span><h3>${esc(st[0])}</h3>${flowLine}</div><div class="panel bottom"><p>${esc(st[1])}</p>${chip(st[2])}${srcLine(st[2])}</div></section>`;
     });
     const tw = sc.windows || {};
-    html += `<section class="result" data-i="${2 + tN + aN}"><div class="panel top"><span class="kicker">Result · ${esc(sc.outcome || '')}</span><h2>${esc(sc.verdict || 'Same end point.')}</h2>${flowLine}</div><div class="panel bottom">
+    html += `<section class="result" data-i="${2 + tN + aN}"><div class="panel top"><span class="kicker">${tr('Result')} · ${esc(sc.outcome || '')}</span><h2>${esc(sc.verdict || 'Same end point.')}</h2>${flowLine}</div><div class="panel bottom">
       <div class="compare">
-        <div class="row t"><span>Today</span><b>${esc(tw.today || 'varies by corridor')}</b></div>
-        <div class="row a"><span>AFC process</span><b>${esc(tw.next || 'local rail time + PoT ≤ 15 min')}</b></div>
+        <div class="row t"><span>${tr('Today')}</span><b>${esc(tw.today || 'varies by corridor')}</b></div>
+        <div class="row a"><span>${tr('AFC process')}</span><b>${esc(tw.next || 'local rail time + PoT ≤ 15 min')}</b></div>
         ${tw.note ? `<div class="note">${esc(tw.note)}</div>` : ''}
       </div>
-      <div class="actions"><button class="btn light" data-act="replay">Replay</button><button class="btn ghost" data-act="topics">Choose another topic</button></div>
-      <p class="footnote">Illustrative. Ranges are operating windows from public sources (checked December 2026), not quotes or SLAs. AFC process: 11–57 s from LacMusa receiving the request to completion (Aros figure), within the Canon §XII PoT limit of 15 minutes. Steps before the request and decisions by authorities keep their own timing.${sc.source ? ` Reference: ${esc(sc.source)}` : ''}</p></div></section>`;
+      <div class="actions"><button class="btn light" data-act="replay">${tr('Replay')}</button><button class="btn ghost" data-act="topics">${tr('Choose another topic')}</button></div>
+      <p class="footnote">${tr('Illustrative. Ranges are operating windows from public sources (checked December 2026), not quotes or SLAs. AFC process: 11–57 s from LacMusa receiving the request to completion (Aros figure), within the Canon §XII PoT limit of 15 minutes. Steps before the request and decisions by authorities keep their own timing.')}${sc.source ? ` ${tr('Reference:')} ${esc(sc.source)}` : ''}</p></div></section>`;
     story.innerHTML = html;
     const form = story.querySelector('#setup');
     if (form) {
@@ -1142,7 +1183,7 @@ const DATA = __DATA__;
     const ms = DWELL[id] !== undefined ? DWELL[id] : 3800;
     if (ms > 0 && current < scenes.length - 1) timer = setTimeout(() => step(1), reduced ? ms * 1.5 : ms);
     const pb = document.getElementById('play');
-    if (current === scenes.length - 1) { pb.textContent = '↺'; pb.setAttribute('aria-label', 'Play again'); playing = false; }
+    if (current === scenes.length - 1) { pb.textContent = '↺'; pb.setAttribute('aria-label', tr('Play again')); playing = false; }
   }
   const step = (dir) => {
     if (!visible) return;
@@ -1152,7 +1193,7 @@ const DATA = __DATA__;
   const setPlaying = (v) => {
     playing = v;
     const b = document.getElementById('play');
-    b.textContent = v ? '❚❚' : '▶'; b.setAttribute('aria-label', v ? 'Pause' : 'Play');
+    b.textContent = v ? '❚❚' : '▶'; b.setAttribute('aria-label', tr(v ? 'Pause' : 'Play'));
     if (v && current === scenes.length - 1) goScene(0); else schedule();
   };
   document.getElementById('prev').addEventListener('click', (e) => { e.stopPropagation(); step(-1); });
@@ -1180,6 +1221,11 @@ const DATA = __DATA__;
     if (e.key === ' ') { e.preventDefault(); setPlaying(!playing); }
   });
 
+  if (LANG === 'ka') {
+    const set = (sel, fn) => document.querySelectorAll(sel).forEach(fn);
+    set('.topics p.lead, #back, #hint', (el) => { el.textContent = tr(el.textContent.trim()); });
+    set('[aria-label]', (el) => { el.setAttribute('aria-label', tr(el.getAttribute('aria-label'))); });
+  }
   resize();
   requestAnimationFrame(frame);
   // deep link: #G06 opens a topic
