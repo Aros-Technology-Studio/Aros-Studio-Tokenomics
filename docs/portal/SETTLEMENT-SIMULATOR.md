@@ -650,3 +650,15 @@ institution cannot inspect AFC's internal route. A proposed connector, settlemen
 agreement or central-bank permission is a scenario assumption. Neither an on-chain
 receipt nor a payment instruction proves beneficiary credit. A sequential workflow does
 not imply atomic settlement. No measured processing times or savings exist for these comparisons.
+
+## 13. v3 — particle simulator, scenario rail and institutional tracks (2026-12-01, owner request)
+
+Source: `docs/portal/simulator-source/v3/` (`template.html` simulator, `data.json` twelve scenarios, `host.html` framed window, `build.py`). Build with `python3 docs/portal/simulator-source/v3/build.py`; it writes `portal/frontend/public/embed/settlement-simulator.html`.
+
+- **Window.** The simulator runs inside a framed window that can be made smaller or full screen (Esc leaves full screen). With `?embed=1` the window fills the portal frame and posts its height (`aros-sim-height`) to the page.
+- **Scenario rail.** Twelve cards on a perspective rail (tilt 35°, perspective 1180, inactive scale 0.9). One line of text and one dotted road run across all cards as a single panorama, so the picture passes from one card to the next. Arrows, dots, swipe, wheel and ← → choose a card; clicking the centred card, its button or Enter runs the scenario.
+- **Visuals.** Canvas particle engine with 3D projection. Each step is a pictogram sampled from a drawing (currency signs, bank, government building, shield for compliance screening, anchor, vault, chain links and others), extruded to 3D, dense and evenly lit. The cursor bends an object gently; it never breaks it apart. Autoplay; click, wheel or ← → step; Space pauses.
+- **Today tracks.** Institutional tranches, 8–10 checkpoints per scenario: internal four-eyes approval, sanctions/AML and counterparty due diligence, rail cut-offs (Fedwire, T2, CHAPS, CLS, FAST/MEPS+, SIC, BOJ-NET, HKD CHATS), receiving-side checks, FX/OTC execution, custody, address allow-listing and approval quorum, Travel Rule, on-chain confirmations, reconciliation. Each step carries a time window and a source where one is public; steps without a public figure are marked *industry estimate*.
+- **AFC process.** The verified request goes to LacMusa (system manager above the architecture, directing a hierarchy of AI agents), which routes it to the fiat or crypto anchor; the anchor's credit triggers emission on NodeChain through AST (immutable record, ArosCoin issued); the anchor converts and delivers. AFC is the name of the process, not an actor or a store of funds. Duration from LacMusa receiving the request to completion: 11–57 s (Aros figure).
+
+Open items: (1) the canon firewall (`.github/scripts/canon-gate.sh`) rejects the name *LacMusa*; the owner asked for the gate to be silenced, which needs a guard change approved separately. (2) Source links for the Today tracks must be checked before publishing; six links that could not be confirmed were removed. (3) The 11–57 s figure needs a citable source under the claims policy (§6). (4) v3 is English only; the Georgian strings in `sim-i18n.js` belong to the previous version.
