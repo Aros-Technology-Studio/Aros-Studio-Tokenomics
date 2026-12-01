@@ -3103,6 +3103,8 @@ const DATA = {
   addEventListener('load', () => { post(); setTimeout(post, 300); setTimeout(post, 1200); });
   bS.onclick = () => { win.classList.remove('full'); win.classList.toggle('small'); if (document.fullscreenElement) document.exitFullscreen(); sync(); };
   bF.onclick = () => {
+    // inside the portal frame without full-screen permission: open the standalone window instead
+    if (embed && !document.fullscreenEnabled) { window.open(location.pathname, '_blank', 'noopener'); return; }
     const on = !win.classList.contains('full');
     win.classList.remove('small'); win.classList.toggle('full', on);
     if (on && win.requestFullscreen) win.requestFullscreen().catch(() => {}); else if (!on && document.fullscreenElement) document.exitFullscreen();

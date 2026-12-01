@@ -52,8 +52,6 @@ export function SimulatorWindow({ src, title }: { src: string; title: string }) 
         src={`${src}?embed=1`}
         title={title}
         style={{ height }}
-        allow="fullscreen"
-        allowFullScreen
         onLoad={measure}
       />
     </div>
