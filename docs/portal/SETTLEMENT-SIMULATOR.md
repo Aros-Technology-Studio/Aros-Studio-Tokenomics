@@ -659,7 +659,7 @@ Source: `docs/portal/simulator-source/v3/` (`template.html`, `data.json` = live 
 
 - **Window.** Framed window that can be made smaller or full screen; with `?embed=1` it fills the portal frame and posts its height.
 - **Scenario rail.** Twelve dark glass cards on a perspective rail over a light page; one line of text and one dotted road run across all cards.
-- **Run view.** The particle animation plays in a dark card in the centre; the step title is on the left, the step text, elapsed time and the viewer's inputs on the right. Today runs along a road through its steps; With AFC is drawn as the live AFC layer: one bus with NodeChain above it.
+- **Run view.** The particle animation plays in a dark card in the centre; the step title is on the left, the step text, elapsed time and the viewer's inputs on the right. Today runs along a road through its steps; With AFC is drawn as a system view with crisp vector icons: institution (bank or government building) → AFC → fiat or crypto anchor (filling as funds arrive) → NodeChain · AST as linked ledger blocks (a new block at the PoT record) → anchor → recipient (wallet or bank). Each live step lights the part of the system its text names.
 - **Viewer's values.** Scenarios that had inputs in the live simulator (01) keep the same fields; the viewer's values replace the defaults in the texts and result rows.
 
 Open items: (1) The canon firewall (`.github/scripts/canon-gate.sh`) excludes this spec, `docs/portal/simulator-source/` and the built embed (owner ruling 2026-12-01). (2) Derived figures that the live simulator computed from the amount (fees) keep their default values when the viewer changes the amount.

@@ -723,16 +723,25 @@ if (LANG === 'ka') document.documentElement.lang = 'ka';
       scenes.push({ id: 't' + i, nodes: tNodes, active: i, path: tPath, litUntil: tN === 1 ? 1 : i / (tN - 1), tone: 'today',
         glyph: stepIcon((st[2] && st[2].kind) || kindOf(st[0]), i, tN, sc), glyphAt: [Math.max(-0.72, Math.min(1.0, nd[0])), nd[1] > 0 ? nd[1] - 0.5 : nd[1] + 0.5], glyphScale: 0.3, glyphTone: 'today', labels: sc.today.map((s) => s[0]) });
     });
-    const busBase = { nodes: aNodes, path: afcPathPts, tone: 'afc', bus: true, busLabel, labels: aLabels };
-    scenes.push({ ...busBase, id: 'switch', active: -1, litUntil: 0, glyph: 'hex', glyphAt: CHAIN, glyphScale: 0.32, glyphTone: 'gold' });
+    // With AFC: the system view (institution → AFC → anchor → NodeChain/AST → anchor → recipient).
+    // Each live step lights the part of the system its text names.
+    const F = sc.flow || {};
+    const labelsSys = { inst: F.inst || 'Institution', recv: F.recv || 'Recipient', left: `${tAnchor(F.srcKind || 'fiat')} · ${F.src || ''}`, right: `${tAnchor(F.dstKind || 'fiat')} · ${F.dst || ''}` };
+    const phaseOf = (txt) => /crypto anchor|convert|deliver|receives|wallet|payout|pays out|beneficiary|supplier receives|credited at|credit on/i.test(txt) ? 6
+      : /\bAST\b|ArosCoin|issu|NodeChain|PoT|record/i.test(txt) ? 5
+      : /credited|confirmed to AFC|confirmation|funds/i.test(txt) ? 4
+      : /routes?|anchor/i.test(txt) ? 3
+      : /submit|request|mandate/i.test(txt) ? 1 : 2;
+    const base = { sys: true, tone: 'afc', dstKind: F.dstKind || 'fiat', labelsSys, pack, nodes: [], path: [], labels: [] };
+    scenes.push({ ...base, id: 'switch', phase: 0 });
+    let phPrev = 1;
     sc.next.forEach((st, i) => {
-      const kind = kindOf(st[0] || st[1].join(' '));
-      const onChain = kind === 'hex';
-      const at = onChain ? CHAIN : [Math.max(-0.8, Math.min(0.8, aNodes[i][0])), aNodes[i][1] - 0.42];
-      scenes.push({ ...busBase, id: 'a' + i, active: i, litUntil: aN === 1 ? 1 : (i + 1) / aN,
-        glyph: stepIcon(kind, i, aN, sc), glyphAt: at, glyphScale: onChain ? 0.32 : 0.28, glyphTone: onChain ? 'gold' : 'afc' });
+      const txt = [].concat(st[0] || '', st[1]).join(' ');
+      const ph = Math.max(phPrev, i === 0 ? 1 : phaseOf(txt));
+      phPrev = ph;
+      scenes.push({ ...base, id: 'a' + i, phase: ph });
     });
-    scenes.push({ ...busBase, id: 'result', active: aNodes.length - 1, litUntil: 1, glyph: 'check', glyphAt: [0, -0.5], glyphScale: 0.3, glyphTone: 'afc' });
+    scenes.push({ ...base, id: 'result', phase: 7 });
   };
 
   /* =========================================================
@@ -760,12 +769,8 @@ if (LANG === 'ka') document.documentElement.lang = 'ka';
     // institution and recipient
     const obj = (name, n, c, s) => glyphPts(name, n).map(([x, y, z, e]) => [c[0] + x * s, c[1] + y * s, z * s, e]);
     const instPts = obj(sc.pack.inst, 330, SYS.inst, 0.21), recvPts = obj(sc.pack.recv, 330, SYS.recv, 0.21);
-    put(road, 330, (p, j) => { [p.tx, p.ty, p.tz, p.edge] = instPts[j]; p.kind = 'obj'; p.ocx = SYS.inst[0]; p.ph = 0; p.col = ph >= 1 ? 'afc' : 'base'; p.a = 1; });
-    put(road, 330, (p, j) => { [p.tx, p.ty, p.tz, p.edge] = recvPts[j]; p.kind = 'obj'; p.ocx = SYS.recv[0]; p.ph = 2; p.col = ph >= 6 ? 'gold' : 'dim'; p.a = ph >= 6 ? 1 : 0.75; });
-    // AI agents: tier 1 and tier 2, orbiting LacMusa
-    const aiLit = ph >= 2;
-    T1.forEach((c) => { const b = V.sphere(40, 0.045); put(road, 40, (p, j) => { p.tx = c[0] + b[j][0]; p.ty = c[1] + b[j][1]; p.tz = b[j][2]; p.kind = 'orbit'; p.col = aiLit ? 'afc' : 'dim'; p.a = 1; }); });
-    T2.forEach((c) => { const b = V.sphere(24, 0.032); put(road, 24, (p, j) => { p.tx = c[0] + b[j][0]; p.ty = c[1] + b[j][1]; p.tz = b[j][2]; p.kind = 'orbit'; p.col = aiLit ? 'base' : 'dim'; p.a = aiLit ? 1 : 0.6; }); });
+    put(road, 330, (p, j) => { [p.tx, p.ty, p.tz, p.edge] = instPts[j]; p.kind = 'obj'; p.ocx = SYS.inst[0]; p.ph = 0; p.col = ph >= 1 ? 'afc' : 'base'; p.a = 0.05; });
+    put(road, 330, (p, j) => { [p.tx, p.ty, p.tz, p.edge] = recvPts[j]; p.kind = 'obj'; p.ocx = SYS.recv[0]; p.ph = 2; p.col = ph >= 6 ? 'gold' : 'dim'; p.a = 0.05; });
     // reservoirs: intake anchor (left) and payout anchor (right); level rises as funds arrive
     const leftLevel = ph >= 4 ? 0.78 : ph >= 3 ? 0.35 : 0.18;
     const rightLevel = ph >= 6 ? 0.25 : 0.7;
@@ -777,27 +782,27 @@ if (LANG === 'ka') document.documentElement.lang = 'ka';
     };
     const anchorAt = (c, n, level, tone, ph0) => { const pts = obj('anchor', n, c, 0.23); put(road, n, (p, j) => {
       [p.tx, p.ty, p.tz, p.edge] = pts[j]; p.kind = 'obj'; p.ocx = c[0]; p.ph = ph0;
-      const filled = p.ty > c[1] + 0.23 - 0.46 * level; p.col = filled ? tone : 'dim'; p.a = filled ? 1 : 0.55; }); };
+      const filled = p.ty > c[1] + 0.23 - 0.46 * level; p.col = filled ? tone : 'dim'; p.a = filled ? 0.06 : 0.03; }); };
     anchorAt(SYS.left, 360, leftLevel, 'afc', 1);
     anchorAt(SYS.right, road.length - k, rightLevel, sc.dstKind === 'crypto' ? 'gold' : 'afc', 3);
-    // LacMusa core: dense rotating sphere
+    // AFC core: soft rotating sphere under the crisp ring
     k = 0;
     const coreBright = ph >= 1;
     put(glyph, 560, (p) => {
       const s = GLYPHS.globe(1)[0];
       const u = Math.random() * Math.PI * 2, y = rand(-1, 1), r = Math.sqrt(1 - y * y);
       p.tx = SYS.core[0] + Math.cos(u) * r * 0.16; p.ty = SYS.core[1] + y * 0.16; p.tz = Math.sin(u) * r * 0.16;
-      p.kind = 'core'; p.col = coreBright ? 'afc' : 'base'; p.a = 1;
+      p.kind = 'core'; p.col = coreBright ? 'afc' : 'base'; p.a = 0.18;
     });
     // NodeChain crystal: blocks; a new immutable block crystallises at emission
     const nBlocks = ph >= 5 ? 4 : 3;
     const centers = blockCenters(4);
     put(glyph, 440, (p, j) => {
       const b = j % 4;
-      if (b >= nBlocks) { p.tx = SYS.chain[0] + rand(-0.6, 0.6); p.ty = SYS.chain[1] + rand(-0.35, 0.35); p.tz = rand(-0.4, 0.4); p.col = 'dim'; p.a = 0.25; p.kind = 'fixed'; return; }
+      if (b >= nBlocks) { p.tx = SYS.chain[0] + rand(-0.6, 0.6); p.ty = SYS.chain[1] + rand(-0.35, 0.35); p.tz = rand(-0.4, 0.4); p.col = 'dim'; p.a = 0.04; p.kind = 'fixed'; return; }
       const pt = xf(V.hexPrism(1, 0.1, 0.1), { rx: 0.55 })[0];
       p.tx = centers[b][0] + (4 - nBlocks) * 0.13 + pt[0]; p.ty = centers[b][1] + pt[1]; p.tz = pt[2];
-      p.col = b === 3 ? 'gold' : 'gold'; p.a = b === 3 ? 1 : 0.8; p.kind = 'fixed';
+      p.col = 'gold'; p.a = 0.03; p.kind = 'fixed';
     });
     // ArosCoin: parked inside the crystal until emission, then flows to the payout anchor and the recipient
     const sp = streamPath();
@@ -809,7 +814,7 @@ if (LANG === 'ka') document.documentElement.lang = 'ka';
         p.lit = ph >= 6 ? 1 : 0.42; p.col = 'gold'; p.tz = rand(-0.02, 0.02);
       } else {
         p.kind = 'fixed'; p.tx = SYS.chain[0] + rand(-0.4, 0.4); p.ty = SYS.chain[1] + rand(-0.12, 0.12); p.tz = rand(-0.1, 0.1);
-        p.col = ph >= 7 ? 'gold' : 'dim'; p.a = ph >= 7 ? 0.7 : 0.25;
+        p.col = ph >= 7 ? 'gold' : 'dim'; p.a = 0.04;
       }
     });
     amb.forEach((p) => { if (p.tx === 0 && p.ty === 0) { p.tx = rand(-3.4, 3.4); p.ty = rand(-2.2, 2.2); p.tz = rand(-1.5, 1.5); } p.a = 0.3; p.col = 'base'; p.kind = 'amb'; });
@@ -842,13 +847,6 @@ if (LANG === 'ka') document.documentElement.lang = 'ka';
       ctx.fillText(text, x, y + dy); ctx.restore();
     };
     const BLUE = '#8fb0ff', GOLD = '#f5c96a', DIM = 'rgba(255,255,255,0.16)';
-    // hierarchy: LacMusa → tier 1 → tier 2, no seams between levels
-    const aiOn = ph >= 2;
-    T1.forEach((t, i) => {
-      const p1 = orbitPt(t);
-      line(SYS.core, p1, aiOn ? BLUE : DIM, aiOn ? 1.6 : 1, 1);
-      [T2[i * 2], T2[i * 2 + 1]].forEach((t2) => line(p1, orbitPt(t2), aiOn ? 'rgba(143,176,255,0.7)' : DIM, 1, 1));
-    });
     // routes between parts of the system
     const on = (cond, color) => (cond ? color : DIM);
     line(SYS.inst, SYS.core, on(ph >= 1, BLUE), ph === 1 ? 2.6 : 1.4, 1);
@@ -856,17 +854,17 @@ if (LANG === 'ka') document.documentElement.lang = 'ka';
     line(SYS.core, SYS.chain, on(ph >= 5, GOLD), ph === 5 ? 2.6 : 1.4, 1, [5, 5]);
     line(SYS.chain, SYS.right, on(ph >= 6, GOLD), ph === 6 ? 2.2 : 1.2, 1, [2, 6]);
     line(SYS.right, SYS.recv, on(ph >= 6, GOLD), ph === 6 ? 2.6 : 1.4, 1);
-    line(SYS.core, SYS.right, on(ph >= 6, BLUE), 1, 0.7, [3, 6]);
+    line(SYS.core, SYS.right, on(ph >= 6, BLUE), 1.2, 0.8, [3, 6]);
+    drawIcons(sc, ph, P2, scale, a);
     // labels
     const L = sc.labelsSys;
-    label(SYS.inst, L.inst, ph >= 1 ? BLUE : 'rgba(244,244,245,0.6)', 0.2 * scale);
-    label(SYS.core, 'LacMusa', '#ffffff', -0.24 * scale, 13, 600);
-    label(SYS.core, tr('AI agents · one hierarchy'), 'rgba(244,244,245,0.5)', 0.62 * scale, 11, 400);
-    label(SYS.left, L.left, ph >= 3 ? BLUE : 'rgba(244,244,245,0.6)', 0.25 * scale);
-    label(SYS.right, L.right, ph >= 6 ? (sc.dstKind === 'crypto' ? GOLD : BLUE) : 'rgba(244,244,245,0.6)', 0.25 * scale);
-    label(SYS.chain, 'NodeChain · AST', GOLD, -0.2 * scale, 12, 600);
-    if (ph >= 5) label(SYS.chain, tr('immutable record · ArosCoin issued'), 'rgba(245,201,106,0.75)', 0.2 * scale, 11, 400);
-    label(SYS.recv, L.recv, ph >= 6 ? GOLD : 'rgba(244,244,245,0.6)', 0.2 * scale);
+    label(SYS.inst, L.inst, ph >= 1 ? BLUE : 'rgba(244,244,245,0.6)', 0.25 * scale);
+
+    label(SYS.left, L.left, ph >= 3 ? BLUE : 'rgba(244,244,245,0.6)', 0.3 * scale);
+    label(SYS.right, L.right, ph >= 6 ? (sc.dstKind === 'crypto' ? GOLD : BLUE) : 'rgba(244,244,245,0.6)', 0.3 * scale);
+    label(SYS.chain, 'NodeChain · AST', GOLD, -0.17 * scale, 12, 600);
+    if (ph >= 5) label(SYS.chain, 'PoT record', 'rgba(245,201,106,0.85)', 0.17 * scale, 11, 500);
+    label(SYS.recv, L.recv, ph >= 6 ? GOLD : 'rgba(244,244,245,0.6)', 0.25 * scale);
     // the transaction as a comet along the active route
     const route = COMET[ph] && COMET[ph]();
     if (route) {
@@ -880,13 +878,94 @@ if (LANG === 'ka') document.documentElement.lang = 'ka';
         ctx.beginPath(); ctx.arc(x, y, Math.max(0.6, 5 - i * 0.25), 0, Math.PI * 2); ctx.fill();
       }
     }
-    // LacMusa approval pulse when it takes over
+    // AFC checks the request: a pulse around the core
     if (ph === 2 && !reduced) {
       const t = (time * 0.6) % 1;
       const [x, y] = P2(SYS.core);
       ctx.save(); ctx.strokeStyle = `rgba(143,176,255,${1 - t})`; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(x, y, (0.16 + t * 0.45) * scale, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
     }
+  };
+
+  /* Crisp vector icons for the system view: bank / government, AFC ring, anchors with a fill level,
+     NodeChain as linked ledger blocks, wallet. Drawn on top of the particle texture. */
+  const drawIcons = (sc, ph, P2, scale, a) => {
+    const BLUE = '143,176,255', GOLD = '245,201,106', DIMC = '150,152,165';
+    const stroke = (rgb, on) => { ctx.strokeStyle = `rgba(${rgb},${on ? 0.95 : 0.45})`; ctx.fillStyle = `rgba(${rgb},${on ? 0.14 : 0.05})`; ctx.lineWidth = Math.max(1.4, scale * 0.011); ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.shadowColor = `rgba(${rgb},0.6)`; ctx.shadowBlur = on ? 10 : 0; };
+    const bank = (c, s, rgb, on) => {
+      const [x, y] = P2(c); ctx.save(); stroke(rgb, on);
+      ctx.beginPath(); ctx.moveTo(x - s, y - 0.35 * s); ctx.lineTo(x, y - 0.95 * s); ctx.lineTo(x + s, y - 0.35 * s); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.strokeRect(x - 0.9 * s, y - 0.32 * s, 1.8 * s, 0.14 * s);
+      for (let i = 0; i < 4; i++) { const cxp = x - 0.62 * s + i * 0.413 * s; ctx.beginPath(); ctx.moveTo(cxp, y - 0.14 * s); ctx.lineTo(cxp, y + 0.62 * s); ctx.stroke(); }
+      ctx.strokeRect(x - 0.92 * s, y + 0.64 * s, 1.84 * s, 0.13 * s); ctx.strokeRect(x - 1.04 * s, y + 0.8 * s, 2.08 * s, 0.13 * s);
+      ctx.restore();
+    };
+    const gov = (c, s, rgb, on) => {
+      const [x, y] = P2(c); ctx.save(); stroke(rgb, on);
+      ctx.beginPath(); ctx.arc(x, y - 0.3 * s, 0.5 * s, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x, y - 0.8 * s); ctx.lineTo(x, y - 1.15 * s); ctx.lineTo(x + 0.3 * s, y - 1.05 * s); ctx.lineTo(x, y - 0.95 * s); ctx.stroke();
+      ctx.strokeRect(x - 0.85 * s, y - 0.28 * s, 1.7 * s, 0.13 * s);
+      for (let i = 0; i < 5; i++) { const cxp = x - 0.64 * s + i * 0.32 * s; ctx.beginPath(); ctx.moveTo(cxp, y - 0.12 * s); ctx.lineTo(cxp, y + 0.62 * s); ctx.stroke(); }
+      ctx.strokeRect(x - 0.95 * s, y + 0.64 * s, 1.9 * s, 0.14 * s);
+      ctx.restore();
+    };
+    const wallet = (c, s, rgb, on) => {
+      const [x, y] = P2(c); ctx.save(); stroke(rgb, on);
+      const r = 0.12 * s; ctx.beginPath(); ctx.roundRect(x - s, y - 0.62 * s, 2 * s, 1.3 * s, r); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x - s, y - 0.62 * s); ctx.lineTo(x + 0.55 * s, y - 0.95 * s); ctx.lineTo(x + 0.7 * s, y - 0.62 * s); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(x + 0.35 * s, y - 0.12 * s, 0.75 * s, 0.42 * s, 0.1 * s); ctx.stroke();
+      ctx.beginPath(); ctx.arc(x + 0.6 * s, y + 0.09 * s, 0.07 * s, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    };
+    const anchorPath = (x, y, s) => {
+      const p = new Path2D();
+      p.arc(x, y - 0.78 * s, 0.16 * s, 0, Math.PI * 2);
+      p.moveTo(x, y - 0.62 * s); p.lineTo(x, y + 0.82 * s);
+      p.moveTo(x - 0.45 * s, y - 0.32 * s); p.lineTo(x + 0.45 * s, y - 0.32 * s);
+      p.moveTo(x - 0.78 * s, y + 0.18 * s); p.quadraticCurveTo(x - 0.7 * s, y + 0.86 * s, x, y + 0.86 * s); p.quadraticCurveTo(x + 0.7 * s, y + 0.86 * s, x + 0.78 * s, y + 0.18 * s);
+      p.moveTo(x - 0.96 * s, y + 0.32 * s); p.lineTo(x - 0.78 * s, y + 0.18 * s); p.lineTo(x - 0.62 * s, y + 0.36 * s);
+      p.moveTo(x + 0.96 * s, y + 0.32 * s); p.lineTo(x + 0.78 * s, y + 0.18 * s); p.lineTo(x + 0.62 * s, y + 0.36 * s);
+      return p;
+    };
+    const anchor = (c, s, rgb, on, level) => {
+      const [x, y] = P2(c); const path = anchorPath(x, y, s);
+      // reserve level: a filled column behind the anchor, rising from the bottom
+      ctx.save(); ctx.beginPath(); ctx.roundRect(x - 1.05 * s, y - 1.05 * s, 2.1 * s, 2.05 * s, 0.25 * s);
+      ctx.strokeStyle = `rgba(${rgb},${on ? 0.35 : 0.15})`; ctx.lineWidth = 1; ctx.stroke(); ctx.clip();
+      const top = y + 1.0 * s - 2.05 * s * level; ctx.fillStyle = `rgba(${rgb},${on ? 0.18 : 0.08})`; ctx.fillRect(x - 1.05 * s, top, 2.1 * s, y + 1.0 * s - top);
+      ctx.restore();
+      ctx.save(); stroke(rgb, on); ctx.lineWidth = Math.max(1.8, scale * 0.014); ctx.stroke(path); ctx.restore();
+    };
+    const blocks = (c, s, n, newOn) => {
+      const [x0, y0] = P2(c); const bw = 0.62 * s, gap = 0.34 * s, total = 4 * bw + 3 * gap;
+      for (let i = 0; i < 4; i++) {
+        const x = x0 - total / 2 + i * (bw + gap), y = y0 - bw / 2;
+        const exists = i < n, fresh = i === 3 && newOn;
+        ctx.save(); stroke(GOLD, exists); if (!exists) { ctx.setLineDash([3, 4]); ctx.shadowBlur = 0; }
+        if (fresh) { ctx.shadowBlur = 18; ctx.fillStyle = 'rgba(245,201,106,0.3)'; }
+        ctx.beginPath(); ctx.roundRect(x, y, bw, bw, 0.1 * s); if (exists) ctx.fill(); ctx.stroke();
+        if (exists) { for (let k = 1; k <= 3; k++) { ctx.beginPath(); ctx.moveTo(x + 0.16 * bw, y + k * bw / 4); ctx.lineTo(x + 0.84 * bw, y + k * bw / 4); ctx.globalAlpha = 0.6; ctx.stroke(); ctx.globalAlpha = 1; } }
+        ctx.restore();
+        if (i < 3) { ctx.save(); stroke(GOLD, i + 1 < n); ctx.shadowBlur = 0; ctx.beginPath(); ctx.moveTo(x + bw, y0); ctx.lineTo(x + bw + gap, y0); ctx.stroke(); ctx.restore(); }
+      }
+    };
+    const s = scale * 0.13;
+    ctx.save(); ctx.globalAlpha = a;
+    const instIcon = sc.pack && sc.pack.inst === 'gov' ? gov : bank;
+    instIcon(SYS.inst, s, ph >= 1 ? BLUE : DIMC, ph >= 1);
+    const recvCrypto = sc.dstKind === 'crypto';
+    (recvCrypto ? wallet : (sc.pack && sc.pack.recv === 'gov' ? gov : bank))(SYS.recv, s, ph >= 6 ? GOLD : DIMC, ph >= 6);
+    // AFC core ring with its name
+    const [cx0, cy0] = P2(SYS.core);
+    ctx.save(); stroke(BLUE, ph >= 1); ctx.lineWidth = Math.max(1.6, scale * 0.012);
+    ctx.beginPath(); ctx.arc(cx0, cy0, 0.19 * scale, 0, Math.PI * 2); ctx.stroke();
+    ctx.shadowBlur = 0; ctx.fillStyle = ph >= 1 ? '#ffffff' : 'rgba(244,244,245,0.7)'; ctx.font = `600 ${Math.round(Math.max(13, scale * 0.085))}px Inter, system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('AFC', cx0, cy0); ctx.restore();
+    const leftLevel = ph >= 4 ? 0.8 : ph >= 3 ? 0.4 : 0.15, rightLevel = ph >= 6 ? 0.25 : 0.75;
+    anchor(SYS.left, s * 0.95, BLUE, ph >= 3, leftLevel);
+    anchor(SYS.right, s * 0.95, recvCrypto ? GOLD : BLUE, ph >= 6, rightLevel);
+    blocks(SYS.chain, s * 1.05, ph >= 5 ? 4 : 3, ph === 5);
+    ctx.restore();
   };
 
   const COLORS = { base: [230, 232, 245], dim: [120, 122, 135], today: [255, 179, 107], afc: [143, 176, 255], gold: [245, 201, 106] };
