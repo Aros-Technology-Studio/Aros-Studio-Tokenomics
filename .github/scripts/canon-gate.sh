@@ -25,9 +25,14 @@ EXCLUDES=(
   --exclude=rules.md
   --exclude=AST_RULES.yaml
   --exclude-dir=rules
-  # Settlement Simulator (portal edge, illustrative model) names LacMusa and the
-  # anchors to show the AFC process. Product-owner ruling 2026-12-01: the firewall
-  # does not apply to the simulator spec, its source or its built embed.
+)
+
+# Settlement Simulator (portal edge, illustrative model) names LacMusa and the
+# anchors to show the AFC process. Product-owner ruling 2026-12-01: the FIREWALL
+# (names only) does not apply to the simulator spec, its source or its built
+# embed. The vocabulary gate still scans them.
+FIREWALL_EXCLUDES=(
+  "${EXCLUDES[@]}"
   --exclude=SETTLEMENT-SIMULATOR.md
   --exclude-dir=simulator-source
   --exclude=settlement-simulator.html
@@ -46,7 +51,7 @@ VOCAB='reward|incentive|stimulus'
 
 fail=0
 
-fw="$(grep -RInE "$FIREWALL" . "${EXCLUDES[@]}" 2>/dev/null || true)"
+fw="$(grep -RInE "$FIREWALL" . "${FIREWALL_EXCLUDES[@]}" 2>/dev/null || true)"
 if [ -n "$fw" ]; then
   echo "::error::Firewall breach — the AST canon forbids ALB / LacMusa / Anchor / bridge references. The reserve is AST's own."
   echo "$fw"
