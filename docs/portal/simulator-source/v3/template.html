@@ -1252,7 +1252,7 @@ if (LANG === 'ka') document.documentElement.lang = 'ka';
     if (i >= 0) goScene(i);
   });
   addEventListener('click', (e) => {
-    if (!visible || e.target.closest('button, a, .controls, .bar, form, input, select, label')) return;
+    if (!visible || e.target.closest('button, a, .controls, .bar, .rail, form, input, select, label')) return;
     step(1);
   });
   addEventListener('wheel', (e) => {
@@ -1264,6 +1264,7 @@ if (LANG === 'ka') document.documentElement.lang = 'ka';
   }, { passive: true });
   addEventListener('keydown', (e) => {
     if (!visible || e.target.closest && e.target.closest('input, select, textarea')) return;
+    if (e.key === ' ' && e.target.closest && e.target.closest('button, a')) return;  // let focused buttons take Space
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') step(1);
     if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') step(-1);
     if (e.key === ' ') { e.preventDefault(); setPlaying(!playing); }
@@ -1280,8 +1281,10 @@ if (LANG === 'ka') document.documentElement.lang = 'ka';
   resize();
   requestAnimationFrame(frame);
   // deep link: #G06 opens a topic
-  const hash = decodeURIComponent(location.hash.slice(1));
-  const pre = DATA.scenarios.find((s) => s.no === hash);
+  // inside the host's srcdoc frame the bookmark is on the outer page
+  let rawHash = location.hash; try { if (!rawHash && parent !== window) rawHash = parent.location.hash; } catch (e) { /* cross-origin */ }
+  const hash = decodeURIComponent((rawHash || '').slice(1));
+  const pre = hash && DATA.scenarios.find((s) => s.key === hash || s.no === hash);
   if (pre) open(pre);
 })();
 </script>

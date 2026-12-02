@@ -1293,7 +1293,7 @@ if (LANG === &#x27;ka&#x27;) document.documentElement.lang = &#x27;ka&#x27;;
     if (i &gt;= 0) goScene(i);
   });
   addEventListener(&#x27;click&#x27;, (e) =&gt; {
-    if (!visible || e.target.closest(&#x27;button, a, .controls, .bar, form, input, select, label&#x27;)) return;
+    if (!visible || e.target.closest(&#x27;button, a, .controls, .bar, .rail, form, input, select, label&#x27;)) return;
     step(1);
   });
   addEventListener(&#x27;wheel&#x27;, (e) =&gt; {
@@ -1305,6 +1305,7 @@ if (LANG === &#x27;ka&#x27;) document.documentElement.lang = &#x27;ka&#x27;;
   }, { passive: true });
   addEventListener(&#x27;keydown&#x27;, (e) =&gt; {
     if (!visible || e.target.closest &amp;&amp; e.target.closest(&#x27;input, select, textarea&#x27;)) return;
+    if (e.key === &#x27; &#x27; &amp;&amp; e.target.closest &amp;&amp; e.target.closest(&#x27;button, a&#x27;)) return;  // let focused buttons take Space
     if (e.key === &#x27;ArrowRight&#x27; || e.key === &#x27;ArrowDown&#x27;) step(1);
     if (e.key === &#x27;ArrowLeft&#x27; || e.key === &#x27;ArrowUp&#x27;) step(-1);
     if (e.key === &#x27; &#x27;) { e.preventDefault(); setPlaying(!playing); }
@@ -1321,8 +1322,10 @@ if (LANG === &#x27;ka&#x27;) document.documentElement.lang = &#x27;ka&#x27;;
   resize();
   requestAnimationFrame(frame);
   // deep link: #G06 opens a topic
-  const hash = decodeURIComponent(location.hash.slice(1));
-  const pre = DATA.scenarios.find((s) =&gt; s.no === hash);
+  // inside the host&#x27;s srcdoc frame the bookmark is on the outer page
+  let rawHash = location.hash; try { if (!rawHash &amp;&amp; parent !== window) rawHash = parent.location.hash; } catch (e) { /* cross-origin */ }
+  const hash = decodeURIComponent((rawHash || &#x27;&#x27;).slice(1));
+  const pre = hash &amp;&amp; DATA.scenarios.find((s) =&gt; s.key === hash || s.no === hash);
   if (pre) open(pre);
 })();
 &lt;/script&gt;
