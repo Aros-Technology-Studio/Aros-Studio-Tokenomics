@@ -201,14 +201,14 @@
 <canvas id="field" aria-hidden="true"></canvas>
 
 <header class="bar">
-  <div class="title">Settlement Simulator <span>· Today vs the AFC process</span></div>
+  <div class="title">Settlement Simulator <span>· AROS TECHNOlogic · AFC &amp; AST</span></div>
   <button id="back" hidden>← All topics</button>
 </header>
 
 <main class="topics" id="topics">
   <div class="head">
     <h1>Settlement Simulator</h1>
-    <p class="lead">Twelve institutional processes. Watch each run today, then through the AFC process, managed by LacMusa.</p>
+    <p class="lead">Pick a topic, enter your own data, then watch the same process run today and with AFC.</p>
   </div>
   <section class="prail" id="prail" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Scenarios">
     <div class="stage"><div class="track" id="grid"></div></div>
@@ -236,7 +236,6 @@ const LANG = (() => {
 })();
 const DATA = __DATA__;  // texts as in the live simulator; Georgian comes from the live sim-i18n.js overlay
 const UI_KA = {
-  'Twelve institutional processes. Watch each run today, then through the AFC process, managed by LacMusa.': 'თორმეტი ინსტიტუციური პროცესი. ნახეთ, როგორ მიმდინარეობს თითოეული დღეს და როგორ — AFC პროცესით, რომელსაც LacMusa მართავს.',
   '← All topics': '← ყველა თემა',
   "Fiat to a crypto wallet": "ფიატიდან კრიპტოსაფულემდე",
   "Cross-border public contract payment": "საჯარო კონტრაქტის ტრანსსასაზღვრო გადახდა",
@@ -251,8 +250,6 @@ const UI_KA = {
   "Funding a payment before a local cutoff": "გადახდის დაფინანსება ადგილობრივ ბოლო ვადამდე",
   "Funding a digital bond purchase in CHF": "ციფრული ობლიგაციის შესყიდვის დაფინანსება CHF-ში",
   'Settlement Simulator': "ანგარიშსწორების სიმულატორი",
-  'Today vs the AFC process': "დღევანდელი პრაქტიკა და AFC პროცესი",
-  'One process. LacMusa runs it.': "ერთი პროცესი. მას LacMusa მართავს.",
   'Same end point.': "იგივე საბოლოო წერტილი.",
   'Run scenario →': 'სცენარის გაშვება →',
   'Click, scroll or ← → to step · Space to pause': '← → ნაბიჯი · Space — პაუზა',
@@ -266,11 +263,6 @@ const UI_KA = {
   'Run with these values': 'ამ მნიშვნელობებით გაშვება',
   'Source:': 'წყარო:',
   'Before the AFC process:': 'AFC პროცესამდე:',
-  'LacMusa receives the request → completion · 11–57 s': 'LacMusa იღებს მოთხოვნას → დასრულება · 11–57 წმ',
-  'The institution sends its verified transaction into the AFC process. LacMusa, the system manager above the architecture, receives it, routes it to an anchor, has AST record it on NodeChain and directs the payout. The anchors move the money from their own reserves.':
-    'ინსტიტუცია თავის დადასტურებულ ტრანზაქციას AFC პროცესში აგზავნის. LacMusa — სისტემის მმართველი არქიტექტურის თავზე — იღებს მას, მიმართავს ანკერისკენ, AST-ს NodeChain-ზე ჩააწერინებს და მართავს გადახდას. ანკერები ფულს საკუთარი რეზერვებიდან გადაადგილებენ.',
-  'Illustrative. Ranges are operating windows from public sources (checked December 2026), not quotes or SLAs. AFC process: 11–57 s from LacMusa receiving the request to completion (Aros figure), within the Canon §XII PoT limit of 15 minutes. Steps before the request and decisions by authorities keep their own timing.':
-    'საილუსტრაციო მოდელი. დიაპაზონები საჯარო წყაროებიდან აღებული სამუშაო ფანჯრებია (შემოწმებულია 2026 წლის დეკემბერში) და არა კოტირება ან SLA. AFC პროცესი: 11–57 წმ LacMusa-ს მიერ მოთხოვნის მიღებიდან დასრულებამდე (Aros-ის მონაცემი), Canon §XII-ის PoT ლიმიტის — 15 წუთის — ფარგლებში. მოთხოვნამდე არსებული ნაბიჯები და უწყებების გადაწყვეტილებები საკუთარ ვადებს ინარჩუნებს.',
   'Reference:': 'წყარო:',
   'AI agents · one hierarchy': 'AI აგენტები · ერთი იერარქია',
   'immutable record · ArosCoin issued': 'უცვლელი ჩანაწერი · ArosCoin გამოშვებულია',
@@ -1045,7 +1037,7 @@ if (LANG === 'ka') document.documentElement.lang = 'ka';
      Each card shows its own slice, so the picture passes from one card to the next. */
   const SCN = DATA.scenarios, NS = SCN.length;
   const prail = document.getElementById('prail'), pdots = document.getElementById('pdots');
-  const PANO_TEXT = tr('Today  →  the AFC process  ·  twelve institutional cases  ·  one request, one record');
+  const PANO_TEXT = 'Settlement Simulator  ·  Today  →  With AFC  ·  AROS TECHNOlogic · AFC & AST';
   let pIdx = 0, CW = 300, GAP = 10;
   const cards = SCN.map((sc, i) => {
     const b = document.createElement('button');
@@ -1187,16 +1179,16 @@ if (LANG === 'ka') document.documentElement.lang = 'ka';
     const tN = sc.today.length, aN = sc.next.length;
     const tTag = 'Today', aTag = sc.nextTag || 'With AFC';
     const head = (st, tag) => st[0] || tag;
-    let html = `<section data-i="0"><div class="panel top"><span class="kicker">${esc(tr(sc.group))} · ${esc(sc.no)}</span><h2>${hd(tr(sc.name))}</h2>${flowLine}</div><div class="panel bottom"><p>${esc(sc.mandate)}</p>${sc.inputs && sc.inputs.length ? setupForm(sc) : ''}</div></section>`;
+    let html = `<section data-i="0"><div class="panel top"><span class="kicker">${esc(tr(sc.group))} · ${esc(sc.no)}</span><h2>${hd(tr(sc.name))}</h2>${flowLine}</div><div class="panel bottom"><p>${esc(sc.mandate)}</p>${sc.inputs && sc.inputs.length ? setupForm(sc) : ''}${sc.todayWindow ? `<span class="chip">${/[–\d]/.test(sc.todayWindow) && !/sequence/i.test(sc.todayWindow) ? 'realistic operating window · ' : ''}${esc(sc.todayWindow)}</span>` : ''}</div></section>`;
     sc.today.forEach((st, i) => {
       html += `<section class="today" data-i="${1 + i}"><div class="panel top"><span class="kicker"><i class="dot"></i><b>${tTag}</b> · ${stepOf(i + 1, tN)}</span><h3>${hd(head(st, tTag))}</h3>${flowLine}</div><div class="panel bottom">${caps(st[1])}${st[2] && st[2].elapsed ? `<span class="chip">T+ ${esc(st[2].elapsed)}</span>` : ''}</div></section>`;
     });
-    html += `<section class="afc" data-i="${1 + tN}"><div class="panel top"><span class="kicker"><i class="dot"></i><b>${esc(aTag)}</b></span><h2>${hd(sc.nextTitle || aTag)}</h2>${flowLine}</div><div class="panel bottom">${sc.band ? `<span class="chip">${esc(sc.band)}</span>` : ''}</div></section>`;
+    html += `<section class="afc" data-i="${1 + tN}"><div class="panel top"><span class="kicker"><i class="dot"></i><b>${esc(aTag)}</b></span><h2>${hd(sc.nextTitle || aTag)}</h2>${flowLine}</div><div class="panel bottom">${sc.nextWindow ? `<span class="chip">${/[–\d]/.test(sc.nextWindow) && !/sequence/i.test(sc.nextWindow) ? 'realistic operating window · ' : ''}${esc(sc.nextWindow)}</span>` : ''}</div></section>`;
     sc.next.forEach((st, i) => {
       html += `<section class="afc" data-i="${2 + tN + i}"><div class="panel top"><span class="kicker"><i class="dot"></i><b>${esc(aTag)}</b> · ${stepOf(i + 1, aN)}</span><h3>${hd(head(st, aTag))}</h3>${flowLine}</div><div class="panel bottom">${caps(st[1])}${st[2] && st[2].elapsed ? `<span class="chip">T+ ${esc(st[2].elapsed)}</span>` : ''}</div></section>`;
     });
     html += `<section class="result" data-i="${2 + tN + aN}"><div class="panel top"><span class="kicker">${esc(sc.outcome || '')}</span><h2>${hd(tr(sc.name))}</h2>${flowLine}</div><div class="panel bottom">
-      <div class="compare"><div class="row t"><span>${tTag}</span>${rowsHtml(sc.summaryToday)}</div><div class="row a"><span>${esc(aTag)}</span>${rowsHtml(sc.summaryNext)}</div></div>
+      <div class="compare"><div class="row t"><span>${tTag}</span>${rowsHtml(sc.summaryToday)}${sc.todayWindow ? `<span class="chip">${/[–\d]/.test(sc.todayWindow) && !/sequence/i.test(sc.todayWindow) ? 'realistic operating window · ' : ''}${esc(sc.todayWindow)}</span>` : ''}</div><div class="row a"><span>${esc(aTag)}</span>${rowsHtml(sc.summaryNext)}${sc.nextWindow ? `<span class="chip">${/[–\d]/.test(sc.nextWindow) && !/sequence/i.test(sc.nextWindow) ? 'realistic operating window · ' : ''}${esc(sc.nextWindow)}</span>` : ''}</div></div>
       <div class="actions"><button class="btn light" data-act="replay">${tr('Replay')}</button><button class="btn ghost" data-act="topics">${tr('Choose another topic')}</button></div>
       <p class="footnote">${esc(sc.assumption || '')}${sc.source ? ` <a href="${esc(sc.source)}" target="_blank" rel="noopener noreferrer">Baseline reference</a>` : ''}</p></div></section>`;
     story.innerHTML = html;
@@ -1281,7 +1273,7 @@ if (LANG === 'ka') document.documentElement.lang = 'ka';
     const set = (sel, fn) => document.querySelectorAll(sel).forEach(fn);
     set('.topics p.lead, #back, #hint', (el) => { el.textContent = tr(el.textContent.trim()); });
     set('.topics h1', (el) => { el.textContent = tr('Settlement Simulator'); });
-    set('.bar .title', (el) => { el.innerHTML = `${esc(tr('Settlement Simulator'))} <span>· ${esc(tr('Today vs the AFC process'))}</span>`; });
+    set('.bar .title', (el) => { el.innerHTML = `${esc(tr('Settlement Simulator'))} <span>· AROS TECHNOlogic · AFC &amp; AST</span>`; });
     document.title = tr('Settlement Simulator');
     set('[aria-label]', (el) => { el.setAttribute('aria-label', tr(el.getAttribute('aria-label'))); });
   }

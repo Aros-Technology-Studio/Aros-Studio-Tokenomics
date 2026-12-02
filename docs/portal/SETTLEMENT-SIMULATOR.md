@@ -653,7 +653,7 @@ not imply atomic settlement. No measured processing times or savings exist for t
 
 ## 13. v3 — new presentation of the live simulator (2026-12-01/02, owner request)
 
-**Content is unchanged.** The twelve scenarios, their inputs, every Today and With AFC step text, the result rows and the notes are taken verbatim from the live simulator (`portal/home-copy`, commit df0cf99), extracted by running the live page. Only the presentation is new. Georgian uses the live overlay `sim-i18n.js` unchanged; scenario names are additionally translated (owner request).
+**Content is unchanged.** The twelve scenarios, their inputs, every Today and With AFC step text, the result rows and the notes are taken verbatim from the live simulator (`portal/home-copy`, commit df0cf99), extracted by running the live page; the per-track "realistic operating window" labels come from the 23 November version on `main` (7d941c8), whose scenario texts are identical. Only the presentation is new. Georgian uses the live overlay `sim-i18n.js` unchanged; scenario names are additionally translated (owner request).
 
 Source: `docs/portal/simulator-source/v3/` (`template.html`, `data.json` = live content, `host.html`, `build.py`). Build with `python3 docs/portal/simulator-source/v3/build.py`; it writes `portal/frontend/public/embed/settlement-simulator.html`, which loads `sim-i18n.js` from the same folder.
 
