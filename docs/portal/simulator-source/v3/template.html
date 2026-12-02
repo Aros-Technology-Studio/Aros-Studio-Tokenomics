@@ -120,6 +120,11 @@
   /* text that sits over the animation gets a milky glass plate so it stays readable */
   .compare .row b { font-size: 16px !important; line-height: 1.3; }
   .result .compare .row { grid-template-columns: 1fr; gap: 2px; }
+  .sumrows { display: grid; gap: 4px; margin-top: 4px; }
+  .sumrows div { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; border-bottom: 1px solid var(--line); padding-bottom: 3px; }
+  .sumrows span { font-family: inherit !important; text-transform: none !important; letter-spacing: 0 !important; font-size: 12px !important; color: var(--ink-3); }
+  .sumrows b { font-size: 13px !important; font-weight: 500; text-align: right; }
+  .panel.bottom p + p { margin-top: 8px; }
   .compare .row b small { display: block; margin-top: 3px; font-size: 12px; font-weight: 400; line-height: 1.4; color: var(--ink-3); letter-spacing: 0; }
   .result .panel.bottom { max-width: 380px; }
   .result .panel.bottom { max-height: calc(var(--sh) + 40px); overflow: auto; }
@@ -190,6 +195,7 @@
   @media (prefers-reduced-motion: reduce) { .prail .track, .pcard { transition: none; } }
   @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
 </style>
+<script src="sim-i18n.js" defer></script>
 </head>
 <body>
 <canvas id="field" aria-hidden="true"></canvas>
@@ -228,10 +234,22 @@ const LANG = (() => {
   try { if (q(location.search) || q(parent.location.search) || q(top.location.search)) return 'ka'; } catch (e) { /* cross-origin */ }
   return 'en';
 })();
-const DATA = LANG === 'ka' ? __DATA_KA__ : __DATA__;
+const DATA = __DATA__;  // texts as in the live simulator; Georgian comes from the live sim-i18n.js overlay
 const UI_KA = {
   'Twelve institutional processes. Watch each run today, then through the AFC process, managed by LacMusa.': 'თორმეტი ინსტიტუციური პროცესი. ნახეთ, როგორ მიმდინარეობს თითოეული დღეს და როგორ — AFC პროცესით, რომელსაც LacMusa მართავს.',
   '← All topics': '← ყველა თემა',
+  "Fiat to a crypto wallet": "ფიატიდან კრიპტოსაფულემდე",
+  "Cross-border public contract payment": "საჯარო კონტრაქტის ტრანსსასაზღვრო გადახდა",
+  "From BUIDL to OUSG": "BUIDL-იდან OUSG-მდე",
+  "From a second chain to a USD account": "მეორე ბლოკჩეინიდან USD ანგარიშამდე",
+  "USD across banks to a local SGD account": "USD ბანკებს შორის ადგილობრივ SGD ანგარიშზე",
+  "When the beneficiary can use the money": "როდის შეუძლია ბენეფიციარს თანხის გამოყენება",
+  "Release of a conditional budget tranche": "პირობითი საბიუჯეტო ტრანშის გამოთავისუფლება",
+  "Beyond the wholesale CBDC perimeter": "საბითუმო CBDC-ის პერიმეტრს მიღმა",
+  "Government bond lifecycle": "სახელმწიფო ობლიგაციის სასიცოცხლო ციკლი",
+  "Fund proceeds into a GEL account": "ფონდიდან მიღებული თანხა GEL ანგარიშზე",
+  "Funding a payment before a local cutoff": "გადახდის დაფინანსება ადგილობრივ ბოლო ვადამდე",
+  "Funding a digital bond purchase in CHF": "ციფრული ობლიგაციის შესყიდვის დაფინანსება CHF-ში",
   'Settlement Simulator': "ანგარიშსწორების სიმულატორი",
   'Today vs the AFC process': "დღევანდელი პრაქტიკა და AFC პროცესი",
   'One process. LacMusa runs it.': "ერთი პროცესი. მას LacMusa მართავს.",
@@ -633,7 +651,7 @@ if (LANG === 'ka') document.documentElement.lang = 'ka';
     let k = 0;
     sc.nodes.forEach((nd, i) => {
       const active = i === sc.active;
-      const r = active ? 0.11 : 0.07;
+      const many = sc.nodes.length > 8, r = active ? (many ? 0.07 : 0.11) : (many ? 0.04 : 0.07);
       const ball = V.sphere(per, r);
       for (let j = 0; j < per && k < nodeDots; j++, k++) {
         const p = road[k];
@@ -697,14 +715,15 @@ if (LANG === 'ka') document.documentElement.lang = 'ka';
     const tN = sc.today.length, aN = sc.next.length;
     const tNodes = todayNodes(tN);
     const tPath = todayRoad(tNodes);
-    const aNodes = afcNodes(Math.max(2, Math.min(4, aN)));
+    const aNodes = afcNodes(Math.max(2, aN));
     // AFC path: node → bus verticals + bus + rise to NodeChain
     const bus = [[-1.25, BUS_Y], [1.25, BUS_Y]];
     const aPath = [];
     aNodes.forEach((nd) => { aPath.push([nd[0], nd[1] - 0.1], [nd[0], BUS_Y]); });
     const afcPathPts = [[aNodes[0][0], aNodes[0][1] - 0.1], [aNodes[0][0], BUS_Y], bus[0], bus[1], [aNodes[aNodes.length - 1][0], BUS_Y], [aNodes[aNodes.length - 1][0], aNodes[aNodes.length - 1][1] - 0.1]];
 
-    const aLabels = aNodes.map((_, i) => (i === 0 ? 'Institution' : i === aNodes.length - 1 ? 'Receiver' : 'Anchor'));
+    const aLabels = sc.next.map((s) => s[0]);
+    const busLabel = /AST/.test(sc.nextTag || '') && !/AFC/.test(sc.nextTag || '') ? 'AST' : 'AFC';
     const pack = PACKS[sc.no] || { hero: 'globe', inst: 'stackcube', recv: 'coins' };
     scenes.push({ id: 'intro', nodes: tNodes, active: -1, path: tPath, litUntil: 0, tone: 'today', glyph: pack.hero, glyphAt: [0, -0.04], glyphScale: 0.4, glyphTone: 'base', spin: true });
     sc.today.forEach((st, i) => {
@@ -712,12 +731,16 @@ if (LANG === 'ka') document.documentElement.lang = 'ka';
       scenes.push({ id: 't' + i, nodes: tNodes, active: i, path: tPath, litUntil: tN === 1 ? 1 : i / (tN - 1), tone: 'today',
         glyph: stepIcon((st[2] && st[2].kind) || kindOf(st[0]), i, tN, sc), glyphAt: [Math.max(-0.72, Math.min(1.0, nd[0])), nd[1] > 0 ? nd[1] - 0.5 : nd[1] + 0.5], glyphScale: 0.3, glyphTone: 'today', labels: sc.today.map((s) => s[0]) });
     });
-    const F = sc.flow;
-    const labelsSys = { inst: F.inst, recv: F.recv, left: `${tAnchor(F.srcKind)} · ${F.src}`, right: `${tAnchor(F.dstKind)} · ${F.dst}` };
-    const base = { sys: true, tone: 'afc', dstKind: F.dstKind, labelsSys, pack, nodes: [], path: [], labels: [] };
-    scenes.push({ ...base, id: 'switch', phase: 0 });
-    sc.next.forEach((st, i) => scenes.push({ ...base, id: 'a' + i, phase: i + 1 }));
-    scenes.push({ ...base, id: 'result', phase: 7 });
+    const busBase = { nodes: aNodes, path: afcPathPts, tone: 'afc', bus: true, busLabel, labels: aLabels };
+    scenes.push({ ...busBase, id: 'switch', active: -1, litUntil: 0, glyph: 'hex', glyphAt: CHAIN, glyphScale: 0.32, glyphTone: 'gold' });
+    sc.next.forEach((st, i) => {
+      const kind = kindOf(st[0] || st[1].join(' '));
+      const onChain = kind === 'hex';
+      const at = onChain ? CHAIN : [Math.max(-0.8, Math.min(0.8, aNodes[i][0])), aNodes[i][1] - 0.42];
+      scenes.push({ ...busBase, id: 'a' + i, active: i, litUntil: aN === 1 ? 1 : (i + 1) / aN,
+        glyph: stepIcon(kind, i, aN, sc), glyphAt: at, glyphScale: onChain ? 0.32 : 0.28, glyphTone: onChain ? 'gold' : 'afc' });
+    });
+    scenes.push({ ...busBase, id: 'result', active: aNodes.length - 1, litUntil: 1, glyph: 'check', glyphAt: [0, -0.5], glyphScale: 0.3, glyphTone: 'afc' });
   };
 
   /* =========================================================
@@ -979,14 +1002,15 @@ if (LANG === 'ka') document.documentElement.lang = 'ka';
       nodes.forEach((nd, i) => line([[nd[0], nd[1] - 0.09], [nd[0], BUS_Y]], i <= sc.active ? '#8fb0ff' : 'rgba(143,176,255,0.45)', 2, a));
       line([[nodes[0][0] - 0.15, BUS_Y], [nodes[nodes.length - 1][0] + 0.15, BUS_Y]], '#8fb0ff', 3, a);
       line([[0, BUS_Y], [0, CHAIN[1] + 0.2]], 'rgba(245,201,106,0.85)', 2, a, [4, 5]);
-      label([nodes[0][0] - 0.15, BUS_Y], 'AFC', '#8fb0ff', -14, 'left');
+      label([nodes[0][0] - 0.15, BUS_Y], sc.busLabel || 'AFC', '#8fb0ff', -14, 'left');
       label([0, CHAIN[1] - 0.22], 'NodeChain · AST', '#f5c96a', -6);
     }
     (sc.labels || []).forEach((t, i) => {
       const nd = sc.nodes[i]; if (!nd) return;
       const active = i === sc.active, many = sc.labels.length > 6, near = !many || sc.active < 0;
       const dy = (nd[1] > 0.3 || sc.bus ? 0.2 : -0.2) * scale * 1;
-      if (many && !near && !active) { label(nd, String(i + 1), 'rgba(244,244,245,0.45)', dy); return; }
+      // Georgian: the step title is in the translated heading beside the card; the canvas shows numbers only
+      if ((many && !near && !active) || LANG === 'ka') { label(nd, String(i + 1), active ? '#ffffff' : 'rgba(244,244,245,0.45)', dy); return; }
       label(nd, t, active ? (sc.bus ? '#8fb0ff' : '#ffb36b') : 'rgba(244,244,245,0.55)', dy);
     });
   };
@@ -1026,7 +1050,7 @@ if (LANG === 'ka') document.documentElement.lang = 'ka';
   const cards = SCN.map((sc, i) => {
     const b = document.createElement('button');
     b.className = 'pcard'; b.type = 'button';
-    b.innerHTML = `<span class="face"><canvas></canvas><span class="meta"><b>${esc(sc.no)}</b><span>${esc(tr(sc.group))}</span></span><span class="bottom"><span class="name">${hd(sc.name)}</span><span class="out">${esc(sc.outcome || '')}</span><span class="go">${tr('Run scenario →')}</span></span></span>`;
+    b.innerHTML = `<span class="face"><canvas></canvas><span class="meta"><b>${esc(sc.no)}</b><span>${esc(tr(sc.group))}</span></span><span class="bottom"><span class="name">${hd(tr(sc.name))}</span><span class="out">${esc(sc.outcome || '')}</span><span class="go">${tr('Run scenario →')}</span></span></span>`;
     b.addEventListener('click', () => { if (dragMoved) return; if (i === pIdx) open(sc); else setIdx(i); });
     grid.appendChild(b);
     const d = document.createElement('i'); d.addEventListener('click', () => setIdx(i)); pdots.appendChild(d);
@@ -1114,71 +1138,76 @@ if (LANG === 'ka') document.documentElement.lang = 'ka';
   const chip = (d) => (d && d.time ? `<span class="chip">${esc(d.time)}${d.note ? ` <small>${esc(d.note)}</small>` : ''}</span>` : '');
   const srcLine = (d) => (d && d.src ? `<div class="src">${tr('Source:')} <a href="${esc(d.src)}" target="_blank" rel="noopener">${esc(d.srcLabel || new URL(d.src).hostname)}</a></div>` : '');
 
-  /* the viewer's own values: amount, currencies, institution names */
+  /* The viewer's own values. Only scenarios that had inputs in the live simulator get a form;
+     the texts are the live simulator's, with its default values swapped for the viewer's. */
   const CRYPTO = ['BTC', 'ETH', 'USDC', 'USDT', 'OUSG'];
-  const CURS = ['USD', 'EUR', 'GBP', 'CHF', 'JPY', 'SGD', 'HKD', 'GEL', 'AED', 'CNY', 'BTC', 'ETH', 'USDC', 'USDT', 'OUSG'];
+  const CURS = ['USD', 'EUR', 'GBP', 'CHF', 'JPY', 'SGD', 'HKD', 'GEL', 'AED', 'CNY', 'KZT', 'TRY'];
   const VALS = {};
-  const fmtAmt = (n, c) => `${c} ${Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
+  const money = (v, cur) => { try { return new Intl.NumberFormat('en', { style: 'currency', currency: cur, maximumFractionDigits: 0 }).format(v); } catch (e) { return Math.round(v).toLocaleString('en') + ' ' + cur; } };
   const withVals = (base) => {
-    const v = VALS[base.no]; if (!v) return base;
-    const B = base.flow;
-    const flow = { ...B, ...v, srcKind: CRYPTO.includes(v.src) ? 'crypto' : 'fiat', dstKind: CRYPTO.includes(v.dst) ? 'crypto' : 'fiat' };
-    // carry the viewer's amount, currencies and names into the step texts
-    const pairs = [[fmtAmt(B.amount, B.src), fmtAmt(v.amount, v.src)], [B.inst, v.inst], [B.recv, v.recv]];
-    if (B.dst !== B.src) pairs.push([B.dst, v.dst], [B.src, v.src]); else pairs.push([B.src, v.src]);
+    const D = base.defaults; if (!D) return base;
+    const v = { ...D, ...(VALS[base.no] || {}) };
+    const flow = { ...base.flow, inst: v.org || base.flow.inst, recv: v.wallet || v.bene || base.flow.recv, src: v.from || base.flow.src, dst: v.crypto || v.to || base.flow.dst };
+    flow.srcKind = CRYPTO.includes(flow.src) ? 'crypto' : 'fiat'; flow.dstKind = CRYPTO.includes(flow.dst) ? 'crypto' : 'fiat';
+    flow.amount = Number(v.amount) || 0;
+    if (!VALS[base.no]) return { ...base, flow };
+    const pairs = [];
+    if (D.amount && D.from) pairs.push([money(D.amount, D.from), money(v.amount, v.from)]);
+    Object.keys(D).forEach((k) => { if (k !== 'amount' && typeof D[k] === 'string' && D[k] !== v[k]) pairs.push([D[k], v[k]]); });
     const sub = (s) => {
+      if (Array.isArray(s)) return s.map(sub);
       if (typeof s !== 'string') return s;
-      // two passes through placeholders so a swap (USD↔EUR) cannot collide
-      let out = s; pairs.forEach(([a, b2], k) => { if (a && b2 && a !== b2) out = out.split(new RegExp(`\\b${a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'g')).join(`\u0000${k}\u0000`); });
+      let out = s; pairs.forEach(([a, b2], k) => { if (a && b2 !== undefined && a !== b2) out = out.split(a).join(`\u0000${k}\u0000`); });
       pairs.forEach(([, b2], k) => { out = out.split(`\u0000${k}\u0000`).join(b2); });
       return out;
     };
     const steps = (arr) => arr.map(([a, b2, m]) => [sub(a), sub(b2), m]);
-    return { ...base, flow, mandate: sub(base.mandate), outcome: sub(base.outcome), verdict: sub(base.verdict), today: steps(base.today), next: steps(base.next),
-      windows: { ...base.windows, note: sub((base.windows || {}).note) } };
+    const rows = (arr) => (arr || []).map(([a, b2]) => [a, sub(b2)]);
+    return { ...base, flow, mandate: sub(base.mandate), today: steps(base.today), next: steps(base.next),
+      summaryToday: rows(base.summaryToday), summaryNext: rows(base.summaryNext), doneToday: sub(base.doneToday), doneNext: sub(base.doneNext) };
   };
-  const curSel = (id, val) => `<select id="${id}">${CURS.map((c) => `<option${c === val ? ' selected' : ''}>${c}</option>`).join('')}</select>`;
-  const setupForm = (F) => `<form class="setup" id="setup">
-      <label><span>${tr('Amount')}</span><input id="v-amount" type="number" min="0" step="any" value="${esc(F.amount || 1000000)}"></label>
-      <label><span>${tr('Send in')}</span>${curSel('v-src', F.src)}</label>
-      <label><span>${tr('Deliver as')}</span>${curSel('v-dst', F.dst)}</label>
-      <label><span>${tr('Sender')}</span><input id="v-inst" type="text" maxlength="28" value="${esc(F.inst)}"></label>
-      <label><span>${tr('Recipient')}</span><input id="v-recv" type="text" maxlength="28" value="${esc(F.recv)}"></label>
-      <button class="btn light" type="submit">${tr('Run with these values')}</button>
-    </form>`;
-  const stepOf = (n, m) => (LANG === 'ka' ? `ნაბიჯი ${n} / ${m}` : `step ${n} of ${m}`);
+  const curSel = (id, val) => `<select id="${id}">${(CURS.includes(val) ? CURS : [val, ...CURS]).map((c) => `<option${c === val ? ' selected' : ''}>${c}</option>`).join('')}</select>`;
+  const setupForm = (sc) => {
+    const v = { ...(sc.defaults || {}), ...(VALS[sc.no] || {}) };
+    return `<form class="setup" id="setup">${(sc.inputs || []).map((inp) => {
+      const val = v[inp.id] ?? inp.def;
+      const field = inp.type === 'currency' ? curSel('v-' + inp.id, val)
+        : `<input id="v-${inp.id}" type="${inp.type === 'amount' || inp.type === 'number' ? 'number' : 'text'}"${inp.type === 'amount' ? ' min="0" step="any"' : ' maxlength="26"'} value="${esc(val)}">`;
+      return `<label><span>${esc(inp.label)}</span>${field}</label>`;
+    }).join('')}<button class="btn light" type="submit">${tr('Run with these values')}</button></form>`;
+  };
+  const caps = (c) => [].concat(c).map((x) => `<p>${esc(x)}</p>`).join('');
+  const rowsHtml = (rows) => `<div class="sumrows">${(rows || []).map(([a, b2]) => `<div><span>${esc(a)}</span><b>${esc(b2)}</b></div>`).join('')}</div>`;
+  const stepOf = (n, m) => `<span>Step ${n} / ${m}</span>`;  // own text node so the live Georgian overlay matches it
   const open = (base) => {
     const sc = withVals(base);
     buildScenes(sc);
     const F = sc.flow || {};
-    const flowLine = `<div class="flowline"><b>${esc(F.inst)}</b> → <b>${esc(F.recv)}</b> · ${esc(fmtAmt(F.amount || 0, F.src))}${F.dst !== F.src ? ` → ${esc(F.dst)}` : ''}</div>`;
+    const flowLine = sc.defaults ? `<div class="flowline"><b>${esc(F.inst)}</b> → <b>${esc(F.recv)}</b> · ${esc(money(F.amount || 0, F.src))} → ${esc(F.dst)}</div>` : '';
     const tN = sc.today.length, aN = sc.next.length;
-    let html = `<section data-i="0"><div class="panel top"><span class="kicker">${esc(sc.no)} · ${esc(tr(sc.group))}</span><h2>${hd(sc.name)}</h2>${flowLine}</div><div class="panel bottom"><p>${esc(sc.mandate)}</p>${setupForm(F)}<div class="chip">${tr('Today')} ${esc((sc.windows||{}).today||'')}</div></div></section>`;
+    const tTag = 'Today', aTag = sc.nextTag || 'With AFC';
+    const head = (st, tag) => st[0] || tag;
+    let html = `<section data-i="0"><div class="panel top"><span class="kicker">${esc(tr(sc.group))} · ${esc(sc.no)}</span><h2>${hd(tr(sc.name))}</h2>${flowLine}</div><div class="panel bottom"><p>${esc(sc.mandate)}</p>${sc.inputs && sc.inputs.length ? setupForm(sc) : ''}</div></section>`;
     sc.today.forEach((st, i) => {
-      html += `<section class="today" data-i="${1 + i}"><div class="panel top"><span class="kicker"><i class="dot"></i><b>${tr('Today')}</b> · ${stepOf(i + 1, tN)}</span><h3>${hd(st[0])}</h3>${flowLine}</div><div class="panel bottom"><p>${esc(st[1])}</p>${chip(st[2])}${srcLine(st[2])}</div></section>`;
+      html += `<section class="today" data-i="${1 + i}"><div class="panel top"><span class="kicker"><i class="dot"></i><b>${tTag}</b> · ${stepOf(i + 1, tN)}</span><h3>${hd(head(st, tTag))}</h3>${flowLine}</div><div class="panel bottom">${caps(st[1])}${st[2] && st[2].elapsed ? `<span class="chip">T+ ${esc(st[2].elapsed)}</span>` : ''}</div></section>`;
     });
-    html += `<section class="afc" data-i="${1 + tN}"><div class="panel top"><span class="kicker"><i class="dot"></i><b>${tr('AFC process')}</b></span><h2>${hd(tr('One process. LacMusa runs it.'))}</h2>${flowLine}</div><div class="panel bottom"><p>${tr('The institution sends its verified transaction into the AFC process. LacMusa, the system manager above the architecture, receives it, routes it to an anchor, has AST record it on NodeChain and directs the payout. The anchors move the money from their own reserves.')}</p><div class="chip">${tr('LacMusa receives the request → completion · 11–57 s')}</div>${sc.flow && sc.flow.before ? `<div class="src">${tr('Before the AFC process:')} ${esc(sc.flow.before)}</div>` : ''}</div></section>`;
+    html += `<section class="afc" data-i="${1 + tN}"><div class="panel top"><span class="kicker"><i class="dot"></i><b>${esc(aTag)}</b></span><h2>${hd(sc.nextTitle || aTag)}</h2>${flowLine}</div><div class="panel bottom">${sc.band ? `<span class="chip">${esc(sc.band)}</span>` : ''}</div></section>`;
     sc.next.forEach((st, i) => {
-      html += `<section class="afc" data-i="${2 + tN + i}"><div class="panel top"><span class="kicker"><i class="dot"></i><b>${tr('AFC process')}</b> · ${stepOf(i + 1, aN)}</span><h3>${hd(st[0])}</h3>${flowLine}</div><div class="panel bottom"><p>${esc(st[1])}</p>${chip(st[2])}${srcLine(st[2])}</div></section>`;
+      html += `<section class="afc" data-i="${2 + tN + i}"><div class="panel top"><span class="kicker"><i class="dot"></i><b>${esc(aTag)}</b> · ${stepOf(i + 1, aN)}</span><h3>${hd(head(st, aTag))}</h3>${flowLine}</div><div class="panel bottom">${caps(st[1])}${st[2] && st[2].elapsed ? `<span class="chip">T+ ${esc(st[2].elapsed)}</span>` : ''}</div></section>`;
     });
-    const tw = sc.windows || {};
-    html += `<section class="result" data-i="${2 + tN + aN}"><div class="panel top"><span class="kicker">${tr('Result')} · ${esc(sc.outcome || '')}</span><h2>${hd(sc.verdict || tr('Same end point.'))}</h2>${flowLine}</div><div class="panel bottom">
-      <div class="compare">
-        <div class="row t"><span>${tr('Today')}</span><b>${splitVal(tw.today || 'varies by corridor')}</b></div>
-        <div class="row a"><span>${tr('AFC process')}</span><b>${splitVal(tw.next || 'local rail time + PoT ≤ 15 min')}</b></div>
-        ${tw.note ? `<div class="note">${esc(tw.note)}</div>` : ''}
-      </div>
+    html += `<section class="result" data-i="${2 + tN + aN}"><div class="panel top"><span class="kicker">${esc(sc.outcome || '')}</span><h2>${hd(tr(sc.name))}</h2>${flowLine}</div><div class="panel bottom">
+      <div class="compare"><div class="row t"><span>${tTag}</span>${rowsHtml(sc.summaryToday)}</div><div class="row a"><span>${esc(aTag)}</span>${rowsHtml(sc.summaryNext)}</div></div>
       <div class="actions"><button class="btn light" data-act="replay">${tr('Replay')}</button><button class="btn ghost" data-act="topics">${tr('Choose another topic')}</button></div>
-      <p class="footnote">${tr('Illustrative. Ranges are operating windows from public sources (checked December 2026), not quotes or SLAs. AFC process: 11–57 s from LacMusa receiving the request to completion (Aros figure), within the Canon §XII PoT limit of 15 minutes. Steps before the request and decisions by authorities keep their own timing.')}${sc.source ? ` ${tr('Reference:')} ${esc(sc.source)}` : ''}</p></div></section>`;
+      <p class="footnote">${esc(sc.assumption || '')}${sc.source ? ` <a href="${esc(sc.source)}" target="_blank" rel="noopener noreferrer">Baseline reference</a>` : ''}</p></div></section>`;
     story.innerHTML = html;
     const form = story.querySelector('#setup');
     if (form) {
       form.addEventListener('focusin', () => { if (playing) setPlaying(false); });
       form.addEventListener('submit', (e) => {
         e.preventDefault();
-        const g = (id) => story.querySelector(id).value.trim();
-        const amount = Math.max(1, Number(g('#v-amount')) || 1);
-        VALS[base.no] = { amount, src: g('#v-src'), dst: g('#v-dst'), inst: g('#v-inst') || base.flow.inst, recv: g('#v-recv') || base.flow.recv };
+        const v = {};
+        (base.inputs || []).forEach((inp) => { const el = story.querySelector('#v-' + inp.id); if (el) v[inp.id] = inp.type === 'amount' ? Math.max(1, Number(el.value) || 1) : (el.value.trim() || inp.def); });
+        VALS[base.no] = v;
         open(base); setPlaying(true);
       });
     }

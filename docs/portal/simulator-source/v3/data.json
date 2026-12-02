@@ -2,1939 +2,1553 @@
  "scenarios": [
   {
    "no": "01",
+   "key": "fc",
    "group": "Commercial",
    "name": "Fiat to a crypto wallet",
-   "outcome": "BTC in the recipient wallet",
-   "mandate": "A bank sends USD 25,000,000 in one tranche to one crypto wallet, delivered as BTC. Baseline: the institution already has an approved exchange account.",
-   "assumption": "Timings are operating windows, not quotes.",
-   "source": "Federal Reserve, Coinbase, Kraken, Bitcoin wiki",
-   "today": [
-    [
-     "Treasury approval",
-     "Treasury raises the purchase request; a second authorised signatory approves it against delegated limits and the board-approved digital-asset policy (four-eyes).",
-     {
-      "time": "2–8 h",
-      "kind": "approve",
-      "note": "industry estimate"
-     }
-    ],
-    [
-     "Counterparty EDD",
-     "Sending bank compliance runs sanctions screening and enhanced due diligence on the beneficiary because it is a crypto firm / VASP; large-value payments go to a second-level reviewer.",
-     {
-      "time": "4 h – 2 days",
-      "kind": "screen",
-      "note": "industry estimate; longer if VASP not yet on bank's approved list"
-     }
-    ],
-    [
-     "Fedwire to prime",
-     "Bank releases the USD wire over Fedwire to the prime broker's settlement bank; the prime broker matches the incoming wire to the client reference.",
-     {
-      "time": "minutes–2 h",
-      "kind": "wire",
-      "note": "third-party cut-off 18:45 ET",
-      "src": "https://www.federalreserve.gov/paymentsystems/fedfunds_about.htm",
-      "srcLabel": "Federal Reserve – Fedwire Funds"
-     }
-    ],
-    [
-     "Funds credited",
-     "Prime broker credits the USD to the client's trading balance after its own source-of-funds check on the incoming amount.",
-     {
-      "time": "30 min – 4 h",
-      "kind": "credit",
-      "note": "industry estimate"
-     }
-    ],
-    [
-     "OTC RFQ trade",
-     "Trader requests quotes from the OTC desk, accepts a firm price for the BTC block and the trade is booked; a USD 10–50 m order may be worked in slices.",
-     {
-      "time": "minutes–1 h",
-      "kind": "trade",
-      "src": "https://www.kraken.com/institutions/otc",
-      "srcLabel": "Kraken OTC – settlement"
-     }
-    ],
-    [
-     "Settle to custody",
-     "Purchased BTC settles into the client's custody vault at the qualified custodian.",
-     {
-      "time": "minutes – same day",
-      "kind": "custody",
-      "note": "flexible settlement up to 24 h",
-      "src": "https://www.kraken.com/institutions/otc",
-      "srcLabel": "Kraken OTC"
-     }
-    ],
-    [
-     "Address allow-listing",
-     "Destination wallet is added to the custody address book; each new entry requires consensus approval by the client's designated approvers.",
-     {
-      "time": "hours – 3 days",
-      "kind": "whitelist",
-      "note": "approval window 24/48/72 h",
-      "src": "https://docs.cdp.coinbase.com/prime/concepts/transactions/withdrawals",
-      "srcLabel": "Coinbase Prime – withdrawals"
-     }
-    ],
-    [
-     "Withdrawal quorum",
-     "Withdrawal is submitted and must reach the approver quorum set in the transfer policy; cold-storage withdrawals then go through the custodian's execution queue.",
-     {
-      "time": "hours – 1 day",
-      "kind": "custody",
-      "note": "cold storage adds lead time",
-      "src": "https://help.coinbase.com/en/prime/securing-your-account/transfer-policies",
-      "srcLabel": "Coinbase Prime – transfer policies"
-     }
-    ],
-    [
-     "Travel Rule data",
-     "Originator and beneficiary information is exchanged with the receiving VASP, or ownership of a self-hosted wallet is attested, before release.",
-     {
-      "time": "minutes–hours",
-      "kind": "travelrule",
-      "note": "FATF threshold USD/EUR 1,000"
-     }
-    ],
-    [
-     "On-chain confirmations",
-     "BTC is broadcast and the beneficiary waits for about six block confirmations before treating it as final and reconciling the receipt.",
-     {
-      "time": "~60 min",
-      "kind": "chain",
-      "note": "~10 min per block"
-     }
-    ]
+   "outcome": "Bank-approved fiat payment to a crypto wallet",
+   "mandate": "A bank sends a fiat amount to one crypto wallet, delivered in the asset the request names. The baseline illustrates one exchange-funded withdrawal. With AFC, one process delivers it.",
+   "assumption": "Architecture illustration only. The requesting institution interacts only with AFC. No participant sees the full internal sequence. AFC holds no funds; the anchors hold their own reserves. The crypto anchor converts only because the request names a crypto asset. Timings are examples, not quotes.",
+   "source": "",
+   "inputs": [
+    {
+     "id": "org",
+     "label": "Sending bank",
+     "type": "text",
+     "def": "Sending bank"
+    },
+    {
+     "id": "wallet",
+     "label": "Recipient wallet",
+     "type": "text",
+     "def": "Recipient wallet"
+    },
+    {
+     "id": "from",
+     "label": "Send in",
+     "type": "currency",
+     "def": "USD"
+    },
+    {
+     "id": "crypto",
+     "label": "Crypto asset",
+     "type": "text",
+     "def": "BTC"
+    },
+    {
+     "id": "amount",
+     "label": "Amount",
+     "type": "amount",
+     "def": 1000000
+    }
    ],
-   "next": [
-    [
-     "Verified request",
-     "The sending bank has already checked its client and confirmed the transaction. It sends a request to join the AFC process. LacMusa receives it and does not check it again.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "LacMusa takes over",
-     "LacMusa is the system manager above the architecture: validator, orchestrator and keeper of the system's charter. It directs AI agents from different providers, arranged in one hierarchy with no seams between them. Nothing moves without its approval.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "Routing",
-     "USD is a fiat currency, so LacMusa routes it to the fiat anchor.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "Anchor credit",
-     "The USD lands on the fiat anchor's reserve. The anchor signals LacMusa.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "Emission on NodeChain",
-     "LacMusa requests emission automatically. AST writes an immutable record to NodeChain and issues ArosCoin 1:1 against the confirmed amount.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "Conversion and delivery",
-     "The crypto anchor converts ArosCoin into BTC and delivers it to the recipient wallet.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ]
-   ],
-   "windows": {
-    "today": "1–3 business days (first-time counterparty: 1–2 weeks incl. onboarding)",
-    "next": "11–57 s after LacMusa receives the request",
-    "note": "LacMusa receives the request → BTC sent to the wallet. If the recipient waits for Bitcoin confirmations, add 10–60 min of block time. 11–57 s is the Aros figure from LacMusa receiving the request to completion."
-   },
-   "verdict": "Seconds, not a business day.",
    "flow": {
     "inst": "Sending bank",
     "recv": "Recipient wallet",
     "src": "USD",
     "srcKind": "fiat",
     "dst": "BTC",
-    "dstKind": "crypto",
-    "before": "",
-    "amount": 25000000
-   }
-  },
-  {
-   "no": "G06",
-   "group": "Commercial",
-   "name": "When the beneficiary can use the money",
-   "outcome": "Supplier account credited",
-   "mandate": "An equipment importer instructs a cross-border supplier payment. Measure from bank approval to supplier account credit.",
-   "assumption": "Swift reports network-wide distributions. The sequence illustrates a corridor and assumes an authorised payout arrangement.",
-   "source": "https://www.swift.com/payments/how-long-does-swift-payment-take",
+    "dstKind": "crypto"
+   },
+   "todayTitle": "Bank, exchange, blockchain",
+   "nextTitle": "One request, one wallet",
+   "nextTag": "With AFC",
+   "band": "Seconds to minutes",
    "today": [
     [
-     "Invoice approval",
-     "Accounts payable matches the supplier invoice to purchase order and goods receipt; treasury releases the payment with dual authorisation in the bank portal.",
+     "Sender",
+     [
+      "The sender wants to deliver $1,000,000 as BTC to one wallet. A bank cannot pay a crypto wallet directly."
+     ],
+     {}
+    ],
+    [
+     "Sending bank",
+     [
+      "Sending bank receives the order and checks the customer before it moves any money.",
+      "The bank checks the customer: identity, login, one-time code, daily limit, sanctions and AML screening.",
+      "Sending bank approves a card payment to a crypto exchange. It cannot send crypto to the wallet."
+     ],
      {
-      "time": "1–2 days",
-      "kind": "approve",
-      "note": "industry estimate"
+      "elapsed": "2h 00m"
      }
     ],
     [
-     "Trade documents",
-     "Bank's trade desk checks the invoice/contract for trade-based money laundering red flags and dual-use goods where relevant.",
+     "",
+     [
+      "The sender leaves the bank and opens the exchange app."
+     ],
      {
-      "time": "2–8 h",
-      "kind": "docs",
-      "note": "industry estimate"
+      "elapsed": "4h 00m"
      }
     ],
     [
-     "Sanctions screening",
-     "Payment message is screened against sanctions lists; any hit on names, ports or vessels is held for manual review.",
+     "KYC & limits",
+     [
+      "Registration: e-mail, phone, password and a two-factor code. The account exists but cannot buy yet.",
+      "KYC tier 1: full name, date of birth and a photo of the ID document, matched to a selfie.",
+      "Sanctions and PEP screening of the sender. Each check is run again at every new tier.",
+      "Tier 1 is approved, with a low purchase limit. The purchase is above it.",
+      "Tier 2 review: proof of address and source of funds are read. This can take hours or days.",
+      "Tier 2 is approved. The purchase limit now covers $1,000,000."
+     ],
      {
-      "time": "minutes – 1 day",
-      "kind": "screen",
-      "note": "industry estimate"
+      "elapsed": "20h 00m"
      }
     ],
     [
-     "FX execution",
-     "Corporate dealer books the USD→EUR spot or a forward-delivery against the hedge; standard spot value is T+2.",
+     "Card & bank rails",
+     [
+      "The purchase order reaches the card and bank rails."
+     ],
      {
-      "time": "minutes",
-      "kind": "fx",
-      "note": "spot value T+2"
+      "elapsed": "1d 0h"
      }
     ],
     [
-     "CLS settlement",
-     "The FX leg settles payment-versus-payment in CLS where both banks are members, otherwise via correspondent nostro accounts.",
+     "Sending bank",
+     [
+      "The card rails ask Sending bank to authorise $1,000,000.",
+      "The bank checks the card: one-time code (3-D Secure), available balance and fraud score.",
+      "Sending bank holds $1,000,000 on the card as an authorisation. No money has moved yet."
+     ],
      {
-      "time": "07:00–12:00 CET",
-      "kind": "settle",
-      "src": "https://www.cls-group.com/media/qxalffzp/clssettlement_overview_feb2022.pdf",
-      "srcLabel": "CLS Settlement overview"
+      "elapsed": "1d 14h"
      }
     ],
     [
-     "Swift gpi transfer",
-     "EUR payment is sent as a Swift gpi message via one or more correspondent hops, each running its own screening.",
+     "Card & bank rails",
+     [
+      "Sending bank confirms the authorisation to the card rails.",
+      "The payment processor checks the merchant, the fraud rules and the currency. The purchase is authorised, not settled."
+     ],
      {
-      "time": "minutes–hours",
-      "kind": "wire",
-      "note": "~90% reach beneficiary bank within 1 h",
-      "src": "https://www.swift.com/news-events/news/swift-data-shows-focus-needed-beneficiary-leg-faster-international-payments",
-      "srcLabel": "Swift – payment speed data"
+      "elapsed": "1d 23h"
      }
     ],
     [
-     "T2 settlement",
-     "Final EUR leg settles in T2 between the correspondent and the supplier's bank.",
+     "",
+     [
+      "Settlement is scheduled. The card amount reaches the exchange’s bank later, often a day or more."
+     ],
      {
-      "time": "same day",
-      "kind": "wire",
-      "note": "customer payment cut-off 17:00 CET",
-      "src": "https://www.ecb.europa.eu/paym/target/shared/pdf/TARGET_System_operating_schedule.en.pdf",
-      "srcLabel": "ECB – TARGET operating schedule"
+      "elapsed": "2d 1h"
      }
     ],
     [
-     "Beneficiary credit",
-     "Supplier's bank screens the incoming payment, matches the beneficiary name and credits the account.",
+     "Liquidity",
+     [
+      "The paid order goes to the liquidity desk: buy crypto for the sender.",
+      "The liquidity provider quotes its price for the order at this moment. The exchange accepts the quote.",
+      "The exchange buys BTC with its own USD inventory, at its price. The card settles later."
+     ],
      {
-      "time": "same day – 1 day",
-      "kind": "credit",
-      "note": "industry estimate"
+      "elapsed": "2d 5h"
      }
     ],
     [
-     "Reconciliation",
-     "Supplier applies cash to the open invoice; importer reconciles the bank statement (camt.053) and closes the payable.",
+     "",
+     [
+      "USD pays the liquidity provider from the exchange’s inventory.",
+      "BTC comes back to the exchange. It is recorded in the custody ledger."
+     ],
      {
-      "time": "1 day",
-      "kind": "reconcile",
-      "note": "industry estimate"
+      "elapsed": "2d 8h"
+     }
+    ],
+    [
+     "Custody ledger",
+     [
+      "The ledger credits the sender’s account with BTC. The exchange holds it, not the sender.",
+      "The sender’s balance shows BTC. The sender does not control a wallet yet."
+     ],
+     {
+      "elapsed": "2d 11h"
+     }
+    ],
+    [
+     "Sender",
+     [
+      "The app shows the BTC balance to the sender."
+     ],
+     {
+      "elapsed": "2d 12h"
+     }
+    ],
+    [
+     "",
+     [
+      "The sender asks to withdraw BTC to the recipient’s wallet address."
+     ],
+     {
+      "elapsed": "2d 14h"
+     }
+    ],
+    [
+     "Withdrawals",
+     [
+      "The withdrawal request reaches the withdrawal service.",
+      "Two-factor code and an e-mail confirmation for the new address. A cooling-off period may apply.",
+      "Travel rule: the exchange needs the recipient’s name and address. If the sender does not know them, the withdrawal stops here.",
+      "The recipient details are on file. The withdrawal is accepted."
+     ],
+     {
+      "elapsed": "2d 23h"
+     }
+    ],
+    [
+     "",
+     [
+      "The network fee and the exchange’s withdrawal fee come out of the balance."
+     ],
+     {
+      "elapsed": "3d 0h"
+     }
+    ],
+    [
+     "Blockchain",
+     [
+      "The exchange signs the transfer from its own hot wallet and broadcasts it.",
+      "Validators add the transfer to a block and check it against the ledger.",
+      "Confirmations build up. The transfer is treated as final only after several of them."
+     ],
+     {
+      "elapsed": "3d 7h"
+     }
+    ],
+    [
+     "Recipient wallet",
+     [
+      "The transfer reaches Recipient wallet. The sender’s bank cannot see who owns this wallet."
+     ],
+     {
+      "elapsed": "3d 8h"
+     }
+    ],
+    [
+     "",
+     [
+      "BTC arrives in the recipient’s wallet.",
+      "The card settles with the exchange’s bank, one or more days after the authorisation."
+     ],
+     {
+      "elapsed": "3d 12h"
+     }
+    ],
+    [
+     "Sending bank",
+     [
+      "Sending bank releases the card hold after settlement."
+     ],
+     {
+      "elapsed": "3d 14h"
+     }
+    ],
+    [
+     "Sender",
+     [
+      "The sender is told the transfer is complete. From here only the recipient controls the wallet."
+     ],
+     {
+      "elapsed": "3d 15h"
      }
     ]
    ],
    "next": [
     [
-     "Verified request",
-     "The importer's bank has already checked its client and confirmed the transaction. It sends a request to join the AFC process. LacMusa receives it and does not check it again.",
+     "",
+     [
+      "Sending bank submits the $1,000,000 fiat-to-BTC request to AFC."
+     ],
      {
-      "time": "within 11–57 s",
-      "note": "AFC process"
+      "elapsed": "0 s"
      }
     ],
     [
-     "LacMusa takes over",
-     "LacMusa is the system manager above the architecture: validator, orchestrator and keeper of the system's charter. It directs AI agents from different providers, arranged in one hierarchy with no seams between them. Nothing moves without its approval.",
+     "Fiat anchor",
+     [
+      "AFC routes the request to the fiat anchor.",
+      "$1,000,000 is credited to the fiat anchor’s account."
+     ],
      {
-      "time": "within 11–57 s",
-      "note": "AFC process"
+      "elapsed": "1 s"
      }
     ],
     [
-     "Routing",
-     "USD is a fiat currency, so LacMusa routes it to the fiat anchor.",
+     "",
+     [
+      "The account credit is confirmed to AFC."
+     ],
      {
-      "time": "within 11–57 s",
-      "note": "AFC process"
+      "elapsed": "2 s"
      }
     ],
     [
-     "Anchor credit",
-     "The USD lands on the fiat anchor's reserve. The anchor signals LacMusa.",
+     "AST",
+     [
+      "On that confirmation, AFC starts AST with the transaction amount, data and terms."
+     ],
      {
-      "time": "within 11–57 s",
-      "note": "AFC process"
+      "elapsed": "2 s"
      }
     ],
     [
-     "Emission on NodeChain",
-     "LacMusa requests emission automatically. AST writes an immutable record to NodeChain and issues ArosCoin 1:1 against the confirmed amount.",
+     "",
+     [
+      "AST records proof in NodeChain and issues ArosCoin under those terms.",
+      "AST signals completion to AFC."
+     ],
      {
-      "time": "within 11–57 s",
-      "note": "AFC process"
+      "elapsed": "4 s"
      }
     ],
     [
-     "Conversion and delivery",
-     "The EUR fiat anchor accepts ArosCoin and pays EUR out of its own reserve to the supplier.",
+     "Crypto anchor",
+     [
+      "AFC sends the instruction to the crypto anchor."
+     ],
      {
-      "time": "within 11–57 s",
-      "note": "AFC process"
+      "elapsed": "4 s"
+     }
+    ],
+    [
+     "",
+     [
+      "ArosCoin reaches the designated conversion wallet and is exchanged for BTC at the applicable rate.",
+      "BTC is credited to Recipient wallet."
+     ],
+     {
+      "elapsed": "7 s"
      }
     ]
    ],
-   "windows": {
-    "today": "1–3 business days",
-    "next": "11–57 s",
-    "note": "From LacMusa receiving the approved mandate to the supplier credit. Today the beneficiary bank's posting is over 80% of the elapsed time. 11–57 s is the Aros figure from LacMusa receiving the request to completion."
-   },
-   "verdict": "Credit in seconds, not after the last mile.",
-   "flow": {
-    "inst": "Importer's bank",
-    "recv": "Supplier",
-    "src": "USD",
-    "srcKind": "fiat",
-    "dst": "EUR",
-    "dstKind": "fiat",
-    "before": "",
-    "amount": 12000000
+   "summaryToday": [
+    [
+     "Elapsed (illustrative)",
+     "3d 15h"
+    ],
+    [
+     "Peak amount on hold",
+     "$1,000,000"
+    ],
+    [
+     "Time with funds on hold",
+     "2d 4h"
+    ],
+    [
+     "Messages & paper documents",
+     "6"
+    ]
+   ],
+   "summaryNext": [
+    [
+     "Elapsed (illustrative)",
+     "seconds to minutes (PoT ≤ 15 min)"
+    ],
+    [
+     "Peak amount on hold",
+     "$0"
+    ],
+    [
+     "Time with funds on hold",
+     "none"
+    ],
+    [
+     "Messages & paper documents",
+     "0"
+    ]
+   ],
+   "doneToday": "Delivered. The sender had to be checked by the bank, onboarded at the exchange, pass tiers, buy through the exchange’s own inventory, and withdraw with a travel-rule check before the crypto reached the wallet.",
+   "doneNext": "The fiat credit was confirmed to AFC. AST completed issuance and signalled AFC. Following the crypto-anchor instruction and wallet conversion, BTC was credited to Recipient wallet.",
+   "defaults": {
+    "org": "Sending bank",
+    "wallet": "Recipient wallet",
+    "from": "USD",
+    "crypto": "BTC",
+    "amount": 1000000
    }
   },
   {
    "no": "G02",
+   "key": "gov-procurement",
    "group": "Government",
    "name": "Cross-border public contract payment",
-   "outcome": "Supplier credited in EUR",
-   "mandate": "A public buyer has approved an invoice for imported equipment. Pay the same EUR amount to the foreign supplier, funded in USD. Both tracks start after acceptance of the goods.",
-   "assumption": "Fictional corridor. Participation, permissions, rates and costs require actual agreements.",
-   "source": "World Bank Disbursement Handbook, Swift, ECB",
-   "today": [
-    [
-     "Procurement award",
-     "Contract is awarded under public procurement rules after a standstill period that lets losing bidders challenge it.",
-     {
-      "time": "weeks",
-      "kind": "gov",
-      "note": "EU standstill 10–15 days"
-     }
-    ],
-    [
-     "Budget commitment",
-     "Finance officer records the budget commitment; the authorising officer signs off that appropriations are available.",
-     {
-      "time": "days–weeks",
-      "kind": "approve",
-      "note": "industry estimate"
-     }
-    ],
-    [
-     "Invoice verification",
-     "Delivery is certified and the invoice checked against the contract; supporting documents are filed for audit.",
-     {
-      "time": "1–2 weeks",
-      "kind": "docs",
-      "note": "EU late-payment rule: 30 days for public bodies"
-     }
-    ],
-    [
-     "Payment order",
-     "Accounting officer issues the payment order with separate authorising and accounting signatures (segregation of duties).",
-     {
-      "time": "1–3 days",
-      "kind": "approve",
-      "note": "industry estimate"
-     }
-    ],
-    [
-     "Sanctions screening",
-     "Treasury bank screens the supplier and its bank against sanctions lists before releasing funds.",
-     {
-      "time": "minutes–hours",
-      "kind": "screen",
-      "note": "industry estimate"
-     }
-    ],
-    [
-     "FX execution",
-     "Treasury's bank converts USD to EUR at the dealt rate; spot value date T+2.",
-     {
-      "time": "minutes",
-      "kind": "fx",
-      "note": "spot value T+2"
-     }
-    ],
-    [
-     "Swift gpi transfer",
-     "EUR payment travels via correspondent banks with gpi tracking.",
-     {
-      "time": "minutes–hours",
-      "kind": "wire",
-      "src": "https://www.swift.com/news-events/news/swift-data-shows-focus-needed-beneficiary-leg-faster-international-payments",
-      "srcLabel": "Swift – payment speed data"
-     }
-    ],
-    [
-     "T2 settlement",
-     "EUR settles in central bank money in T2 to the supplier's bank.",
-     {
-      "time": "same day",
-      "kind": "wire",
-      "note": "customer cut-off 17:00 CET",
-      "src": "https://www.ecb.europa.eu/paym/target/shared/pdf/TARGET_System_operating_schedule.en.pdf",
-      "srcLabel": "ECB – TARGET operating schedule"
-     }
-    ],
-    [
-     "Beneficiary credit",
-     "Supplier's bank credits the account after incoming screening.",
-     {
-      "time": "same day",
-      "kind": "credit",
-      "note": "industry estimate"
-     }
-    ],
-    [
-     "Audit reconciliation",
-     "Payment is reconciled in the public ledger and becomes subject to internal and external audit.",
-     {
-      "time": "days",
-      "kind": "reconcile",
-      "note": "industry estimate"
-     }
-    ]
-   ],
-   "next": [
-    [
-     "Verified request",
-     "The authorised institution has already checked its client and confirmed the transaction. It sends a request to join the AFC process. LacMusa receives it and does not check it again.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "LacMusa takes over",
-     "LacMusa is the system manager above the architecture: validator, orchestrator and keeper of the system's charter. It directs AI agents from different providers, arranged in one hierarchy with no seams between them. Nothing moves without its approval.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "Routing",
-     "USD is a fiat currency, so LacMusa routes it to the fiat anchor.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "Anchor credit",
-     "The USD lands on the fiat anchor's reserve. The anchor signals LacMusa.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "Emission on NodeChain",
-     "LacMusa requests emission automatically. AST writes an immutable record to NodeChain and issues ArosCoin 1:1 against the confirmed amount.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "Conversion and delivery",
-     "The EUR fiat anchor accepts ArosCoin and pays EUR out of its own reserve to the supplier.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ]
-   ],
-   "windows": {
-    "today": "2–8 weeks (approval) + 2–3 business days (payment)",
-    "next": "approval as today, then 11–57 s",
-    "note": "Approval of the invoice still takes days to weeks; the AFC process does not shorten it. From LacMusa receiving the request to the supplier credit: 11–57 s. 11–57 s is the Aros figure from LacMusa receiving the request to completion."
-   },
-   "verdict": "Approval sets the pace. The payment itself takes seconds.",
+   "outcome": "With AFC",
+   "mandate": "A public buyer has approved an invoice for imported equipment. Compare delivery of the same EUR payment to the same supplier. Both tracks begin after acceptance of the goods. The USD funding amount depends on the executing institution’s quote.",
+   "assumption": "The World Bank Disbursement Handbook documents direct payments to contractors at a borrower’s request. This fictional currency corridor illustrates that purchasing need. Participation, permissions, rates and costs require actual agreements.",
+   "source": "",
+   "inputs": [],
    "flow": {
     "inst": "Authorised institution",
     "recv": "Supplier",
     "src": "USD",
     "srcKind": "fiat",
     "dst": "EUR",
-    "dstKind": "fiat",
-    "before": "Invoice approval: days–weeks, unchanged",
-    "amount": 18000000
-   }
-  },
-  {
-   "no": "G07",
-   "group": "Government",
-   "name": "Release of a conditional budget tranche",
-   "outcome": "Treasury account credited",
-   "mandate": "A funding authority approves a tranche after the programme authority verifies its conditions. Treasury needs confirmation of the credited amount.",
-   "assumption": "The EU facility illustrates conditional approval. The payment corridor and receiving currency are illustrative.",
-   "source": "https://www.consilium.europa.eu/en/policies/ukraine-facility/",
-   "today": [
-    [
-     "Payment request",
-     "Member State submits a payment request with evidence that the milestones and targets for the instalment are fulfilled.",
-     {
-      "time": "1 day (prep months)",
-      "kind": "docs"
-     }
-    ],
-    [
-     "Commission assessment",
-     "Commission assesses whether milestones and targets are satisfactorily met and issues a preliminary assessment.",
-     {
-      "time": "up to 2 months",
-      "kind": "gov",
-      "note": "Art. 24(3) RRF Regulation; often extended in practice"
-     }
-    ],
-    [
-     "EFC opinion",
-     "The Economic and Financial Committee of the Council reviews the preliminary assessment and gives its opinion.",
-     {
-      "time": "up to 4 weeks",
-      "kind": "gov"
-     }
-    ],
-    [
-     "Comitology",
-     "Commission adopts the payment decision after the opinion of the comitology committee of Member State representatives.",
-     {
-      "time": "1–3 weeks",
-      "kind": "gov",
-      "note": "estimate"
-     }
-    ],
-    [
-     "Payment decision",
-     "Commission's authorising officer releases the disbursement within its budget and treasury processes.",
-     {
-      "time": "days",
-      "kind": "approve",
-      "note": "industry estimate"
-     }
-    ],
-    [
-     "Treasury funding",
-     "Commission treasury ensures liquidity, funded by NextGenerationEU bond and bill issuance.",
-     {
-      "time": "days",
-      "kind": "settle"
-     }
-    ],
-    [
-     "T2 transfer",
-     "EUR is transferred to the Member State treasury account, usually held at its national central bank, and settles in T2.",
-     {
-      "time": "same day",
-      "kind": "wire",
-      "src": "https://www.ecb.europa.eu/paym/target/shared/pdf/TARGET_System_operating_schedule.en.pdf",
-      "srcLabel": "ECB – TARGET operating schedule"
-     }
-    ],
-    [
-     "Treasury credit",
-     "National treasury books the receipt as budget revenue and allocates it to the national RRF programme.",
-     {
-      "time": "1–2 days",
-      "kind": "credit",
-      "note": "industry estimate"
-     }
-    ],
-    [
-     "Audit trail",
-     "Receipt is reconciled and reported; the Commission and Court of Auditors can audit and claw back funds later.",
-     {
-      "time": "ongoing",
-      "kind": "reconcile",
-      "note": "industry estimate"
-     }
-    ]
-   ],
-   "next": [
-    [
-     "Verified request",
-     "The funding authority has already checked its client and confirmed the transaction. It sends a request to join the AFC process. LacMusa receives it and does not check it again.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "LacMusa takes over",
-     "LacMusa is the system manager above the architecture: validator, orchestrator and keeper of the system's charter. It directs AI agents from different providers, arranged in one hierarchy with no seams between them. Nothing moves without its approval.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "Routing",
-     "EUR is a fiat currency, so LacMusa routes it to the fiat anchor.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "Anchor credit",
-     "The EUR lands on the fiat anchor's reserve. The anchor signals LacMusa.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "Emission on NodeChain",
-     "LacMusa requests emission automatically. AST writes an immutable record to NodeChain and issues ArosCoin 1:1 against the confirmed amount.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "Conversion and delivery",
-     "The EUR fiat anchor accepts ArosCoin and pays EUR out of its own reserve to the treasury.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ]
-   ],
-   "windows": {
-    "today": "3–6 months from payment request to credit",
-    "next": "EU decision as today, then 11–57 s",
-    "note": "Assessment and the Council decision (about 4–8 weeks) stay with the EU. After LacMusa receives the release mandate, the treasury is credited in 11–57 s instead of about 7–11 days. 11–57 s is the Aros figure from LacMusa receiving the request to completion."
+    "dstKind": "fiat"
    },
-   "verdict": "Decisions stay with the EU. Payment in seconds.",
-   "flow": {
-    "inst": "Funding authority",
-    "recv": "Treasury",
-    "src": "EUR",
-    "srcKind": "fiat",
-    "dst": "EUR",
-    "dstKind": "fiat",
-    "before": "EU assessment and Council decision: about 4–8 weeks, unchanged",
-    "amount": 500000000
-   }
-  },
-  {
-   "no": "G09",
-   "group": "Government",
-   "name": "Government bond lifecycle",
-   "outcome": "Redeemed at maturity",
-   "mandate": "Follow one government bond from issue through transfer, coupon and redemption. Reference: Hong Kong's tokenised green bonds.",
-   "assumption": "The AST route is an illustrative design and assumes authorised access to issuer and registry confirmations.",
-   "source": "HKMA",
+   "todayTitle": "Cross-border public contract payment · Today",
+   "nextTitle": "Cross-border public contract payment · With AFC",
+   "nextTag": "With AFC",
+   "band": "Stage sequence",
    "today": [
     [
-     "Issuer funding",
-     "Issuer's treasury approves (dual signatures) and pre-funds the coupon or redemption amount to the paying agent before the payment date.",
-     {
-      "time": "1–2 days before",
-      "kind": "approve",
-      "note": "industry estimate"
-     }
+     "Approved invoice",
+     [
+      "Public buyer verifies the signed acceptance, supplier and EUR invoice amount."
+     ],
+     {}
     ],
     [
-     "Record date",
-     "CMU fixes the holders of record for the payment, typically a few business days before the payment date.",
-     {
-      "time": "record date",
-      "kind": "docs",
-      "note": "set in terms and conditions",
-      "src": "https://www.hkma.gov.hk/eng/key-functions/international-financial-centre/financial-market-infrastructure/debt-securities-settlement-system",
-      "srcLabel": "HKMA – CMU"
-     }
+     "Payment mandate",
+     [
+      "The authorised institution verifies the supplier’s bank instructions and approves payment."
+     ],
+     {}
     ],
     [
-     "Paying agent calc",
-     "Paying agent (CMU or a private agent) computes amounts per CMU member and checks receipt of issuer funds.",
-     {
-      "time": "1 day",
-      "kind": "reconcile",
-      "src": "https://www.hkma.gov.hk/media/eng/doc/key-functions/financial-infrastructure/infrastructure/cmu_disclosure_framework.pdf",
-      "srcLabel": "HKMA – CMU disclosure framework"
-     }
+     "Currency exchange",
+     [
+      "The executing bank quotes the USD funding required to deliver the invoiced EUR amount."
+     ],
+     {}
     ],
     [
-     "Screening",
-     "Paying agent and member banks screen payees against sanctions lists; blocked holders are held back.",
-     {
-      "time": "hours",
-      "kind": "screen",
-      "note": "industry estimate"
-     }
-    ],
-    [
-     "CHATS payment",
-     "HKD is paid to CMU members over HKD CHATS, settled in real time across the books of the HKMA.",
-     {
-      "time": "same day",
-      "kind": "wire",
-      "src": "https://www.hkma.gov.hk/media/eng/doc/key-functions/financial-infrastructure/infrastructure/HKD_CHATS_DF.pdf",
-      "srcLabel": "HKMA – HKD CHATS disclosure"
-     }
-    ],
-    [
-     "Custodian credit",
-     "CMU members and sub-custodians pass the cash down the holding chain to end investors.",
-     {
-      "time": "same day – 2 days",
-      "kind": "credit",
-      "note": "industry estimate"
-     }
-    ],
-    [
-     "Cross-border holders",
-     "Holders in Euroclear/Clearstream are paid via the CMU link and receive funds on their own cycle.",
-     {
-      "time": "1–2 days",
-      "kind": "wire",
-      "note": "industry estimate"
-     }
-    ],
-    [
-     "Issuance DvP",
-     "For new issues, bonds and cash settle DvP in CMU; deals typically settle T+1 for government paper and up to T+5 for syndicated corporate issues.",
-     {
-      "time": "T+1 to T+5",
-      "kind": "settle",
-      "note": "estimate",
-      "src": "https://www.hkma.gov.hk/eng/key-functions/international-financial-centre/financial-market-infrastructure/debt-securities-settlement-system",
-      "srcLabel": "HKMA – CMU"
-     }
+     "Credit",
+     [
+      "The recipient bank credits the approved supplier."
+     ],
+     {}
     ],
     [
      "Reconciliation",
-     "Paying agent reconciles payments against the issuer funding and reports unclaimed amounts.",
-     {
-      "time": "1–3 days",
-      "kind": "reconcile",
-      "note": "industry estimate"
-     }
+     [
+      "The buyer matches the bank confirmation against the invoice and contract milestone."
+     ],
+     {}
     ]
    ],
    "next": [
     [
-     "Verified request",
-     "The paying agent has already checked its client and confirmed the transaction. It sends a request to join the AFC process. LacMusa receives it and does not check it again.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
+     "Approved invoice",
+     [
+      "The same acceptance and supplier checks are complete. The institution submits the EUR payment request only to AFC."
+     ],
+     {}
     ],
     [
-     "LacMusa takes over",
-     "LacMusa is the system manager above the architecture: validator, orchestrator and keeper of the system's charter. It directs AI agents from different providers, arranged in one hierarchy with no seams between them. Nothing moves without its approval.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
+     "Fiat account",
+     [
+      "AFC routes the request to the fiat anchor. Once the USD funds are credited to its account, the confirmation returns to AFC."
+     ],
+     {}
     ],
     [
-     "Routing",
-     "HKD is a fiat currency, so LacMusa routes it to the fiat anchor.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
+     "AST issuance",
+     [
+      "AFC starts AST with the confirmed amount, data and conditions. AST records proof and issues ArosCoin under those terms."
+     ],
+     {}
     ],
     [
-     "Anchor credit",
-     "The HKD lands on the fiat anchor's reserve. The anchor signals LacMusa.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
+     "Completion signal",
+     [
+      "AST signals completion to AFC. AFC routes the instruction for the EUR payment. This fiat route assumes an authorised EUR settlement arrangement."
+     ],
+     {}
     ],
     [
-     "Emission on NodeChain",
-     "LacMusa requests emission automatically. AST writes an immutable record to NodeChain and issues ArosCoin 1:1 against the confirmed amount.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "Conversion and delivery",
-     "The HKD fiat anchor accepts ArosCoin and pays HKD out of its own reserve to the bondholder.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
+     "Credit",
+     [
+      "The supplier receives the invoiced EUR amount. The proposed buyer-facing receipt links the credit to the invoice. Internal routing is not visible to the buyer."
+     ],
+     {}
     ]
    ],
-   "windows": {
-    "today": "Coupon: 1–2 days around payment date; issuance: T+1 to T+5",
-    "next": "same contractual dates; each event recorded in 11–57 s",
-    "note": "AST records each confirmed event within 11–57 s. It does not change any settlement, coupon or redemption date. 11–57 s is the Aros figure from LacMusa receiving the request to completion."
-   },
-   "verdict": "Same bond, same dates. Each event recorded in seconds.",
-   "flow": {
-    "inst": "Paying agent",
-    "recv": "Bondholder",
-    "src": "HKD",
-    "srcKind": "fiat",
-    "dst": "HKD",
-    "dstKind": "fiat",
-    "before": "Coupon and redemption dates are fixed by the bond terms",
-    "amount": 120000000
-   }
+   "summaryToday": [
+    [
+     "Outcome",
+     "Reconciliation"
+    ],
+    [
+     "Elapsed time and costs",
+     "Not estimated"
+    ]
+   ],
+   "summaryNext": [
+    [
+     "Outcome",
+     "Credit"
+    ],
+    [
+     "Elapsed time and costs",
+     "Not estimated"
+    ]
+   ],
+   "doneToday": "The buyer matches the bank confirmation against the invoice and contract milestone.",
+   "doneNext": "The supplier receives the invoiced EUR amount. The proposed buyer-facing receipt links the credit to the invoice. Internal routing is not visible to the buyer."
   },
   {
    "no": "G03",
+   "key": "gov-tax",
    "group": "Capital markets",
    "name": "From BUIDL to OUSG",
    "outcome": "OUSG credited to the investor",
    "mandate": "An eligible manager exchanges a BUIDL position on Ethereum for an OUSG position on Solana. Both tracks assume approved addresses and subscriptions.",
-   "assumption": "The Circle exit is a secondary sale. Ondo decides eligibility and issuance. The combined route is illustrative.",
+   "assumption": "The Circle exit is a secondary sale. Ondo decides eligibility and issuance. The combined route is illustrative. Baseline reference",
    "source": "https://www.circle.com/pressroom/circle-announces-usdc-smart-contract-for-transfers-by-blackrocks-buidl-fund-investors",
-   "today": [
-    [
-     "Investment approval",
-     "Investment committee approves the allocation to tokenised Treasuries; treasury releases with dual signatures.",
-     {
-      "time": "days",
-      "kind": "approve",
-      "note": "industry estimate"
-     }
-    ],
-    [
-     "Eligibility & KYC",
-     "Ondo verifies the manager is a qualified purchaser and completes KYC/KYB; the wallet is registered to the investor.",
-     {
-      "time": "1–4 weeks (one-off)",
-      "kind": "screen",
-      "src": "https://docs.ondo.finance/qualified-access-products/ousg",
-      "srcLabel": "Ondo – OUSG docs"
-     }
-    ],
-    [
-     "Wallet allow-listing",
-     "Investor's wallet is added to the OUSG on-chain allow-list; transfers to non-approved addresses fail.",
-     {
-      "time": "hours – 1 day",
-      "kind": "whitelist",
-      "src": "https://docs.ondo.finance/qualified-access-products/ousg",
-      "srcLabel": "Ondo – OUSG docs"
-     }
-    ],
-    [
-     "Custody withdrawal",
-     "USDC is released from the manager's qualified custodian after approver quorum.",
-     {
-      "time": "hours",
-      "kind": "custody",
-      "note": "industry estimate"
-     }
-    ],
-    [
-     "USDC subscription",
-     "Manager sends USDC to the subscription contract; instant mint is available 24/7 within daily limits.",
-     {
-      "time": "minutes",
-      "kind": "chain",
-      "note": "above instant limit: non-instant request",
-      "src": "https://docs.ondo.finance/qualified-access-products/ousg",
-      "srcLabel": "Ondo – OUSG docs"
-     }
-    ],
-    [
-     "Large-size path",
-     "Amounts above the instant limit are handled as a manual subscription, with USDC converted and invested in the underlying fund.",
-     {
-      "time": "T+0 to T+1",
-      "kind": "trade",
-      "note": "estimate"
-     }
-    ],
-    [
-     "OUSG minted",
-     "OUSG tokens are minted to the same registered wallet at the current NAV.",
-     {
-      "time": "minutes",
-      "kind": "custody",
-      "src": "https://docs.ondo.finance/qualified-access-products/ousg",
-      "srcLabel": "Ondo – OUSG docs"
-     }
-    ],
-    [
-     "Reconciliation",
-     "Manager reconciles token balance against NAV statements and books the position in the fund accounting system.",
-     {
-      "time": "1 day",
-      "kind": "reconcile",
-      "note": "industry estimate"
-     }
-    ]
-   ],
-   "next": [
-    [
-     "Verified request",
-     "The manager has already checked its client and confirmed the transaction. It sends a request to join the AFC process. LacMusa receives it and does not check it again.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "LacMusa takes over",
-     "LacMusa is the system manager above the architecture: validator, orchestrator and keeper of the system's charter. It directs AI agents from different providers, arranged in one hierarchy with no seams between them. Nothing moves without its approval.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "Routing",
-     "USDC is a crypto asset, so LacMusa routes it to the crypto anchor.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "Anchor credit",
-     "The USDC lands on the crypto anchor's reserve. The anchor signals LacMusa.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "Emission on NodeChain",
-     "LacMusa requests emission automatically. AST writes an immutable record to NodeChain and issues ArosCoin 1:1 against the confirmed amount.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "Conversion and delivery",
-     "The crypto anchor converts ArosCoin into OUSG and delivers it to the investor wallet.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ]
-   ],
-   "windows": {
-    "today": "Onboarding 1–4 weeks; subscription minutes (instant) to T+1",
-    "next": "11–57 s",
-    "note": "From LacMusa receiving the combined mandate to the OUSG allocation. Ondo still decides eligibility and issuance. 11–57 s is the Aros figure from LacMusa receiving the request to completion."
-   },
-   "verdict": "One mandate, done in under a minute.",
+   "inputs": [],
    "flow": {
     "inst": "Manager",
     "recv": "Investor wallet",
     "src": "USDC",
     "srcKind": "crypto",
     "dst": "OUSG",
-    "dstKind": "crypto",
-    "before": "Ondo still decides eligibility and issuance",
-    "amount": 40000000
-   }
-  },
-  {
-   "no": "G10",
-   "group": "Capital markets",
-   "name": "Fund proceeds into a GEL account",
-   "outcome": "GEL proceeds credited",
-   "mandate": "An eligible investor redeems a position in a tokenised Treasury fund and needs the proceeds in a Georgian lari account.",
-   "assumption": "Ondo documented a specific USD redemption to Singapore. The extension to GEL and the arrangements in the AFC process are modelled.",
-   "source": "https://ondo.finance/blog/ondo-jpmorgan-mastercard-ripple-tokenization",
+    "dstKind": "crypto"
+   },
+   "todayTitle": "From BUIDL to OUSG · Today",
+   "nextTitle": "From BUIDL to OUSG · With AFC",
+   "nextTag": "With AFC",
+   "band": "Event sequence",
    "today": [
     [
-     "Redemption notice",
-     "Manager submits the redemption request before the fund's dealing cut-off; notice periods may apply.",
-     {
-      "time": "notice days–weeks",
-      "kind": "docs",
-      "note": "per fund prospectus"
-     }
+     "Sale",
+     [
+      "Eligible holder sells BUIDL shares to Circle for USDC. The transfer changes ownership of the shares."
+     ],
+     {}
     ],
     [
-     "Transfer agent KYC",
-     "Transfer agent verifies the instruction, signatories and that payment goes to the registered account; changes of bank details trigger call-back checks.",
-     {
-      "time": "1–2 days",
-      "kind": "screen",
-      "note": "industry estimate"
-     }
+     "Proceeds",
+     [
+      "The manager identifies the received USDC and arranges delivery on the subscription network."
+     ],
+     {}
     ],
     [
-     "NAV & dealing",
-     "Redemption is priced at the next NAV; proceeds are typically paid on T+2 to T+5.",
-     {
-      "time": "T+2 to T+5",
-      "kind": "trade",
-      "note": "industry estimate"
-     }
+     "Subscription",
+     [
+      "Ondo receives funds and applies its subscription terms. A failed subscription leaves a cash position."
+     ],
+     {}
     ],
     [
-     "Large-value review",
-     "Fund's bank screens the outbound payment to Georgia; a high-value cross-border payment gets compliance review.",
-     {
-      "time": "hours – 1 day",
-      "kind": "screen",
-      "note": "industry estimate"
-     }
-    ],
-    [
-     "Fedwire / Swift",
-     "USD proceeds leave via Fedwire to a correspondent and onward by Swift to a Georgian bank's USD nostro.",
-     {
-      "time": "same day – 1 day",
-      "kind": "wire",
-      "note": "Fedwire third-party cut-off 18:45 ET",
-      "src": "https://www.federalreserve.gov/paymentsystems/fedfunds_about.htm",
-      "srcLabel": "Federal Reserve – Fedwire Funds"
-     }
-    ],
-    [
-     "Incoming checks",
-     "Georgian bank checks source of funds and sanctions on the large incoming transfer before crediting.",
-     {
-      "time": "hours – 2 days",
-      "kind": "screen",
-      "note": "industry estimate"
-     }
-    ],
-    [
-     "FX to GEL",
-     "Georgian bank's dealing desk converts USD to GEL at a negotiated rate for the size.",
-     {
-      "time": "minutes – same day",
-      "kind": "fx",
-      "note": "industry estimate"
-     }
-    ],
-    [
-     "GEL credit",
-     "GEL is credited on the bank's books, or moved through the NBG RTGS if the account is at another bank.",
-     {
-      "time": "same day",
-      "kind": "credit",
-      "note": "RTGS cut-offs 18:00 / 18:45",
-      "src": "https://nbg.gov.ge/en/page/working-hours-and-service-fees",
-      "srcLabel": "National Bank of Georgia – RTGS hours"
-     }
-    ],
-    [
-     "Reconciliation",
-     "Investor reconciles the GEL credit against the contract note and FX confirmation.",
-     {
-      "time": "1 day",
-      "kind": "reconcile",
-      "note": "industry estimate"
-     }
+     "Allocation",
+     [
+      "The authorised issuer records the resulting OUSG position at the approved address."
+     ],
+     {}
     ]
    ],
    "next": [
     [
-     "Verified request",
-     "The investor's manager has already checked its client and confirmed the transaction. It sends a request to join the AFC process. LacMusa receives it and does not check it again.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
+     "Approval",
+     [
+      "The manager approves exit and subscription terms and submits the combined mandate to AFC."
+     ],
+     {}
     ],
     [
-     "LacMusa takes over",
-     "LacMusa is the system manager above the architecture: validator, orchestrator and keeper of the system's charter. It directs AI agents from different providers, arranged in one hierarchy with no seams between them. Nothing moves without its approval.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
+     "Sale evidence",
+     [
+      "The authorised sale facility executes the sale. Its receipt establishes the available proceeds."
+     ],
+     {}
     ],
     [
-     "Routing",
-     "USD is a fiat currency, so LacMusa routes it to the fiat anchor.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
+     "Cash delivery",
+     [
+      "Under the proposed arrangement AFC coordinates delivery of the confirmed proceeds using an authorised network route."
+     ],
+     {}
     ],
     [
-     "Anchor credit",
-     "The USD lands on the fiat anchor's reserve. The anchor signals LacMusa.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "Emission on NodeChain",
-     "LacMusa requests emission automatically. AST writes an immutable record to NodeChain and issues ArosCoin 1:1 against the confirmed amount.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "Conversion and delivery",
-     "The GEL fiat anchor accepts ArosCoin and pays GEL out of its own reserve to the gel account.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
+     "Allocation",
+     [
+      "Ondo confirms the OUSG allocation. Until then the portfolio change is incomplete, even if the cash arrived."
+     ],
+     {}
     ]
    ],
-   "windows": {
-    "today": "3–10 business days",
-    "next": "fund redemption, then 11–57 s",
-    "note": "The fund still processes the redemption (instant to next business day). From LacMusa receiving the mandate to the GEL credit: 11–57 s, if the GEL anchor holds liquidity. 11–57 s is the Aros figure from LacMusa receiving the request to completion."
-   },
-   "verdict": "Days of correspondent wiring become seconds.",
-   "flow": {
-    "inst": "Investor's manager",
-    "recv": "GEL account",
-    "src": "USD",
-    "srcKind": "fiat",
-    "dst": "GEL",
-    "dstKind": "fiat",
-    "before": "Fund redemption: instant – next business day",
-    "amount": 15000000
-   }
-  },
-  {
-   "no": "G12",
-   "group": "Capital markets",
-   "name": "Funding a digital bond purchase in CHF",
-   "outcome": "Bond position confirmed by custodian",
-   "mandate": "A foreign institution buys a CHF digital bond through an eligible settlement participant using funds held in another currency.",
-   "assumption": "The IBRD digital CHF issue is documented. Foreign funding, participant access and settlement arrangements in the AFC process are illustrative.",
-   "source": "https://www.worldbank.org/en/news/press-release/2024/05/15/world-bank-partners-with-swiss-national-bank-and-six-digital-exchange-to-advance-digitalization-in-capital-markets",
-   "today": [
+   "summaryToday": [
     [
-     "Payment approval",
-     "Investor's treasury approves the EUR transfer and the CHF purchase with four-eyes release.",
-     {
-      "time": "hours",
-      "kind": "approve",
-      "note": "industry estimate"
-     }
+     "Completion evidence",
+     "OUSG credited to the investor"
     ],
     [
-     "Sanctions screening",
-     "Sending bank screens the payment and the counterparty bank.",
-     {
-      "time": "minutes–hours",
-      "kind": "screen",
-      "note": "industry estimate"
-     }
-    ],
-    [
-     "FX EUR→CHF",
-     "Investor's bank converts EUR to CHF; spot value date T+2.",
-     {
-      "time": "minutes",
-      "kind": "fx",
-      "note": "spot value T+2"
-     }
-    ],
-    [
-     "CLS settlement",
-     "FX settles PvP in CLS or via nostro accounts.",
-     {
-      "time": "07:00–12:00 CET",
-      "kind": "settle",
-      "src": "https://www.cls-group.com/media/qxalffzp/clssettlement_overview_feb2022.pdf",
-      "srcLabel": "CLS Settlement overview"
-     }
-    ],
-    [
-     "SIC payment",
-     "CHF is paid through SIC to the SDX participant bank's SNB sight-deposit account.",
-     {
-      "time": "same day",
-      "kind": "wire",
-      "note": "clearing stop 1 at 17:00",
-      "src": "https://www.snb.ch/en/iabout/paytrans/id/paytrans_swiss_interbank_clearing",
-      "srcLabel": "SNB – SIC system"
-     }
-    ],
-    [
-     "Participant credit",
-     "SDX participant bank checks the incoming funds and credits the investor's account.",
-     {
-      "time": "hours",
-      "kind": "credit",
-      "note": "industry estimate"
-     }
-    ],
-    [
-     "SDX trade",
-     "Participant executes the order on SIX Digital Exchange for the tokenised security.",
-     {
-      "time": "minutes",
-      "kind": "trade",
-      "src": "https://www.six-group.com/en/newsroom/media-releases/2023/20231102-six-sdx-snb-helvetia-lll.html",
-      "srcLabel": "SIX – SDX / Helvetia III"
-     }
-    ],
-    [
-     "DvP settlement",
-     "SDX CSD settles securities against CHF; without wCBDC the cash leg runs through commercial-bank or SIC accounts.",
-     {
-      "time": "T+0 to T+2",
-      "kind": "settle",
-      "note": "estimate",
-      "src": "https://www.bis.org/about/bisih/topics/cbdc/helvetia.htm",
-      "srcLabel": "BIS – Project Helvetia"
-     }
-    ],
-    [
-     "Reconciliation",
-     "Custodian reconciles SDX holdings and cash against the trade confirmation.",
-     {
-      "time": "1 day",
-      "kind": "reconcile",
-      "note": "industry estimate"
-     }
+     "Cost and duration",
+     "Not measured"
     ]
    ],
-   "next": [
+   "summaryNext": [
     [
-     "Verified request",
-     "The investor's bank has already checked its client and confirmed the transaction. It sends a request to join the AFC process. LacMusa receives it and does not check it again.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
+     "Completion evidence",
+     "OUSG credited to the investor"
     ],
     [
-     "LacMusa takes over",
-     "LacMusa is the system manager above the architecture: validator, orchestrator and keeper of the system's charter. It directs AI agents from different providers, arranged in one hierarchy with no seams between them. Nothing moves without its approval.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "Routing",
-     "EUR is a fiat currency, so LacMusa routes it to the fiat anchor.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "Anchor credit",
-     "The EUR lands on the fiat anchor's reserve. The anchor signals LacMusa.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "Emission on NodeChain",
-     "LacMusa requests emission automatically. AST writes an immutable record to NodeChain and issues ArosCoin 1:1 against the confirmed amount.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "Conversion and delivery",
-     "The CHF fiat anchor accepts ArosCoin and pays CHF out of its own reserve to the sdx participant.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
+     "Cost and duration",
+     "Not measured"
     ]
    ],
-   "windows": {
-    "today": "2–4 business days (onboarding to SDX: months)",
-    "next": "CHF in 11–57 s; bond on the venue cycle",
-    "note": "CHF funding no longer waits for spot FX (T+2). The SDX venue still settles the bond on its own cycle. 11–57 s is the Aros figure from LacMusa receiving the request to completion."
-   },
-   "verdict": "Cash ready in seconds. The venue sets the bond date.",
-   "flow": {
-    "inst": "Investor's bank",
-    "recv": "SDX participant",
-    "src": "EUR",
-    "srcKind": "fiat",
-    "dst": "CHF",
-    "dstKind": "fiat",
-    "before": "The venue settles the bond on its own cycle",
-    "amount": 30000000
-   }
+   "doneToday": "The authorised issuer records the resulting OUSG position at the approved address.",
+   "doneNext": "Ondo confirms the OUSG allocation. Until then the portfolio change is incomplete, even if the cash arrived."
   },
   {
    "no": "G04",
+   "key": "gov-customs",
    "group": "Digital assets",
    "name": "From a second chain to a USD account",
    "outcome": "USD credit on the bank statement",
    "mandate": "A treasury holds native USDC on one network. Its chosen cash-out facility accepts the USDC on another. The mandate ends in USD at its own bank.",
-   "assumption": "Assumes a supported CCIP lane, eligible redemption account and an agreed reverse route in the AFC process.",
+   "assumption": "Assumes a supported CCIP lane, eligible redemption account and an agreed reverse AFC route. Baseline reference",
    "source": "https://docs.chain.link/ccip/evm/tutorials/application-developers/usdc",
-   "today": [
-    [
-     "Treasury approval",
-     "Treasury approves the redemption with dual authorisation and policy limits for digital-asset exits.",
-     {
-      "time": "hours",
-      "kind": "approve",
-      "note": "industry estimate"
-     }
-    ],
-    [
-     "Custody withdrawal",
-     "USDC leaves the custodian wallet after approver quorum to the Circle Mint deposit address.",
-     {
-      "time": "hours",
-      "kind": "custody",
-      "note": "industry estimate"
-     }
-    ],
-    [
-     "On-chain transfer",
-     "USDC deposit is confirmed on-chain to the Circle Mint account.",
-     {
-      "time": "seconds–minutes",
-      "kind": "chain",
-      "note": "chain dependent",
-      "src": "https://developers.circle.com/circle-mint/concepts/how-minting-works",
-      "srcLabel": "Circle Mint – how minting works"
-     }
-    ],
-    [
-     "Bank account check",
-     "Withdrawal goes only to a pre-linked, verified bank account in the institution's name.",
-     {
-      "time": "one-off: 1–3 days",
-      "kind": "whitelist",
-      "src": "https://developers.circle.com/circle-mint/core-functionality",
-      "srcLabel": "Circle Mint – core functionality"
-     }
-    ],
-    [
-     "Redemption request",
-     "Circle processes the redemption and burns the USDC; large requests may be reviewed by compliance.",
-     {
-      "time": "minutes – 2 days",
-      "kind": "screen",
-      "note": "standard up to 2 business days per 2026 fee schedule",
-      "src": "https://developers.circle.com/circle-mint/concepts/how-minting-works",
-      "srcLabel": "Circle Mint docs"
-     }
-    ],
-    [
-     "USD wire out",
-     "Circle's bank sends a USD wire to the institution's bank.",
-     {
-      "time": "same day – next day",
-      "kind": "wire",
-      "note": "payouts typically settle next business day",
-      "src": "https://developers.circle.com/circle-mint/concepts/how-minting-works",
-      "srcLabel": "Circle Mint docs"
-     }
-    ],
-    [
-     "Incoming review",
-     "Receiving bank matches the wire and may review source of funds for a large credit from a crypto firm.",
-     {
-      "time": "hours – 1 day",
-      "kind": "screen",
-      "note": "industry estimate"
-     }
-    ],
-    [
-     "Account credit",
-     "USD is credited and treasury reconciles the burn against the bank statement.",
-     {
-      "time": "same day",
-      "kind": "reconcile",
-      "note": "industry estimate"
-     }
-    ]
-   ],
-   "next": [
-    [
-     "Verified request",
-     "The treasury's bank has already checked its client and confirmed the transaction. It sends a request to join the AFC process. LacMusa receives it and does not check it again.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "LacMusa takes over",
-     "LacMusa is the system manager above the architecture: validator, orchestrator and keeper of the system's charter. It directs AI agents from different providers, arranged in one hierarchy with no seams between them. Nothing moves without its approval.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "Routing",
-     "USDC is a crypto asset, so LacMusa routes it to the crypto anchor.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "Anchor credit",
-     "The USDC lands on the crypto anchor's reserve. The anchor signals LacMusa.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "Emission on NodeChain",
-     "LacMusa requests emission automatically. AST writes an immutable record to NodeChain and issues ArosCoin 1:1 against the confirmed amount.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "Conversion and delivery",
-     "The USD fiat anchor accepts ArosCoin and pays USD out of its own reserve to the usd account.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ]
-   ],
-   "windows": {
-    "today": "Same day to 3 business days",
-    "next": "11–57 s",
-    "note": "From LacMusa receiving the withdrawal mandate to the USD credit, assuming the fiat anchor pays out from its own reserve instead of a next-business-day redemption. 11–57 s is the Aros figure from LacMusa receiving the request to completion."
-   },
-   "verdict": "Seconds instead of the next business day.",
+   "inputs": [],
    "flow": {
     "inst": "Treasury's bank",
     "recv": "USD account",
     "src": "USDC",
     "srcKind": "crypto",
     "dst": "USD",
-    "dstKind": "fiat",
-    "before": "",
-    "amount": 50000000
-   }
-  },
-  {
-   "no": "G05",
-   "group": "Bank treasury",
-   "name": "USD across banks to a local SGD account",
-   "outcome": "SGD credited at the third bank",
-   "mandate": "A corporate treasury funds its own SGD account at a third bank in Singapore from a US dollar account in the US.",
-   "assumption": "DBS documents the bilateral USD leg. The FX and third-bank leg are model assumptions, as is participation in the AFC process.",
-   "source": "https://www.dbs.com/newsroom/DBS_and_Kinexys_by_JP_Morgan_launch_industry_first_247_interoperability_solution_for_cross_border_tokenised_deposit_transfers",
+    "dstKind": "fiat"
+   },
+   "todayTitle": "From a second chain to a USD account · Today",
+   "nextTitle": "From a second chain to a USD account · With AFC",
+   "nextTag": "With AFC",
+   "band": "Event sequence",
    "today": [
     [
-     "Payment approval",
-     "Treasury releases the payment in the bank portal with dual authorisation within limits.",
-     {
-      "time": "hours",
-      "kind": "approve",
-      "note": "industry estimate"
-     }
+     "Transfer",
+     [
+      "The treasury instructs a supported USDC transfer to the destination network through CCIP."
+     ],
+     {}
     ],
     [
-     "Sanctions screening",
-     "Originating bank screens the beneficiary and Singapore bank; large-value items get a second review.",
-     {
-      "time": "minutes–hours",
-      "kind": "screen",
-      "note": "industry estimate"
-     }
+     "Receipt",
+     [
+      "Destination execution establishes delivery to the designated address on that chain."
+     ],
+     {}
     ],
     [
-     "FX USD→SGD",
-     "Bank's FX desk converts USD to SGD; spot value T+2, or same-day if dealt early in Asia hours.",
-     {
-      "time": "minutes",
-      "kind": "fx",
-      "note": "spot value T+2"
-     }
+     "Redemption",
+     [
+      "The eligible institution redeems USDC with its provider and requests a USD wire to its linked account."
+     ],
+     {}
     ],
     [
-     "CLS settlement",
-     "FX leg settles PvP in CLS (SGD is a CLS currency) or via nostro accounts.",
-     {
-      "time": "07:00–12:00 CET",
-      "kind": "settle",
-      "src": "https://www.cls-group.com/media/qxalffzp/clssettlement_overview_feb2022.pdf",
-      "srcLabel": "CLS Settlement overview"
-     }
-    ],
-    [
-     "Swift gpi transfer",
-     "Payment instruction travels by Swift gpi to the Singapore correspondent.",
-     {
-      "time": "minutes–hours",
-      "kind": "wire",
-      "src": "https://www.swift.com/news-events/news/swift-data-shows-focus-needed-beneficiary-leg-faster-international-payments",
-      "srcLabel": "Swift – payment speed data"
-     }
-    ],
-    [
-     "MEPS+ settlement",
-     "Above the FAST limit of SGD 200,000, the payment settles in MEPS+ RTGS at MAS.",
-     {
-      "time": "same day",
-      "kind": "wire",
-      "note": "MEPS+ ~09:00–19:00 SGT; banks set earlier cut-offs",
-      "src": "https://www.mas.gov.sg/news/letters-to-editor/2023/response-to-letter-to-review-daily-fast-limit-as-cheque-use-declines",
-      "srcLabel": "MAS – FAST limit"
-     }
-    ],
-    [
-     "Incoming checks",
-     "Beneficiary bank screens the incoming payment and confirms the account name.",
-     {
-      "time": "hours",
-      "kind": "screen",
-      "note": "industry estimate"
-     }
-    ],
-    [
-     "Beneficiary credit",
-     "SGD is credited and the beneficiary reconciles the receipt.",
-     {
-      "time": "same day – next day",
-      "kind": "credit",
-      "note": "industry estimate"
-     }
+     "Bank credit",
+     [
+      "The account bank books the incoming dollars. A wire reference alone does not complete this mandate."
+     ],
+     {}
     ]
    ],
    "next": [
     [
-     "Verified request",
-     "The originating bank has already checked its client and confirmed the transaction. It sends a request to join the AFC process. LacMusa receives it and does not check it again.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
+     "Approval",
+     [
+      "The bank approves its client's withdrawal mandate and sends it only to AFC."
+     ],
+     {}
     ],
     [
-     "LacMusa takes over",
-     "LacMusa is the system manager above the architecture: validator, orchestrator and keeper of the system's charter. It directs AI agents from different providers, arranged in one hierarchy with no seams between them. Nothing moves without its approval.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
+     "Asset receipt",
+     [
+      "CCIP delivers USDC. The crypto anchor confirms actual receipt for this mandate to AFC."
+     ],
+     {}
     ],
     [
-     "Routing",
-     "USD is a fiat currency, so LacMusa routes it to the fiat anchor.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
+     "AST event",
+     [
+      "In this proposed reverse route AFC requests AST issuance against the confirmed asset and receives the completion signal."
+     ],
+     {}
     ],
     [
-     "Anchor credit",
-     "The USD lands on the fiat anchor's reserve. The anchor signals LacMusa.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "Emission on NodeChain",
-     "LacMusa requests emission automatically. AST writes an immutable record to NodeChain and issues ArosCoin 1:1 against the confirmed amount.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "Conversion and delivery",
-     "The SGD fiat anchor accepts ArosCoin and pays SGD out of its own reserve to the sgd account.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
+     "Bank credit",
+     [
+      "The authorised fiat payout is executed and the account bank confirms USD credit. Participants receive their own results."
+     ],
+     {}
     ]
    ],
-   "windows": {
-    "today": "1–2 business days",
-    "next": "11–57 s",
-    "note": "From LacMusa receiving the mandate to the SGD credit, assuming the SGD anchor holds liquidity. The third bank still applies its own posting rules. 11–57 s is the Aros figure from LacMusa receiving the request to completion."
-   },
-   "verdict": "Seconds, even outside banking hours.",
+   "summaryToday": [
+    [
+     "Completion evidence",
+     "USD credit on the bank statement"
+    ],
+    [
+     "Cost and duration",
+     "Not measured"
+    ]
+   ],
+   "summaryNext": [
+    [
+     "Completion evidence",
+     "USD credit on the bank statement"
+    ],
+    [
+     "Cost and duration",
+     "Not measured"
+    ]
+   ],
+   "doneToday": "The account bank books the incoming dollars. A wire reference alone does not complete this mandate.",
+   "doneNext": "The authorised fiat payout is executed and the account bank confirms USD credit. Participants receive their own results."
+  },
+  {
+   "no": "G05",
+   "key": "gov-transfers",
+   "group": "Bank treasury",
+   "name": "USD across banks to a local SGD account",
+   "outcome": "SGD credited at the third bank",
+   "mandate": "A corporate treasury funds its own SGD account at a third bank in Singapore from a US dollar account in the US.",
+   "assumption": "DBS documents the bilateral USD leg. The FX and third-bank leg are model assumptions, as is AFC participation. Baseline reference",
+   "source": "https://www.dbs.com/newsroom/DBS_and_Kinexys_by_JP_Morgan_launch_industry_first_247_interoperability_solution_for_cross_border_tokenised_deposit_transfers",
+   "inputs": [],
    "flow": {
     "inst": "Originating bank",
     "recv": "SGD account",
     "src": "USD",
     "srcKind": "fiat",
     "dst": "SGD",
-    "dstKind": "fiat",
-    "before": "",
-    "amount": 20000000
-   }
-  },
-  {
-   "no": "G11",
-   "group": "Bank treasury",
-   "name": "Funding a payment before a local cutoff",
-   "outcome": "JPY available before the cutoff if timely",
-   "mandate": "Treasury needs JPY in Tokyo against available GBP in London before its margin payment deadline.",
-   "assumption": "BIS Figure 19 illustrates matched needs at one correspondent. Running it through the AFC process requires available JPY liquidity and an agreed quote. Margin payment is a later transaction.",
-   "source": "https://www.bis.org/publications/project-agora-shared-programmable-platform-wholesale-cross-border-payments.pdf",
+    "dstKind": "fiat"
+   },
+   "todayTitle": "USD across banks to a local SGD account · Today",
+   "nextTitle": "USD across banks to a local SGD account · With AFC",
+   "nextTag": "With AFC",
+   "band": "Event sequence",
    "today": [
     [
-     "Payment approval",
-     "London treasury releases the payment with dual authorisation against limits.",
-     {
-      "time": "hours",
-      "kind": "approve",
-      "note": "industry estimate"
-     }
+     "USD transfer",
+     [
+      "The eligible client moves USD between supported Kinexys and DBS accounts."
+     ],
+     {}
     ],
     [
-     "Sanctions screening",
-     "Bank screens the Japanese beneficiary and its bank.",
-     {
-      "time": "minutes–hours",
-      "kind": "screen",
-      "note": "industry estimate"
-     }
+     "FX booking",
+     [
+      "The treasury agrees a USD/SGD quote with its executing bank and approves the conversion."
+     ],
+     {}
     ],
     [
-     "FX GBP→JPY",
-     "Dealer books GBP/JPY spot; Tokyo is closed for much of the London day, so JPY value is usually T+2.",
-     {
-      "time": "minutes",
-      "kind": "fx",
-      "note": "spot value T+2"
-     }
+     "Local payment",
+     [
+      "The paying bank instructs an SGD payment to the third bank using the verified account details."
+     ],
+     {}
     ],
     [
-     "CLS PvP",
-     "Both currencies settle payment-versus-payment in CLS; JPY must be paid in during early-morning CET, which is Tokyo afternoon.",
-     {
-      "time": "07:00–12:00 CET",
-      "kind": "settle",
-      "src": "https://www.cls-group.com/media/qxalffzp/clssettlement_overview_feb2022.pdf",
-      "srcLabel": "CLS Settlement overview"
-     }
-    ],
-    [
-     "CHAPS funding",
-     "London bank funds its GBP leg through CHAPS.",
-     {
-      "time": "same day",
-      "kind": "wire",
-      "note": "customer cut-off 17:40 UK",
-      "src": "https://www.bankofengland.co.uk/payment-and-settlement/summary-of-rtgs-daily-timetable",
-      "srcLabel": "Bank of England – RTGS timetable"
-     }
-    ],
-    [
-     "Swift instruction",
-     "Payment instruction goes by Swift to the Tokyo correspondent bank.",
-     {
-      "time": "minutes–hours",
-      "kind": "wire",
-      "src": "https://www.swift.com/news-events/news/swift-data-shows-focus-needed-beneficiary-leg-faster-international-payments",
-      "srcLabel": "Swift – payment speed data"
-     }
-    ],
-    [
-     "BOJ-NET transfer",
-     "JPY moves to the beneficiary's bank over BOJ-NET.",
-     {
-      "time": "same day",
-      "kind": "wire",
-      "note": "BOJ-NET 08:30–21:00 JST",
-      "src": "https://www.boj.or.jp/en/paym/bojnet/rtgs/index.htm",
-      "srcLabel": "Bank of Japan – BOJ-NET"
-     }
-    ],
-    [
-     "Incoming checks",
-     "Japanese bank reviews the foreign remittance (purpose, sanctions, foreign-exchange reporting) before crediting.",
-     {
-      "time": "hours – 1 day",
-      "kind": "screen",
-      "note": "industry estimate"
-     }
-    ],
-    [
-     "Beneficiary credit",
-     "JPY is credited and both sides reconcile.",
-     {
-      "time": "same day",
-      "kind": "credit",
-      "note": "industry estimate"
-     }
+     "SGD credit",
+     [
+      "The third bank posts the SGD credit to the treasury account."
+     ],
+     {}
     ]
    ],
    "next": [
     [
-     "Verified request",
-     "The bank in london has already checked its client and confirmed the transaction. It sends a request to join the AFC process. LacMusa receives it and does not check it again.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
+     "Mandate",
+     [
+      "The originating bank approves the request for SGD delivery and submits it to AFC."
+     ],
+     {}
     ],
     [
-     "LacMusa takes over",
-     "LacMusa is the system manager above the architecture: validator, orchestrator and keeper of the system's charter. It directs AI agents from different providers, arranged in one hierarchy with no seams between them. Nothing moves without its approval.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
+     "Funding",
+     [
+      "Following fiat anchor account credit, the anchor signals AFC. The approved request alone cannot trigger issuance."
+     ],
+     {}
     ],
     [
-     "Routing",
-     "GBP is a fiat currency, so LacMusa routes it to the fiat anchor.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
+     "Execution",
+     [
+      "AFC starts AST on the confirmed amount and terms. Following completion it instructs the agreed SGD payout."
+     ],
+     {}
     ],
     [
-     "Anchor credit",
-     "The GBP lands on the fiat anchor's reserve. The anchor signals LacMusa.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "Emission on NodeChain",
-     "LacMusa requests emission automatically. AST writes an immutable record to NodeChain and issues ArosCoin 1:1 against the confirmed amount.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "Conversion and delivery",
-     "The JPY fiat anchor accepts ArosCoin and pays JPY out of its own reserve to the jpy account, tokyo.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
+     "SGD credit",
+     [
+      "The third bank confirms the local account credit. Neither a USD transfer nor an FX quote closes this request."
+     ],
+     {}
     ]
    ],
-   "windows": {
-    "today": "2 business days (T+2 FX); same-day only if dealt in Tokyo hours",
-    "next": "11–57 s, inside the cut-off window",
-    "note": "From LacMusa receiving the request to available JPY: 11–57 s, if an authorised JPY provider has liquidity and an agreed quote. It fits easily inside the 2–3 hour London–Tokyo overlap. 11–57 s is the Aros figure from LacMusa receiving the request to completion."
-   },
-   "verdict": "Done before the cut-off, in seconds.",
+   "summaryToday": [
+    [
+     "Completion evidence",
+     "SGD credited at the third bank"
+    ],
+    [
+     "Cost and duration",
+     "Not measured"
+    ]
+   ],
+   "summaryNext": [
+    [
+     "Completion evidence",
+     "SGD credited at the third bank"
+    ],
+    [
+     "Cost and duration",
+     "Not measured"
+    ]
+   ],
+   "doneToday": "The third bank posts the SGD credit to the treasury account.",
+   "doneNext": "The third bank confirms the local account credit. Neither a USD transfer nor an FX quote closes this request."
+  },
+  {
+   "no": "G06",
+   "key": "gov-disaster",
+   "group": "Commercial",
+   "name": "When the beneficiary can use the money",
+   "outcome": "Supplier account credited",
+   "mandate": "An equipment importer instructs a cross-border supplier payment. Measure from bank approval to supplier account credit.",
+   "assumption": "Swift reports network-wide distributions. The sequence illustrates a corridor and assumes an authorised payout arrangement. Baseline reference",
+   "source": "https://www.swift.com/payments/how-long-does-swift-payment-take",
+   "inputs": [],
    "flow": {
-    "inst": "Bank in London",
-    "recv": "JPY account, Tokyo",
-    "src": "GBP",
+    "inst": "Importer's bank",
+    "recv": "Supplier",
+    "src": "USD",
     "srcKind": "fiat",
-    "dst": "JPY",
-    "dstKind": "fiat",
-    "before": "Needs an authorised JPY provider with liquidity",
-    "amount": 10000000
-   }
+    "dst": "EUR",
+    "dstKind": "fiat"
+   },
+   "todayTitle": "When the beneficiary can use the money · Today",
+   "nextTitle": "When the beneficiary can use the money · With AFC",
+   "nextTag": "With AFC",
+   "band": "Event sequence",
+   "today": [
+    [
+     "Approval",
+     [
+      "The sending bank approves the invoice payment and validates the beneficiary instructions."
+     ],
+     {}
+    ],
+    [
+     "Arrival",
+     [
+      "The payment reaches the beneficiary institution. This event establishes arrival at the bank."
+     ],
+     {}
+    ],
+    [
+     "Booking",
+     [
+      "The receiving bank completes its applicable checks and posts the supplier credit."
+     ],
+     {}
+    ],
+    [
+     "Evidence",
+     [
+      "The posting is matched to the invoice reference. Arrival time and customer credit time can now be compared."
+     ],
+     {}
+    ]
+   ],
+   "next": [
+    [
+     "Approval",
+     [
+      "The bank performs the same checks and submits the approved mandate to AFC."
+     ],
+     {}
+    ],
+    [
+     "Funding",
+     [
+      "Fiat credit at the relevant anchor is confirmed to AFC before AST starts."
+     ],
+     {}
+    ],
+    [
+     "Payout",
+     [
+      "Following AST completion AFC directs the agreed payout in the invoice currency."
+     ],
+     {}
+    ],
+    [
+     "Evidence",
+     [
+      "The supplier bank confirms the credited amount and invoice reference. This is the same end point as Today."
+     ],
+     {}
+    ]
+   ],
+   "summaryToday": [
+    [
+     "Completion evidence",
+     "Supplier account credited"
+    ],
+    [
+     "Cost and duration",
+     "Not measured"
+    ]
+   ],
+   "summaryNext": [
+    [
+     "Completion evidence",
+     "Supplier account credited"
+    ],
+    [
+     "Cost and duration",
+     "Not measured"
+    ]
+   ],
+   "doneToday": "The posting is matched to the invoice reference. Arrival time and customer credit time can now be compared.",
+   "doneNext": "The supplier bank confirms the credited amount and invoice reference. This is the same end point as Today."
+  },
+  {
+   "no": "G07",
+   "key": "gov-aid",
+   "group": "Government",
+   "name": "Release of a conditional budget tranche",
+   "outcome": "Treasury account credited",
+   "mandate": "A funding authority approves a tranche after the programme authority verifies its conditions. Treasury needs confirmation of the credited amount.",
+   "assumption": "The EU facility illustrates conditional approval. The payment corridor and receiving currency are illustrative. Baseline reference",
+   "source": "https://www.consilium.europa.eu/en/policies/ukraine-facility/",
+   "inputs": [],
+   "flow": {
+    "inst": "Funding authority",
+    "recv": "Treasury",
+    "src": "EUR",
+    "srcKind": "fiat",
+    "dst": "EUR",
+    "dstKind": "fiat"
+   },
+   "todayTitle": "Release of a conditional budget tranche · Today",
+   "nextTitle": "Release of a conditional budget tranche · With AFC",
+   "nextTag": "With AFC",
+   "band": "Event sequence",
+   "today": [
+    [
+     "Eligibility",
+     [
+      "The programme authority assesses the agreed milestones and documents the amount eligible for release."
+     ],
+     {}
+    ],
+    [
+     "Authority",
+     [
+      "The funding authority authorises that tranche and provides the receiving treasury account details."
+     ],
+     {}
+    ],
+    [
+     "Payment",
+     [
+      "The executing institution releases funds by the agreed banking route."
+     ],
+     {}
+    ],
+    [
+     "Receipt",
+     [
+      "The treasury reconciles its account credit against the tranche authorisation."
+     ],
+     {}
+    ]
+   ],
+   "next": [
+    [
+     "Eligibility",
+     [
+      "The programme authority verifies the same milestones. Its decision remains the basis of the release."
+     ],
+     {}
+    ],
+    [
+     "Mandate",
+     [
+      "The authorised institution verifies amount and beneficiary and submits its approved mandate to AFC."
+     ],
+     {}
+    ],
+    [
+     "Delivery",
+     [
+      "Confirmed fiat funding triggers AFC's request to AST. After AST completion AFC directs the agreed treasury payout."
+     ],
+     {}
+    ],
+    [
+     "Receipt",
+     [
+      "The treasury matches actual credit to the authorised tranche. Subsequent spending requires separate evidence."
+     ],
+     {}
+    ]
+   ],
+   "summaryToday": [
+    [
+     "Completion evidence",
+     "Treasury account credited"
+    ],
+    [
+     "Cost and duration",
+     "Not measured"
+    ]
+   ],
+   "summaryNext": [
+    [
+     "Completion evidence",
+     "Treasury account credited"
+    ],
+    [
+     "Cost and duration",
+     "Not measured"
+    ]
+   ],
+   "doneToday": "The treasury reconciles its account credit against the tranche authorisation.",
+   "doneNext": "The treasury matches actual credit to the authorised tranche. Subsequent spending requires separate evidence."
   },
   {
    "no": "G08",
+   "key": "gov-cbdc",
    "group": "Central bank money",
    "name": "Beyond the wholesale CBDC perimeter",
    "outcome": "CHF deposit at the beneficiary bank",
    "mandate": "An eligible bank holds wholesale digital CHF in the Helvetia pilot and needs conventional CHF for a beneficiary outside the platform.",
-   "assumption": "Helvetia is a pilot. Exit to a conventional balance and the onward bank payment are modelled subject to the operator's rules. No access to wholesale CBDC is assumed for the AFC process.",
+   "assumption": "Helvetia is a pilot. Exit to a conventional balance and the onward bank payment are modelled subject to the operator's rules. No AFC access to wholesale CBDC is assumed. Baseline reference",
    "source": "https://www.snb.ch/en/services-events/digital-services/faq-overview/qas_helvetia",
-   "today": [
-    [
-     "Payment approval",
-     "Treasury approves the CHF payment with four-eyes release against limits.",
-     {
-      "time": "hours",
-      "kind": "approve",
-      "note": "industry estimate"
-     }
-    ],
-    [
-     "Sanctions screening",
-     "Bank screens the beneficiary and the payment message.",
-     {
-      "time": "minutes–hours",
-      "kind": "screen",
-      "note": "industry estimate"
-     }
-    ],
-    [
-     "Liquidity check",
-     "Treasury confirms SNB sight-deposit balance and intraday liquidity before release.",
-     {
-      "time": "minutes",
-      "kind": "settle",
-      "note": "industry estimate"
-     }
-    ],
-    [
-     "SIC settlement",
-     "CHF settles in real time through SIC in central bank money on SNB accounts.",
-     {
-      "time": "seconds–minutes",
-      "kind": "wire",
-      "note": "clearing stop 1 at 17:00",
-      "src": "https://www.snb.ch/en/iabout/paytrans/id/paytrans_swiss_interbank_clearing",
-      "srcLabel": "SNB – SIC system"
-     }
-    ],
-    [
-     "Pilot eligibility",
-     "Using wCBDC requires an SNB sight-deposit account, SIC admission and SDX participation; it is used only for tokenised securities on SDX.",
-     {
-      "time": "one-off",
-      "kind": "docs",
-      "src": "https://snb.ch/en/the-snb/mandates-goals/payment-transactions/general/helvetia-pilotbetrieb",
-      "srcLabel": "SNB – Helvetia pilot"
-     }
-    ],
-    [
-     "wCBDC conversion",
-     "For pilot trades, the bank converts SIC balance into wCBDC on SDX and back at end of day.",
-     {
-      "time": "minutes",
-      "kind": "settle",
-      "note": "estimate",
-      "src": "https://www.bis.org/about/bisih/topics/cbdc/helvetia.htm",
-      "srcLabel": "BIS – Project Helvetia"
-     }
-    ],
-    [
-     "Beneficiary credit",
-     "Beneficiary bank checks the incoming payment and credits the customer.",
-     {
-      "time": "minutes – same day",
-      "kind": "credit",
-      "note": "industry estimate"
-     }
-    ],
-    [
-     "Reconciliation",
-     "Both banks reconcile SIC and (if used) SDX wCBDC positions at end of day.",
-     {
-      "time": "same day",
-      "kind": "reconcile",
-      "note": "industry estimate"
-     }
-    ]
-   ],
-   "next": [
-    [
-     "Verified request",
-     "The pilot bank has already checked its client and confirmed the transaction. It sends a request to join the AFC process. LacMusa receives it and does not check it again.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "LacMusa takes over",
-     "LacMusa is the system manager above the architecture: validator, orchestrator and keeper of the system's charter. It directs AI agents from different providers, arranged in one hierarchy with no seams between them. Nothing moves without its approval.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "Routing",
-     "CHF is a fiat currency, so LacMusa routes it to the fiat anchor.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "Anchor credit",
-     "The CHF lands on the fiat anchor's reserve. The anchor signals LacMusa.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "Emission on NodeChain",
-     "LacMusa requests emission automatically. AST writes an immutable record to NodeChain and issues ArosCoin 1:1 against the confirmed amount.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ],
-    [
-     "Conversion and delivery",
-     "The CHF fiat anchor accepts ArosCoin and pays CHF out of its own reserve to the beneficiary bank.",
-     {
-      "time": "within 11–57 s",
-      "note": "AFC process"
-     }
-    ]
-   ],
-   "windows": {
-    "today": "same day (SIC); wCBDC only inside the pilot",
-    "next": "11–57 s after pilot conversion",
-    "note": "The pilot conversion stays under SNB rules. SIC is already real time, so the gain on this corridor is small. 11–57 s is the Aros figure from LacMusa receiving the request to completion."
-   },
-   "verdict": "SIC is already fast. The AFC process adds one trail.",
+   "inputs": [],
    "flow": {
     "inst": "Pilot bank",
     "recv": "Beneficiary bank",
     "src": "CHF",
     "srcKind": "fiat",
     "dst": "CHF",
-    "dstKind": "fiat",
-    "before": "Pilot conversion stays under SNB rules",
-    "amount": 75000000
-   }
+    "dstKind": "fiat"
+   },
+   "todayTitle": "Beyond the wholesale CBDC perimeter · Today",
+   "nextTitle": "Beyond the wholesale CBDC perimeter · With AFC",
+   "nextTag": "With AFC",
+   "band": "Event sequence",
+   "today": [
+    [
+     "Authority",
+     [
+      "The participant verifies eligibility and obtains instructions for converting its pilot balance to conventional funds."
+     ],
+     {}
+    ],
+    [
+     "Conversion",
+     [
+      "The eligible participant uses the permitted central-bank procedure and reconciles the conventional CHF balance."
+     ],
+     {}
+    ],
+    [
+     "Payment",
+     [
+      "The bank initiates the onward CHF payment using its conventional payment arrangements."
+     ],
+     {}
+    ],
+    [
+     "Credit",
+     [
+      "The receiving bank credits the beneficiary deposit. Its liability is distinct from central bank money."
+     ],
+     {}
+    ]
+   ],
+   "next": [
+    [
+     "Authority",
+     [
+      "The eligible participant handles the same pilot conversion under the operator's rules."
+     ],
+     {}
+    ],
+    [
+     "Mandate",
+     [
+      "The bank approves delivery of conventional CHF and sends the payment request to AFC."
+     ],
+     {}
+    ],
+    [
+     "Funding",
+     [
+      "Only credited fiat funding confirmed to AFC starts AST. After AST completion AFC instructs the agreed payout."
+     ],
+     {}
+    ],
+    [
+     "Credit",
+     [
+      "The beneficiary bank confirms the CHF deposit. Whether AFC adds value on this corridor requires measurement."
+     ],
+     {}
+    ]
+   ],
+   "summaryToday": [
+    [
+     "Completion evidence",
+     "CHF deposit at the beneficiary bank"
+    ],
+    [
+     "Cost and duration",
+     "Not measured"
+    ]
+   ],
+   "summaryNext": [
+    [
+     "Completion evidence",
+     "CHF deposit at the beneficiary bank"
+    ],
+    [
+     "Cost and duration",
+     "Not measured"
+    ]
+   ],
+   "doneToday": "The receiving bank credits the beneficiary deposit. Its liability is distinct from central bank money.",
+   "doneNext": "The beneficiary bank confirms the CHF deposit. Whether AFC adds value on this corridor requires measurement."
+  },
+  {
+   "no": "G09",
+   "key": "gov-bonds",
+   "group": "Government",
+   "name": "Government bond lifecycle",
+   "outcome": "With AST",
+   "mandate": "Follow one government bond from confirmed issuance through transfer, coupon and redemption. Both tracks end at maturity.",
+   "assumption": "Reference: Hong Kong’s HKD 800 million tokenised government green bond. HKMA documents issuance, settlement, coupon and redemption. The AST route is an illustrative design and assumes authorised access to issuer and registry confirmations.",
+   "source": "",
+   "inputs": [],
+   "flow": {
+    "inst": "Paying agent",
+    "recv": "Bondholder",
+    "src": "HKD",
+    "srcKind": "fiat",
+    "dst": "HKD",
+    "dstKind": "fiat"
+   },
+   "todayTitle": "Government bond lifecycle · Today",
+   "nextTitle": "Government bond lifecycle · With AST",
+   "nextTag": "With AST",
+   "band": "Stage sequence",
+   "today": [
+    [
+     "Issuance",
+     [
+      "The issuer establishes the bond terms, nominal amount and maturity."
+     ],
+     {}
+    ],
+    [
+     "Allocation",
+     [
+      "The authorised register records the institutional holder’s position."
+     ],
+     {}
+    ],
+    [
+     "Transfer",
+     [
+      "After a settled transfer, the register updates the holders’ positions."
+     ],
+     {}
+    ],
+    [
+     "Coupon",
+     [
+      "The paying agent uses the applicable record date and confirms the coupon payment."
+     ],
+     {}
+    ],
+    [
+     "Redemption",
+     [
+      "Principal is repaid at maturity. The register records redemption and closes the position."
+     ],
+     {}
+    ]
+   ],
+   "next": [
+    [
+     "Confirmed asset",
+     [
+      "The issuer provides evidence of the institutional bond, its terms, valuation and authoritative record."
+     ],
+     {}
+    ],
+    [
+     "Tokenisation",
+     [
+      "AST records the confirmed asset in NodeChain and issues ArosCoin according to the agreed equivalent. The tokenised position refers to this bond."
+     ],
+     {}
+    ],
+    [
+     "Transfer",
+     [
+      "AST services the asset and records the confirmed change in the holder’s position, preserving the link to the underlying bond."
+     ],
+     {}
+    ],
+    [
+     "Coupon",
+     [
+      "The paying agent confirms the coupon event. AST links that event to the serviced asset and the relevant position."
+     ],
+     {}
+    ],
+    [
+     "Redemption",
+     [
+      "After confirmed repayment at maturity, AST records the terminal event and ends servicing for the redeemed asset."
+     ],
+     {}
+    ]
+   ],
+   "summaryToday": [
+    [
+     "Outcome",
+     "Redemption"
+    ],
+    [
+     "Elapsed time and costs",
+     "Not estimated"
+    ]
+   ],
+   "summaryNext": [
+    [
+     "Outcome",
+     "Redemption"
+    ],
+    [
+     "Elapsed time and costs",
+     "Not estimated"
+    ]
+   ],
+   "doneToday": "Principal is repaid at maturity. The register records redemption and closes the position.",
+   "doneNext": "After confirmed repayment at maturity, AST records the terminal event and ends servicing for the redeemed asset."
+  },
+  {
+   "no": "G10",
+   "key": "gov-carbon",
+   "group": "Capital markets",
+   "name": "Fund proceeds into a GEL account",
+   "outcome": "GEL proceeds credited",
+   "mandate": "An eligible investor redeems a position in a tokenised Treasury fund and needs the proceeds in a Georgian lari account.",
+   "assumption": "Ondo documented a specific USD redemption to Singapore. The extension to GEL and the AFC arrangements are modelled. Baseline reference",
+   "source": "https://ondo.finance/blog/ondo-jpmorgan-mastercard-ripple-tokenization",
+   "inputs": [],
+   "flow": {
+    "inst": "Investor's manager",
+    "recv": "GEL account",
+    "src": "USD",
+    "srcKind": "fiat",
+    "dst": "GEL",
+    "dstKind": "fiat"
+   },
+   "todayTitle": "Fund proceeds into a GEL account · Today",
+   "nextTitle": "Fund proceeds into a GEL account · With AFC",
+   "nextTag": "With AFC",
+   "band": "Event sequence",
+   "today": [
+    [
+     "Redemption",
+     [
+      "The authorised holder requests redemption. The fund applies its terms and confirms the proceeds."
+     ],
+     {}
+    ],
+    [
+     "USD settlement",
+     [
+      "The cash settlement provider delivers USD using the agreed banking instructions."
+     ],
+     {}
+    ],
+    [
+     "Conversion",
+     [
+      "The investor's bank converts available USD at the agreed USD/GEL quote."
+     ],
+     {}
+    ],
+    [
+     "Local credit",
+     [
+      "The account bank confirms the GEL credit and the investor reconciles it to the redemption."
+     ],
+     {}
+    ]
+   ],
+   "next": [
+    [
+     "Mandate",
+     [
+      "The manager verifies redemption eligibility and approves delivery of the proceeds into the specified GEL account."
+     ],
+     {}
+    ],
+    [
+     "Redemption",
+     [
+      "The fund processes the redemption through its own interface and determines the payable proceeds."
+     ],
+     {}
+    ],
+    [
+     "Funding",
+     [
+      "The fiat anchor confirms actual funding to AFC. AST completes on those terms before AFC directs the GEL payout."
+     ],
+     {}
+    ],
+    [
+     "Local credit",
+     [
+      "The authorised bank confirms the GEL deposit. The fund retains control over its share register."
+     ],
+     {}
+    ]
+   ],
+   "summaryToday": [
+    [
+     "Completion evidence",
+     "GEL proceeds credited"
+    ],
+    [
+     "Cost and duration",
+     "Not measured"
+    ]
+   ],
+   "summaryNext": [
+    [
+     "Completion evidence",
+     "GEL proceeds credited"
+    ],
+    [
+     "Cost and duration",
+     "Not measured"
+    ]
+   ],
+   "doneToday": "The account bank confirms the GEL credit and the investor reconciles it to the redemption.",
+   "doneNext": "The authorised bank confirms the GEL deposit. The fund retains control over its share register."
+  },
+  {
+   "no": "G11",
+   "key": "gov-soe",
+   "group": "Bank treasury",
+   "name": "Funding a payment before a local cutoff",
+   "outcome": "JPY available before the cutoff if timely",
+   "mandate": "Treasury needs JPY in Tokyo against available GBP in London before its margin payment deadline.",
+   "assumption": "BIS Figure 19 illustrates matched needs at one correspondent. An AFC route requires available JPY liquidity and an agreed quote. Margin payment is a later transaction. Baseline reference",
+   "source": "https://www.bis.org/publications/project-agora-shared-programmable-platform-wholesale-cross-border-payments.pdf",
+   "inputs": [],
+   "flow": {
+    "inst": "Bank in London",
+    "recv": "JPY account, Tokyo",
+    "src": "GBP",
+    "srcKind": "fiat",
+    "dst": "JPY",
+    "dstKind": "fiat"
+   },
+   "todayTitle": "Funding a payment before a local cutoff · Today",
+   "nextTitle": "Funding a payment before a local cutoff · With AFC",
+   "nextTag": "With AFC",
+   "band": "Event sequence",
+   "today": [
+    [
+     "Request",
+     [
+      "One bank requests JPY against surplus GBP. A second bank requests GBP against JPY."
+     ],
+     {}
+    ],
+    [
+     "Match",
+     [
+      "The common correspondent checks both balances, the FX exposure and remaining time."
+     ],
+     {}
+    ],
+    [
+     "Book entries",
+     [
+      "Its London books debit and credit GBP; its Japan books debit and credit JPY between the two banks."
+     ],
+     {}
+    ],
+    [
+     "Availability",
+     [
+      "The bank verifies available JPY against the local deadline. The margin payment is still outstanding."
+     ],
+     {}
+    ]
+   ],
+   "next": [
+    [
+     "Request",
+     [
+      "The bank approves a request for the required JPY balance and specifies its settlement deadline to AFC."
+     ],
+     {}
+    ],
+    [
+     "Liquidity",
+     [
+      "The proposed route requires an authorised JPY provider, adequate liquidity and a rate acceptable to the bank."
+     ],
+     {}
+    ],
+    [
+     "Funding",
+     [
+      "Confirmed GBP credit at the fiat anchor permits AFC to start AST and, on completion, direct the JPY payout."
+     ],
+     {}
+    ],
+    [
+     "Availability",
+     [
+      "The bank compares the JPY posting time with the deadline. Capital saved and timing advantage are unmeasured."
+     ],
+     {}
+    ]
+   ],
+   "summaryToday": [
+    [
+     "Completion evidence",
+     "JPY available before the cutoff if timely"
+    ],
+    [
+     "Cost and duration",
+     "Not measured"
+    ]
+   ],
+   "summaryNext": [
+    [
+     "Completion evidence",
+     "JPY available before the cutoff if timely"
+    ],
+    [
+     "Cost and duration",
+     "Not measured"
+    ]
+   ],
+   "doneToday": "The bank verifies available JPY against the local deadline. The margin payment is still outstanding.",
+   "doneNext": "The bank compares the JPY posting time with the deadline. Capital saved and timing advantage are unmeasured."
+  },
+  {
+   "no": "G12",
+   "key": "gov-trade",
+   "group": "Capital markets",
+   "name": "Funding a digital bond purchase in CHF",
+   "outcome": "Bond position confirmed by custodian",
+   "mandate": "A foreign institution buys a CHF digital bond through an eligible settlement participant using funds held in another currency.",
+   "assumption": "The IBRD digital CHF issue is documented. Foreign funding, participant access and AFC settlement arrangements are illustrative. Baseline reference",
+   "source": "https://www.worldbank.org/en/news/press-release/2024/05/15/world-bank-partners-with-swiss-national-bank-and-six-digital-exchange-to-advance-digitalization-in-capital-markets",
+   "inputs": [],
+   "flow": {
+    "inst": "Investor's bank",
+    "recv": "SDX participant",
+    "src": "EUR",
+    "srcKind": "fiat",
+    "dst": "CHF",
+    "dstKind": "fiat"
+   },
+   "todayTitle": "Funding a digital bond purchase in CHF · Today",
+   "nextTitle": "Funding a digital bond purchase in CHF · With AFC",
+   "nextTag": "With AFC",
+   "band": "Event sequence",
+   "today": [
+    [
+     "Order",
+     [
+      "The investor receives an allocation and settlement instructions from the authorised participants."
+     ],
+     {}
+    ],
+    [
+     "FX",
+     [
+      "The investor's bank converts available currency to CHF and funds the designated participant account."
+     ],
+     {}
+    ],
+    [
+     "Settlement",
+     [
+      "The eligible participant settles the bond purchase under the venue rules."
+     ],
+     {}
+    ],
+    [
+     "Custody",
+     [
+      "The custodian confirms the investor's position after securities settlement."
+     ],
+     {}
+    ]
+   ],
+   "next": [
+    [
+     "Order",
+     [
+      "The same allocation and settlement instructions define how much CHF is required and by when."
+     ],
+     {}
+    ],
+    [
+     "Mandate",
+     [
+      "The authorised institution approves a CHF funding mandate to AFC. Fiat account credit is confirmed before AST issuance."
+     ],
+     {}
+    ],
+    [
+     "CHF delivery",
+     [
+      "After AST completion AFC coordinates CHF delivery to the eligible participant. Funding is distinct from bond delivery."
+     ],
+     {}
+    ],
+    [
+     "Custody",
+     [
+      "The venue settles the purchase and the custodian confirms the same bond position. The issuer controls the issue."
+     ],
+     {}
+    ]
+   ],
+   "summaryToday": [
+    [
+     "Completion evidence",
+     "Bond position confirmed by custodian"
+    ],
+    [
+     "Cost and duration",
+     "Not measured"
+    ]
+   ],
+   "summaryNext": [
+    [
+     "Completion evidence",
+     "Bond position confirmed by custodian"
+    ],
+    [
+     "Cost and duration",
+     "Not measured"
+    ]
+   ],
+   "doneToday": "The custodian confirms the investor's position after securities settlement.",
+   "doneNext": "The venue settles the purchase and the custodian confirms the same bond position. The issuer controls the issue."
   }
  ]
 }
