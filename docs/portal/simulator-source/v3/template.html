@@ -115,6 +115,8 @@
   /* text that sits over the animation gets a milky glass plate so it stays readable */
   .compare .row b { font-size: 16px !important; line-height: 1.3; }
   .result .compare .row { grid-template-columns: 1fr; gap: 2px; }
+  .compare .row b small { display: block; margin-top: 3px; font-size: 12px; font-weight: 400; line-height: 1.4; color: var(--ink-3); letter-spacing: 0; }
+  .result .panel.bottom { max-width: 380px; }
   .result .panel.bottom { max-height: calc(var(--sh) + 40px); overflow: auto; }
   .story .footnote { font-size: 10px !important; line-height: 1.45; }
   .result .compare { margin-top: 6px; gap: 8px; } .result .actions { margin-top: 14px; } .story .footnote { margin-top: 12px; }
@@ -1000,6 +1002,10 @@ if (LANG === 'ka') document.documentElement.lang = 'ka';
   const rail = document.getElementById('rail');
   const back = document.getElementById('back');
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // headings: an article stays with its noun and the last two words never split ("Fiat to / a crypto wallet")
+  const hd = (s) => esc(String(s).replace(/\b(a|an|the|A|An|The)\s+/g, '$1 ').replace(/\s+(\S+)\s*$/, ' $1'));
+  // "1–3 business days (first-time counterparty: …)" → main value + quieter qualifier
+  const splitVal = (s) => { const m = String(s).match(/^(.*?)\s*\((.*)\)\s*$/); return m ? `${hd(m[1])}<small>${esc(m[2])}</small>` : hd(s); };
 
   /* ---------- scenario rail (perspective cards) ----------
      One panorama runs across all twelve cards: a dotted road and one line of text.
@@ -1011,7 +1017,7 @@ if (LANG === 'ka') document.documentElement.lang = 'ka';
   const cards = SCN.map((sc, i) => {
     const b = document.createElement('button');
     b.className = 'pcard'; b.type = 'button';
-    b.innerHTML = `<span class="face"><canvas></canvas><span class="meta"><b>${esc(sc.no)}</b><span>${esc(tr(sc.group))}</span></span><span class="bottom"><span class="name">${esc(sc.name)}</span><span class="out">${esc(sc.outcome || '')}</span><span class="go">${tr('Run scenario →')}</span></span></span>`;
+    b.innerHTML = `<span class="face"><canvas></canvas><span class="meta"><b>${esc(sc.no)}</b><span>${esc(tr(sc.group))}</span></span><span class="bottom"><span class="name">${hd(sc.name)}</span><span class="out">${esc(sc.outcome || '')}</span><span class="go">${tr('Run scenario →')}</span></span></span>`;
     b.addEventListener('click', () => { if (dragMoved) return; if (i === pIdx) open(sc); else setIdx(i); });
     grid.appendChild(b);
     const d = document.createElement('i'); d.addEventListener('click', () => setIdx(i)); pdots.appendChild(d);
@@ -1138,19 +1144,19 @@ if (LANG === 'ka') document.documentElement.lang = 'ka';
     const F = sc.flow || {};
     const flowLine = `<div class="flowline"><b>${esc(F.inst)}</b> → <b>${esc(F.recv)}</b> · ${esc(fmtAmt(F.amount || 0, F.src))}${F.dst !== F.src ? ` → ${esc(F.dst)}` : ''}</div>`;
     const tN = sc.today.length, aN = sc.next.length;
-    let html = `<section data-i="0"><div class="panel top"><span class="kicker">${esc(sc.no)} · ${esc(tr(sc.group))}</span><h2>${esc(sc.name)}</h2>${flowLine}</div><div class="panel bottom"><p>${esc(sc.mandate)}</p>${setupForm(F)}<div class="chip">${tr('Today')} ${esc((sc.windows||{}).today||'')}</div></div></section>`;
+    let html = `<section data-i="0"><div class="panel top"><span class="kicker">${esc(sc.no)} · ${esc(tr(sc.group))}</span><h2>${hd(sc.name)}</h2>${flowLine}</div><div class="panel bottom"><p>${esc(sc.mandate)}</p>${setupForm(F)}<div class="chip">${tr('Today')} ${esc((sc.windows||{}).today||'')}</div></div></section>`;
     sc.today.forEach((st, i) => {
-      html += `<section class="today" data-i="${1 + i}"><div class="panel top"><span class="kicker"><i class="dot"></i><b>${tr('Today')}</b> · ${stepOf(i + 1, tN)}</span><h3>${esc(st[0])}</h3>${flowLine}</div><div class="panel bottom"><p>${esc(st[1])}</p>${chip(st[2])}${srcLine(st[2])}</div></section>`;
+      html += `<section class="today" data-i="${1 + i}"><div class="panel top"><span class="kicker"><i class="dot"></i><b>${tr('Today')}</b> · ${stepOf(i + 1, tN)}</span><h3>${hd(st[0])}</h3>${flowLine}</div><div class="panel bottom"><p>${esc(st[1])}</p>${chip(st[2])}${srcLine(st[2])}</div></section>`;
     });
-    html += `<section class="afc" data-i="${1 + tN}"><div class="panel top"><span class="kicker"><i class="dot"></i><b>${tr('AFC process')}</b></span><h2>One process. LacMusa runs it.</h2>${flowLine}</div><div class="panel bottom"><p>${tr('The institution sends its verified transaction into the AFC process. LacMusa, the system manager above the architecture, receives it, routes it to an anchor, has AST record it on NodeChain and directs the payout. The anchors move the money from their own reserves.')}</p><div class="chip">${tr('LacMusa receives the request → completion · 11–57 s')}</div>${sc.flow && sc.flow.before ? `<div class="src">${tr('Before the AFC process:')} ${esc(sc.flow.before)}</div>` : ''}</div></section>`;
+    html += `<section class="afc" data-i="${1 + tN}"><div class="panel top"><span class="kicker"><i class="dot"></i><b>${tr('AFC process')}</b></span><h2>${hd('One process. LacMusa runs it.')}</h2>${flowLine}</div><div class="panel bottom"><p>${tr('The institution sends its verified transaction into the AFC process. LacMusa, the system manager above the architecture, receives it, routes it to an anchor, has AST record it on NodeChain and directs the payout. The anchors move the money from their own reserves.')}</p><div class="chip">${tr('LacMusa receives the request → completion · 11–57 s')}</div>${sc.flow && sc.flow.before ? `<div class="src">${tr('Before the AFC process:')} ${esc(sc.flow.before)}</div>` : ''}</div></section>`;
     sc.next.forEach((st, i) => {
-      html += `<section class="afc" data-i="${2 + tN + i}"><div class="panel top"><span class="kicker"><i class="dot"></i><b>${tr('AFC process')}</b> · ${stepOf(i + 1, aN)}</span><h3>${esc(st[0])}</h3>${flowLine}</div><div class="panel bottom"><p>${esc(st[1])}</p>${chip(st[2])}${srcLine(st[2])}</div></section>`;
+      html += `<section class="afc" data-i="${2 + tN + i}"><div class="panel top"><span class="kicker"><i class="dot"></i><b>${tr('AFC process')}</b> · ${stepOf(i + 1, aN)}</span><h3>${hd(st[0])}</h3>${flowLine}</div><div class="panel bottom"><p>${esc(st[1])}</p>${chip(st[2])}${srcLine(st[2])}</div></section>`;
     });
     const tw = sc.windows || {};
-    html += `<section class="result" data-i="${2 + tN + aN}"><div class="panel top"><span class="kicker">${tr('Result')} · ${esc(sc.outcome || '')}</span><h2>${esc(sc.verdict || 'Same end point.')}</h2>${flowLine}</div><div class="panel bottom">
+    html += `<section class="result" data-i="${2 + tN + aN}"><div class="panel top"><span class="kicker">${tr('Result')} · ${esc(sc.outcome || '')}</span><h2>${hd(sc.verdict || 'Same end point.')}</h2>${flowLine}</div><div class="panel bottom">
       <div class="compare">
-        <div class="row t"><span>${tr('Today')}</span><b>${esc(tw.today || 'varies by corridor')}</b></div>
-        <div class="row a"><span>${tr('AFC process')}</span><b>${esc(tw.next || 'local rail time + PoT ≤ 15 min')}</b></div>
+        <div class="row t"><span>${tr('Today')}</span><b>${splitVal(tw.today || 'varies by corridor')}</b></div>
+        <div class="row a"><span>${tr('AFC process')}</span><b>${splitVal(tw.next || 'local rail time + PoT ≤ 15 min')}</b></div>
         ${tw.note ? `<div class="note">${esc(tw.note)}</div>` : ''}
       </div>
       <div class="actions"><button class="btn light" data-act="replay">${tr('Replay')}</button><button class="btn ghost" data-act="topics">${tr('Choose another topic')}</button></div>
