@@ -88,7 +88,8 @@
   .hint { position: fixed; right: 5vw; bottom: 50px; z-index: 11; font-size: 11px; color: var(--ink-3); font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.08em; }
   .rail { pointer-events: auto !important; }
   .rail i { cursor: pointer; height: 4px !important; }
-  @media (max-width: 860px) { .hint { display: none; } .controls { bottom: 34px; } }
+  @media (max-width: 860px) { .controls { bottom: 34px; } }
+  @media (max-width: 1180px) { .hint { display: none; } }
   .panel { pointer-events: auto; width: 100%; }
   .panel.top { grid-column: 1; justify-self: end; max-width: 340px; }
   .panel.bottom { grid-column: 3; justify-self: start; max-width: 360px; }
@@ -96,6 +97,10 @@
   .story h2 { font-size: clamp(24px, 2.5vw, 38px) !important; }
   .story h3 { font-size: clamp(22px, 2.1vw, 32px) !important; }
   .story p { font-size: 14px !important; }
+  .story h2, .story h3 { overflow-wrap: break-word; }
+  html[lang=ka] .story h2 { font-size: clamp(20px, 2vw, 30px) !important; }
+  html[lang=ka] .story h3 { font-size: clamp(19px, 1.8vw, 26px) !important; }
+  html[lang=ka] .topics h1 { font-size: clamp(26px, 3.2vw, 44px); }
   .flowline { margin-top: 8px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; color: var(--ink-3); letter-spacing: .02em; }
   .flowline b { color: var(--ink); font-weight: 500; }
   .kicker { display: inline-flex; align-items: center; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
@@ -145,7 +150,7 @@
   .story .footnote { margin-top: 26px; font-size: 11px; color: var(--ink-3); max-width: 760px; line-height: 1.5; }
 
   @media (max-width: 860px) {
-    .story section { display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; padding: calc(80px + var(--sh)) 16px 104px; overflow: auto; }
+    .story section { display: flex; flex-direction: column; justify-content: flex-start; gap: 10px; padding: calc(84px + var(--sh)) 16px 110px; overflow: auto; }
     .panel.top, .panel.bottom { max-width: none; justify-self: auto; }
     .panel { width: 100%; }
   }
@@ -227,6 +232,10 @@ const DATA = LANG === 'ka' ? __DATA_KA__ : __DATA__;
 const UI_KA = {
   'Twelve institutional processes. Watch each run today, then through the AFC process, managed by LacMusa.': 'თორმეტი ინსტიტუციური პროცესი. ნახეთ, როგორ მიმდინარეობს თითოეული დღეს და როგორ — AFC პროცესით, რომელსაც LacMusa მართავს.',
   '← All topics': '← ყველა თემა',
+  'Settlement Simulator': "ანგარიშსწორების სიმულატორი",
+  'Today vs the AFC process': "დღევანდელი პრაქტიკა და AFC პროცესი",
+  'One process. LacMusa runs it.': "ერთი პროცესი. მას LacMusa მართავს.",
+  'Same end point.': "იგივე საბოლოო წერტილი.",
   'Run scenario →': 'სცენარის გაშვება →',
   'Click, scroll or ← → to step · Space to pause': '← → ნაბიჯი · Space — პაუზა',
   'Today': 'დღეს',
@@ -1003,7 +1012,7 @@ if (LANG === 'ka') document.documentElement.lang = 'ka';
   const back = document.getElementById('back');
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   // headings: an article stays with its noun and the last two words never split ("Fiat to / a crypto wallet")
-  const hd = (s) => esc(String(s).replace(/\b(a|an|the|A|An|The)\s+/g, '$1 ').replace(/\s+(\S+)\s*$/, ' $1'));
+  const hd = (s) => (LANG === 'en' ? esc(String(s).replace(/\b(a|an|the|A|An|The)\s+/g, '$1 ').replace(/\s+(\S+)\s*$/, ' $1')) : esc(s));
   // "1–3 business days (first-time counterparty: …)" → main value + quieter qualifier
   const splitVal = (s) => { const m = String(s).match(/^(.*?)\s*\((.*)\)\s*$/); return m ? `${hd(m[1])}<small>${esc(m[2])}</small>` : hd(s); };
 
@@ -1148,12 +1157,12 @@ if (LANG === 'ka') document.documentElement.lang = 'ka';
     sc.today.forEach((st, i) => {
       html += `<section class="today" data-i="${1 + i}"><div class="panel top"><span class="kicker"><i class="dot"></i><b>${tr('Today')}</b> · ${stepOf(i + 1, tN)}</span><h3>${hd(st[0])}</h3>${flowLine}</div><div class="panel bottom"><p>${esc(st[1])}</p>${chip(st[2])}${srcLine(st[2])}</div></section>`;
     });
-    html += `<section class="afc" data-i="${1 + tN}"><div class="panel top"><span class="kicker"><i class="dot"></i><b>${tr('AFC process')}</b></span><h2>${hd('One process. LacMusa runs it.')}</h2>${flowLine}</div><div class="panel bottom"><p>${tr('The institution sends its verified transaction into the AFC process. LacMusa, the system manager above the architecture, receives it, routes it to an anchor, has AST record it on NodeChain and directs the payout. The anchors move the money from their own reserves.')}</p><div class="chip">${tr('LacMusa receives the request → completion · 11–57 s')}</div>${sc.flow && sc.flow.before ? `<div class="src">${tr('Before the AFC process:')} ${esc(sc.flow.before)}</div>` : ''}</div></section>`;
+    html += `<section class="afc" data-i="${1 + tN}"><div class="panel top"><span class="kicker"><i class="dot"></i><b>${tr('AFC process')}</b></span><h2>${hd(tr('One process. LacMusa runs it.'))}</h2>${flowLine}</div><div class="panel bottom"><p>${tr('The institution sends its verified transaction into the AFC process. LacMusa, the system manager above the architecture, receives it, routes it to an anchor, has AST record it on NodeChain and directs the payout. The anchors move the money from their own reserves.')}</p><div class="chip">${tr('LacMusa receives the request → completion · 11–57 s')}</div>${sc.flow && sc.flow.before ? `<div class="src">${tr('Before the AFC process:')} ${esc(sc.flow.before)}</div>` : ''}</div></section>`;
     sc.next.forEach((st, i) => {
       html += `<section class="afc" data-i="${2 + tN + i}"><div class="panel top"><span class="kicker"><i class="dot"></i><b>${tr('AFC process')}</b> · ${stepOf(i + 1, aN)}</span><h3>${hd(st[0])}</h3>${flowLine}</div><div class="panel bottom"><p>${esc(st[1])}</p>${chip(st[2])}${srcLine(st[2])}</div></section>`;
     });
     const tw = sc.windows || {};
-    html += `<section class="result" data-i="${2 + tN + aN}"><div class="panel top"><span class="kicker">${tr('Result')} · ${esc(sc.outcome || '')}</span><h2>${hd(sc.verdict || 'Same end point.')}</h2>${flowLine}</div><div class="panel bottom">
+    html += `<section class="result" data-i="${2 + tN + aN}"><div class="panel top"><span class="kicker">${tr('Result')} · ${esc(sc.outcome || '')}</span><h2>${hd(sc.verdict || tr('Same end point.'))}</h2>${flowLine}</div><div class="panel bottom">
       <div class="compare">
         <div class="row t"><span>${tr('Today')}</span><b>${splitVal(tw.today || 'varies by corridor')}</b></div>
         <div class="row a"><span>${tr('AFC process')}</span><b>${splitVal(tw.next || 'local rail time + PoT ≤ 15 min')}</b></div>
@@ -1242,6 +1251,9 @@ if (LANG === 'ka') document.documentElement.lang = 'ka';
   if (LANG === 'ka') {
     const set = (sel, fn) => document.querySelectorAll(sel).forEach(fn);
     set('.topics p.lead, #back, #hint', (el) => { el.textContent = tr(el.textContent.trim()); });
+    set('.topics h1', (el) => { el.textContent = tr('Settlement Simulator'); });
+    set('.bar .title', (el) => { el.innerHTML = `${esc(tr('Settlement Simulator'))} <span>· ${esc(tr('Today vs the AFC process'))}</span>`; });
+    document.title = tr('Settlement Simulator');
     set('[aria-label]', (el) => { el.setAttribute('aria-label', tr(el.getAttribute('aria-label'))); });
   }
   resize();

@@ -22,7 +22,7 @@ if ka_path.exists():
     ka = json.loads(ka_path.read_text())
     for s in data_ka["scenarios"]:
         no = s["no"]
-        for k in ("mandate", "outcome", "assumption"):
+        for k in ("name", "verdict", "mandate", "outcome", "assumption"):
             s[k] = ka.get(f"{no}.{k}", s.get(k))
         for k in ("today", "next", "note"):
             if k in s.get("windows", {}):
@@ -32,6 +32,7 @@ if ka_path.exists():
                 s["flow"][k] = ka.get(f"{no}.flow.{k}", s["flow"][k])
         for track in ("today", "next"):
             for j, st in enumerate(s[track]):
+                st[0] = ka.get(f"{no}.{track}.{j}.t", st[0])
                 st[1] = ka.get(f"{no}.{track}.{j}.d", st[1])
                 if len(st) > 2:
                     for f in ("time", "note"):

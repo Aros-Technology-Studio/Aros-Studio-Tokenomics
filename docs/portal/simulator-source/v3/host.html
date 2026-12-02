@@ -44,6 +44,8 @@
 </div>
 <script>
   if (/[?&]embed=1/.test(location.search)) document.documentElement.classList.add('embed');
+  // Georgian title when the portal language is ka (cookie ast.locale or ?lang=ka)
+  try { if (/(?:^|; )ast\.locale=ka(?:;|$)/.test(document.cookie) || /[?&]lang=ka(?:&|$)/.test(location.search)) { document.querySelector('.chrome .name').textContent = 'ანგარიშსწორების სიმულატორი · დღევანდელი პრაქტიკა და AFC პროცესი'; document.documentElement.lang = 'ka'; } } catch (e) { /* no cookie access */ }
   const win = document.getElementById('win'), bS = document.getElementById('small'), bF = document.getElementById('full');
   const embed = document.documentElement.classList.contains('embed');
   // tell the portal page how tall the window is (it sizes its iframe from this)
