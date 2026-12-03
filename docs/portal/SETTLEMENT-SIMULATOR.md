@@ -624,42 +624,18 @@ See [scenario specification](simulator-source/gov/g09-gov-bonds.md).
 | 30 | End-of-day match in the exporter-side central bank; each bank keeps its own records | |
 | 31 | The exporter's bank and the importer's bank each keep their own paper and electronic records; nothing links them automatically | |
 
-## 13. Main scenario — Fiat to a crypto wallet (2026-10-16)
+## 13. v4 — the 15 November simulator with a new visual layer (2026-12-03, owner request)
 
-Key `fc`. Any institution sends an amount to one crypto wallet, delivered in the crypto asset the request names (example: USD 1,000,000 delivered as BTC).
+**Content and behaviour are those of the 15 November simulator** (commit 97f73de, the version on the server after the 12 November rebuild), kept verbatim in `docs/portal/simulator-source/v4/base-2026-11-15.html`: thirteen topics (01 and G01–G12) with the Commercial / Government filter, each topic's own input form (for example beneficiaries shown and permitted use in G01), the separate Today and With AFC runs chosen on the route screen, the step captions, clocks, counters, legend and the result window. Nothing in that file is edited.
 
-**Today (no AFC).** Real path, step by step, 40 steps: the sending bank checks the customer and authorises a card payment to an exchange (holds the authorisation); the client opens an exchange account, passes KYC tiers; the exchange's backend (card and bank rails, liquidity, custody ledger, withdrawals) buys the crypto and credits a custody balance; the withdrawal to the wallet goes through the travel-rule check; the exchange broadcasts the transfer; the blockchain confirms it; the card settles one or more days later. Holds and messages are shown on each hop.
+**Visual layer only** (`skin.css`, `skin.js`):
+- light, milky page; the frame becomes a glass window with a full-screen button;
+- topic cards and the two route cards in dark smoked glass;
+- the animation stage on a black card (the stage drawing is shown light-on-dark), while the step caption, counters and controls stay on the light page;
+- glass input card and result window.
 
-**With AFC.** The institution submits its request only to AFC. AFC routes it to the fiat anchor. A credit to that anchor’s account generates the confirmation signal to AFC. Only then does AFC start AST. AST records proof and issues ArosCoin for the confirmed amount, data and terms. AST signals completion back to AFC. AFC instructs the crypto anchor. ArosCoin reaches the designated conversion wallet and is exchanged at the applicable rate. The requested crypto asset is credited to the recipient wallet.
+Georgian uses `sim-i18n.js` from the embed folder.
 
-The animation is an explanatory architecture diagram. Neither the requesting institution nor any participant can observe the full internal sequence. Signals, fiat account credit and wallet movements are distinct events.
+Build: `python3 docs/portal/simulator-source/v4/build.py` writes `portal/frontend/public/embed/settlement-simulator.html`.
 
-**Timing.** The band "Seconds to minutes (target · PoT ≤ 15 min)" describes the whole transaction, from the initiating institution to the receiving side, including the checks each side performs before it accepts. It is not AFC's processing time alone.
-
-## Institutional scenario revision
-
-The live catalogue compares an identical mandate and completion event in both tracks.
-G03–G08 and G10–G12 supersede the earlier government scripts above. Legacy URL keys
-are retained for bookmarks. Their current mandates are respectively inter-fund reallocation,
-cross-chain cash withdrawal, bank liquidity outside a bilateral network, beneficiary
-credit, conditional budget disbursement, CBDC perimeter exit, fund redemption into GEL,
-FX liquidity funding and international bond subscription. G02 and G09 remain procurement
-and sovereign bond servicing. Primary references and model assumptions accompany each
-scenario. A bank approves a client mandate before submitting it to AFC. An external
-institution cannot inspect AFC's internal route. A proposed connector, settlement
-agreement or central-bank permission is a scenario assumption. Neither an on-chain
-receipt nor a payment instruction proves beneficiary credit. A sequential workflow does
-not imply atomic settlement. No measured processing times or savings exist for these comparisons.
-
-## 13. v3 — new presentation of the live simulator (2026-12-01/02, owner request)
-
-**Content is unchanged.** The twelve scenarios, their inputs, every Today and With AFC step text, the result rows and the notes are taken verbatim from the live simulator (`portal/home-copy`, commit df0cf99), extracted by running the live page; the per-track "realistic operating window" labels come from the 23 November version on `main` (7d941c8), whose scenario texts are identical. Only the presentation is new. Georgian uses the live overlay `sim-i18n.js` unchanged; scenario names are additionally translated (owner request).
-
-Source: `docs/portal/simulator-source/v3/` (`template.html`, `data.json` = live content, `host.html`, `build.py`). Build with `python3 docs/portal/simulator-source/v3/build.py`; it writes `portal/frontend/public/embed/settlement-simulator.html`, which loads `sim-i18n.js` from the same folder.
-
-- **Window.** Framed window that can be made smaller or full screen; with `?embed=1` it fills the portal frame and posts its height.
-- **Scenario rail.** Twelve dark glass cards on a perspective rail over a light page; one line of text and one dotted road run across all cards.
-- **Run view.** The particle animation plays in a dark card in the centre; the step title is on the left, the step text, elapsed time and the viewer's inputs on the right. Today runs along a road through its steps; With AFC is drawn as a system view with crisp vector icons: institution (bank or government building) → AFC → fiat or crypto anchor (filling as funds arrive) → NodeChain · AST as linked ledger blocks (a new block at the PoT record) → anchor → recipient (wallet or bank). Each live step lights the part of the system its text names.
-- **Viewer's values.** Scenarios that had inputs in the live simulator (01) keep the same fields; the viewer's values replace the defaults in the texts and result rows.
-
-Open items: (1) The canon firewall (`.github/scripts/canon-gate.sh`) excludes this spec, `docs/portal/simulator-source/` and the built embed (owner ruling 2026-12-01). (2) Derived figures that the live simulator computed from the amount (fees) keep their default values when the viewer changes the amount.
+Canon firewall: by product-owner ruling 2026-12-01, `.github/scripts/canon-gate.sh` exempts this spec, `docs/portal/simulator-source/` and the built embed from the name firewall only; the vocabulary gate still applies.
