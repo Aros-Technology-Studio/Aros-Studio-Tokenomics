@@ -1,0 +1,125 @@
+<canvas class="sky" id="sky" aria-hidden="true"></canvas>
+<div class="page">
+  <header class="pagehead">
+    <div class="eyebrow">Aros Technologic · AFC &amp; AST</div>
+    <h1>Settlement Simulator</h1>
+    <p class="lede">Pick a topic, enter your own data, then watch the same process run today and with AFC.</p>
+  </header>
+
+  <section class="frame" id="frame" aria-label="Settlement Simulator">
+    <div class="frame__bar">
+      <svg class="frame__mark" width="34" height="16" viewBox="0 0 34 16" aria-hidden="true"><path d="M9,8 H25" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="26" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+      <span class="frame__title">Settlement Simulator</span>
+      <nav class="crumb" id="crumb" aria-label="Where you are"></nav>
+      <button type="button" class="linkbtn frame__home" id="homeBtn" hidden>← All topics</button>
+    </div>
+
+    <div class="frame__body">
+      <!-- 1 · topics: cards stacked on a semicircle -->
+      <div class="scr" id="scr-topics">
+        <div class="scr__head">
+          <div><h2 tabindex="-1" data-focus>Choose a topic</h2>
+            <p>Each topic is one institutional process. You enter your own details, then watch it run today and with AFC.</p></div>
+          <div class="chips" id="chips" role="group" aria-label="Filter topics"></div>
+        </div>
+        <div class="arc" id="arc" aria-roledescription="carousel" aria-label="Topics">
+          <div class="arc__stage" id="cards"></div>
+          <div class="arc__nav">
+            <button type="button" class="arc__btn" id="arcPrev" aria-label="Previous topic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+            <span class="arc__count" id="arcCount" aria-live="polite"></span>
+            <button type="button" class="arc__btn" id="arcNext" aria-label="Next topic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+          <p class="arc__hint">Swipe or use the arrows to turn the cards. Tap the front card to open it.</p>
+        </div>
+      </div>
+
+      <!-- 2 · topic + own data -->
+      <div class="scr" id="scr-intro" hidden>
+        <div class="intro">
+          <div>
+            <div class="intro__no" id="introNo"></div>
+            <h2 class="intro__name" id="introName" tabindex="-1" data-focus></h2>
+            <p class="intro__lede" id="introLede"></p>
+            <div class="intro__routes">
+              <div><span class="tag today">Today</span><span id="introToday"></span></div>
+              <div><span class="tag next" id="introNextTag">With AFC</span><span id="introNext"></span></div>
+            </div>
+          </div>
+          <div class="setupcard">
+            <h3>Your details</h3>
+            <p>Names and amounts you enter appear in the animation.</p>
+            <form class="setup" id="setupForm" autocomplete="off"></form>
+          </div>
+        </div>
+        <div class="scr__foot">
+          <button type="button" class="linkbtn" id="introBack">← All topics</button>
+          <button type="button" class="btn primary big" id="introNextBtn">Next →</button>
+        </div>
+      </div>
+
+      <!-- 3 · route -->
+      <div class="scr" id="scr-route" hidden>
+        <div class="scr__head">
+          <div><h2 tabindex="-1" data-focus>What do you want to watch?</h2>
+            <p class="route__data" id="routeData"></p></div>
+        </div>
+        <div class="routes" id="routes">
+          <button class="route" data-side="today" type="button">
+            <span class="route__top"><span class="tag today">Today</span><span class="route__ok">✓ Watched</span></span>
+            <span class="route__art route__art--today" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="route__t" id="rtTodayTitle"></span>
+            <span class="route__d">How it runs now: every hand-off, hold and repeated check.</span>
+            <span class="route__go">Watch →</span>
+          </button>
+          <button class="route" data-side="next" type="button">
+            <span class="route__top"><span class="tag next" id="rtNextTag">With AFC</span><span class="route__ok">✓ Watched</span></span>
+            <span class="route__art route__art--next" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="route__t" id="rtNextTitle"></span>
+            <span class="route__d">The same institutions connected through the AFC protocol layer.</span>
+            <span class="route__go">Watch →</span>
+          </button>
+        </div>
+        <div class="scr__foot">
+          <button type="button" class="linkbtn" id="routeBack">← Edit my details</button>
+        </div>
+      </div>
+
+      <!-- 4 · play -->
+      <div class="scr scr--play" id="scr-play" hidden>
+        <div class="panelhost" id="panelHost"></div>
+        <div class="playbar" role="group" aria-label="Playback controls">
+          <button class="btn primary" id="playBtn" type="button">Pause</button>
+          <button class="btn" id="stepBtn" type="button">Step</button>
+          <button class="btn" id="restartBtn" type="button">Restart</button>
+          <label class="speed">Speed
+            <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+          </label>
+          <button class="linkbtn" id="legendBtn" type="button" aria-expanded="false" aria-controls="legendPop">Legend</button>
+          <span class="spacer"></span>
+          <button class="btn continue big" id="continueBtn" type="button" hidden>Continue →</button>
+        </div>
+      </div>
+
+      <div class="legendpop" id="legendPop" hidden aria-label="Legend">
+        <span><i class="lg" style="--c:#E8ECF2"></i>Sphere: institution</span>
+        <span><i class="lg" style="--c:#8EC5F0"></i>Envelope: message</span>
+        <span><i class="lg" style="--c:#F2F2EE"></i>Sheet: paper document</span>
+        <span><i class="lg" style="--c:#C9A26B"></i>Box: goods</span>
+        <span><i class="lg" style="--c:#2F9E5E"></i>Coins: USD</span>
+        <span><i class="lg" style="--c:#2E5ED6"></i>Coins: EUR</span>
+        <span><i class="lg" style="--c:#D3D7DE"></i>Coins: other currencies</span>
+        <span><i class="lg" style="--c:#E1B23A"></i>Gold coin: ArosCoin (PoT fee)</span>
+        <span><i class="lg" style="--c:#FF6A4D"></i>Padlock: hold</span>
+        <span><i class="lg" style="--c:#9B77F0"></i>Violet ring: compliance check</span>
+        <span><i class="lg" style="--c:#4F8BF5"></i>Blue ring: accounts / records check</span>
+        <span><i class="lg" style="--c:#FFFFFF"></i>Card with ✓: checks passed</span>
+        <span><i class="lg" style="--c:#F5F7FA"></i>Hexagon: asset token</span>
+        <span><i class="lg" style="--c:#3DFF96"></i>Column and layer: AFC call</span>
+      </div>
+
+      <div class="ov" id="overlay" hidden role="dialog" aria-modal="false" aria-labelledby="ovTitle"></div>
+    </div>
+  </section>
+
+  <p class="note" id="note"></p>
+</div>
