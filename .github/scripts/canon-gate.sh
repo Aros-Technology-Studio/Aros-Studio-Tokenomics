@@ -27,8 +27,10 @@ EXCLUDES=(
   --exclude-dir=rules
   # Product-owner ruling 2026-12-05: the owner's v5 simulator playback keeps its
   # "LacMusa" node label. Exception covers only these two presentation files
-  # (source and builds of the v6 simulator, incl. the gradient variant); the firewall stays in force elsewhere.
+  # (source and builds of the v6 simulator, incl. the gradient variant, which the
+  # owner approved as the portal simulator on 2026-12-05); the firewall stays in force elsewhere.
   --exclude=v5engine.js
+  --exclude=settlement-simulator.html
   --exclude=settlement-simulator-particles.html
   --exclude=settlement-simulator-gradient.html
 )

@@ -1,9 +1,10 @@
 # Settlement Simulator — gradient variant (style study)
 
-**Status:** Approved by the product owner 2026-12-05 ("I like it, it is better; record it"). The live embed `settlement-simulator.html` is not replaced until the owner says so.
+**Status:** Approved by the product owner 2026-12-05 ("I like it, it is better; record it"). On 2026-12-05 the owner ruled "on the portal we fix the new simulator": this variant is now the portal simulator (`portal/frontend/public/embed/settlement-simulator.html`, served at `/simulator`).
 **Owner request:** take the look and the transitions of a reference site (a Framer payments-app template, payer.framer.website) and apply them to the simulator. Style reference only: no text, logo, image or asset of that site is copied.
 **Source:** `docs/portal/simulator-source/v6/gradient/` (`gradient.css`, `build.py`). Built on top of the v6 build, so scenarios, texts, step order, timing and playback are identical.
-**Build:** `python3 docs/portal/simulator-source/v6/gradient/build.py portal/frontend/public/embed/settlement-simulator-gradient.html`
+**Build (portal, production title):** `python3 docs/portal/simulator-source/v6/gradient/build.py portal/frontend/public/embed/settlement-simulator.html --live`
+**Build (review copy):** `python3 docs/portal/simulator-source/v6/gradient/build.py portal/frontend/public/embed/settlement-simulator-gradient.html`
 
 ## 1. Look (notes taken from the reference)
 
