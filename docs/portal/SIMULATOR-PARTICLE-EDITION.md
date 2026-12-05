@@ -1,20 +1,20 @@
-# Settlement Simulator — particle edition (v3 frame)
+# Settlement Simulator — particle edition (v6)
 
-**Status:** Spec v0.1 — visual re-skin only. Draft for owner review.
-**Date:** 2026-12-04
+**Status:** Spec v0.2 — visual re-skin only. Draft for owner review.
+**Date:** 2026-12-05 (v0.1: 2026-12-04, built on the wrong base and withdrawn)
 **Owner decision captured:** 2026-12-04 (chat with product owner).
 **Parent spec:** `docs/portal/SETTLEMENT-SIMULATOR.md` (scenarios, steps, timings, metrics, results, notes).
-**Source:** `docs/portal/simulator-source/v3/` (frame UI) built over the unchanged engine `docs/portal/simulator-source/simulator.html` and the unchanged government fragments `docs/portal/simulator-source/gov/*.js`.
+**Source:** `docs/portal/simulator-source/v6/`, built over `v6/base-2026-11-15.html` — the 15 November simulator, verbatim. Owner direction 2026-12-05: the base is the 15 November simulator; names, scenario content, step order and speed stay exactly as in it (including the owner's 2026-12-03 retime); only the look changes.
 **Output:** `portal/frontend/public/embed/settlement-simulator-particles.html` (static, presentation only). The current embed `settlement-simulator.html` is **not** replaced until the owner approves.
 
 ## 1. Rule: change the look, not the simulator
 
-The particle edition runs the same scenario registry, the same steps in the same order, the same captions, simulated clock, operating windows, metrics, result window, notes, own-data inputs, Today / With AFC routes, playback controls (Play/Pause, Step, Restart, Speed 0.5–4×, Space, Escape), deep links (`#key`), the embed height message and the "watched" marks. Nothing is removed. Only the presentation changes:
+The particle edition runs the same scenario registry, the same steps in the same order, the same captions, simulated clock (with the owner’s 2026-12-03 retime), metrics, result window, notes, own-data inputs, Today / With AFC routes, playback controls (Play/Pause, Step, Restart, Speed 0.5–4×, Space, Escape), deep links (`#key`), the embed height message and the "watched" marks. Nothing is removed. Only the presentation changes:
 
-| Element | v2 (current) | v3 (particle edition) |
+| Element | 15 November (current) | v6 (particle edition) |
 |---|---|---|
 | Ground | White window | Deep black field with a slow star field (decorative) |
-| Topic list | Grid of cards with group chips | The same cards and chips, **stacked behind each other on a semicircle**; a tap, swipe, drag, arrow button or arrow key rotates the arc left or right; tapping the front card opens the topic |
+| Topic list | Grid of cards with group chips | The same cards and chips, **stacked behind each other on a semicircle**; mouse-wheel or trackpad scroll, a finger swipe or drag, a tap on a side card, or an arrow key turns the arc; there are no arrow buttons; tapping the front card opens the topic |
 | Topic + own data, route choice | White screens | Same content and fields, dark glass styling |
 | Play stage | 2.5D SVG diagram: nodes, paths, envelopes, coins drawn as a scheme | **No scheme.** One particle figure that **morphs from each step into the next** (3D point cloud, Photon-style) |
 | Caption, clock, step rail, metrics | Below the diagram | Same text, over the lower part of the stage |

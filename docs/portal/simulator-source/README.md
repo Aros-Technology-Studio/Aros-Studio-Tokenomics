@@ -13,11 +13,10 @@ Build the portal embed (run from this folder):
 
 The fragments include government, treasury and capital markets cases. Historical deep-link keys are preserved.
 
-## Particle edition (v3, draft for owner review)
+## Particle edition (v6, draft for owner review)
 
-Spec: `docs/portal/SIMULATOR-PARTICLE-EDITION.md`. Same engine, scenarios and fragments; only the frame changes (dark field, semicircle topic carousel, particle figures that morph from step to step instead of the diagram). `v3/app.js` is `v2/app.js` plus a kit/factory tagging prelude, the carousel and the particle stage.
+Spec: `docs/portal/SIMULATOR-PARTICLE-EDITION.md`. Base: `v6/base-2026-11-15.html`, the 15 November simulator verbatim (97f73de). Scenarios, steps, captions, inputs, counters and the result window come from that file unchanged. Added on top: the owner's 2026-12-03 retime (`v6/retime.js`, verbatim), the dark skin (`v6/skin.css`), the particle stage (`v6/stage.js`) and the topic fan turned by scroll or swipe (`v6/fan.js`).
 
-    python3 v3/build.py simulator.html /tmp/v3-portal.html gov/*.js
-    python3 gen_portal.py /tmp/v3-portal.html ../../../portal/frontend/public/embed/settlement-simulator-particles.html
+    python3 v6/build.py ../../../portal/frontend/public/embed/settlement-simulator-particles.html
 
-The live embed `settlement-simulator.html` stays on v2 until the owner approves the switch.
+The live embed `settlement-simulator.html` is not replaced until the owner approves the switch.
