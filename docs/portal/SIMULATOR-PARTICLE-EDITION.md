@@ -1,6 +1,6 @@
 # Settlement Simulator — fan edition (v6)
 
-**Status:** Spec v0.3 — topic-card screen only. Draft for owner review.
+**Status:** Spec v0.4 — topic-card screen only. Draft for owner review.
 **Date:** 2026-12-05 (v0.1 2026-12-04 and v0.2 2026-12-05 changed more than the owner asked and are withdrawn)
 **Parent spec:** `docs/portal/SETTLEMENT-SIMULATOR.md` (scenarios, steps, timings, metrics, results, notes).
 **Source:** `docs/portal/simulator-source/v6/`. The owner's v5 file (the 15 November simulator `v6/base-2026-11-15.html` plus the owner's v5 visual layer) is rebuilt exactly; only the topic-card screen is new.
@@ -29,7 +29,8 @@ Owner direction 2026-12-05: names, scenario content, step order, speed and the p
 
 - Only the front card is in the tab order; the others are `aria-hidden`. The counter is `aria-live="polite"`.
 - Touch: horizontal swipes turn the fan; vertical swipes still scroll the page.
-- `prefers-reduced-motion`: cards move without transition.
+- Motion (v0.4, after owner report of lag 2026-12-05): one animation-frame loop eases the fan toward its target and writes only `transform` and `opacity`; no CSS transitions or filters on the cards (side cards are darkened by an overlay whose opacity changes). One mouse-wheel notch turns exactly one card; trackpad scroll turns the fan continuously and settles on the nearest card. At the first or last card, scrolling further outward scrolls the page instead of trapping it.
+- `prefers-reduced-motion`: the fan settles almost instantly.
 - Narrow screens (< 640 px): smaller cards and a tighter angle.
 
 ## 4. Out of scope

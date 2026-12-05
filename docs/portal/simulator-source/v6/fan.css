@@ -1,7 +1,7 @@
-/* ===== v6: topic cards on a semicircle (turned by scroll or swipe) and the particle stage. Everything else keeps the owner's look. ===== */
+/* ===== v6: topic cards on a semicircle (turned by scroll or swipe). Everything else keeps the owner's look. ===== */
 .arc{position:relative;flex:1;min-height:470px;display:flex;flex-direction:column;align-items:center;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .arc__stage{position:relative;width:100%;flex:1;min-height:400px;overflow:hidden}
-.card{font:inherit;text-align:left;position:absolute;left:50%;top:22px;width:270px;height:350px;margin-left:-135px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:22px 22px 20px;border:1px solid rgba(255,255,255,.12);border-radius:24px;background:radial-gradient(ellipse 90% 70% at 70% 30%,#262a38 0%,#17181f 60%,#101015 100%);color:#FFFFFF;cursor:pointer;transform-origin:50% 230%;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .45s ease,filter .45s ease;box-shadow:0 30px 60px -28px rgba(0,0,0,.9);will-change:transform}
+.card{font:inherit;text-align:left;position:absolute;left:50%;top:22px;width:270px;height:350px;margin-left:-135px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:22px 22px 20px;border:1px solid rgba(255,255,255,.12);border-radius:24px;background:radial-gradient(ellipse 90% 70% at 70% 30%,#262a38 0%,#17181f 60%,#101015 100%);color:#FFFFFF;cursor:pointer;transform-origin:50% 230%;transition:none;box-shadow:0 30px 60px -28px rgba(0,0,0,.9);will-change:transform,opacity;backface-visibility:hidden;contain:layout paint style}
 .card.front{border-color:rgba(255,255,255,.3);box-shadow:0 40px 80px -30px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.06),0 0 60px -10px var(--glow,rgba(61,220,151,.25))}
 .card:focus-visible{outline:2px solid var(--afc);outline-offset:4px}
 .card__top{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -19,17 +19,13 @@
 .card__done i.t{color:var(--hold)} .card__done i.n{color:var(--afc)}
 .arc__count{min-width:72px;text-align:center;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.06em}
 .arc__hint{margin:4px 0 18px;font-size:13px;color:var(--muted);text-align:center}
-.arc{cursor:grab;overscroll-behavior:contain}
-.arc.dragging{cursor:grabbing}
-.arc.dragging .card{transition:opacity .2s ease,filter .2s ease}
-.arc__count{padding-top:6px}
-.card__body{margin-top:auto}
 .cards{display:block;grid-template-columns:none;gap:0;padding:0}
 .card{aspect-ratio:auto;min-height:0}
 .card__body{margin-top:auto}
 .arc{cursor:grab;overscroll-behavior:contain}
 .arc.dragging{cursor:grabbing}
-.arc.dragging .card{transition:opacity .2s ease,filter .2s ease}
 .arc__count{padding-top:6px;color:var(--ink)}
 @media (max-width:640px){.card{width:236px;height:320px;margin-left:-118px}.card__nm{font-size:23px}}
-@media (prefers-reduced-motion: reduce){.card{transition:none}}
+.card:hover,.card:focus-visible{border-color:rgba(255,255,255,.3)}
+.card__shade{position:absolute;inset:-1px;border-radius:inherit;background:#000;opacity:0;pointer-events:none;will-change:opacity}
+.card.front .card__shade{opacity:0}
