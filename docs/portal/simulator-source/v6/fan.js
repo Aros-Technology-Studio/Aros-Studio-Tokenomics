@@ -89,17 +89,4 @@ function fanTo(i){
   addEventListener('resize', fanLayout);
 }
 
-/* the play screen: the particle stage stands where the diagram was; the diagram, steps and counters run as before */
-{
-  const baseBuild = buildTrack, baseStop = stopRun;
-  buildTrack = function(){
-    baseBuild();
-    if (pst) pst.destroy();
-    pst = cur ? new P3.Stage(cur, $('#panelHost').querySelector('.panel'), state.side) : null;
-  };
-  stopRun = function(){ if (pst) { pst.destroy(); pst = null; } baseStop(); };
-  const tick = now => { if (pst && cur) pst.frame(now); requestAnimationFrame(tick); };
-  requestAnimationFrame(tick);
-}
-P3.sky();
 renderTopics();

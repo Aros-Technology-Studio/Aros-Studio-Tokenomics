@@ -13,9 +13,9 @@ Build the portal embed (run from this folder):
 
 The fragments include government, treasury and capital markets cases. Historical deep-link keys are preserved.
 
-## Particle edition (v6, draft for owner review)
+## Fan edition (v6, draft for owner review)
 
-Spec: `docs/portal/SIMULATOR-PARTICLE-EDITION.md`. Base: `v6/base-2026-11-15.html`, the 15 November simulator verbatim (97f73de). Scenarios, steps, captions, inputs, counters and the result window come from that file unchanged. Added on top: the owner's 2026-12-03 retime (`v6/retime.js`, verbatim), the dark skin (`v6/skin.css`), the particle stage (`v6/stage.js`) and the topic fan turned by scroll or swipe (`v6/fan.js`).
+Spec: `docs/portal/SIMULATOR-PARTICLE-EDITION.md`. Rebuilds the owner's v5 file exactly — the 15 November simulator (`v6/base-2026-11-15.html`, verbatim, 97f73de), the 2026-12-03 retime (`v6/retime.js`), the v5 look (`v6/v5skin.css`), the v5 playback engine with the With AFC particle view (`v6/v5engine.js`) and the full-screen button (`v6/fsbtn.js`). The only new part is the topic-card fan turned by scroll or swipe (`v6/fan.css`, `v6/fan.js`). Build: `python3 docs/portal/simulator-source/v6/build.py portal/frontend/public/embed/settlement-simulator-particles.html`.
 
     python3 v6/build.py ../../../portal/frontend/public/embed/settlement-simulator-particles.html
 
