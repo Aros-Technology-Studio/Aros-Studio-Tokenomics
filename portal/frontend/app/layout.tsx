@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { Sora, IBM_Plex_Mono, Inter, Noto_Sans_Georgian } from 'next/font/google';
+// Fonts are self-hosted (app/fonts) so the production build never fetches from Google.
+import localFont from 'next/font/local';
 import '../styles/globals.css';
 import '../styles/theme.css';
 import '../styles/starks.css';
@@ -8,29 +9,32 @@ import { AppHeader } from '../components/layout/app-header';
 import { AppFooter } from '../components/layout/app-footer';
 import { Providers } from '../components/providers';
 
-const sora = Sora({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800'],
+const sora = localFont({
+  src: './fonts/sora-latin.woff2',
+  weight: '300 800',
   display: 'swap',
   variable: '--font-sora',
 });
 
-const inter = Inter({
-  subsets: ['latin'],
+const inter = localFont({
+  src: './fonts/inter-latin.woff2',
+  weight: '100 900',
   display: 'swap',
   variable: '--font-inter',
 });
 
-const georgian = Noto_Sans_Georgian({
-  subsets: ['georgian'],
-  weight: ['400', '500', '600'],
+const georgian = localFont({
+  src: './fonts/noto-georgian.woff2',
+  weight: '400 600',
   display: 'swap',
   variable: '--font-georgian',
 });
 
-const ibmMono = IBM_Plex_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500'],
+const ibmMono = localFont({
+  src: [
+    { path: './fonts/plexmono-400-latin.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/plexmono-500-latin.woff2', weight: '500', style: 'normal' },
+  ],
   display: 'swap',
   variable: '--font-mono-ibm',
 });

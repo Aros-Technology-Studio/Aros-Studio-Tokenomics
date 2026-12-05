@@ -30,8 +30,10 @@ Motion respects `prefers-reduced-motion`. Layout is checked at 1440, 1024 and 39
 ## Release
 
 The page ships inside the `portal-ui` image (`COPY public`) and the rewrite is baked at build time.
-A release of the home page needs only these two files on top of what runs in production:
-`portal/frontend/public/home.html` and `portal/frontend/next.config.ts`
+A release of the home page needs these files on top of what runs in production:
+`portal/frontend/public/home.html`, `portal/frontend/next.config.ts`,
+`portal/frontend/app/layout.tsx` and `portal/frontend/app/fonts/` (self-hosted fonts, so the
+build never fetches from Google)
 (see `SETTLEMENT-SIMULATOR.md` §10 for the droplet procedure; rebuild `portal-ui` with `--no-deps`).
 
 Rollback: remove `public/home.html` and the `beforeFiles` entry, rebuild `portal-ui`.

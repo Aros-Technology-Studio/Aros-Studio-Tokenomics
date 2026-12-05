@@ -27,7 +27,7 @@ a{color:inherit;text-decoration:none}
 /* nav */
 .nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px 44px;
   background:linear-gradient(#000 0%,rgba(0,0,0,.6) 60%,transparent)}
-.nav img{height:34px;display:block}
+.nav img{height:clamp(46px,3.6vw,64px);display:block}
 .nav__links{display:flex;gap:26px;font-size:14.5px;color:#D6D6DC}
 .nav__links a{transition:color .2s}.nav__links a:hover{color:#fff}
 .pill{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 18px;border-radius:999px;background:#fff;color:#000;font-size:15px;font-weight:500;
@@ -71,6 +71,14 @@ a{color:inherit;text-decoration:none}
 .lights i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.18)}
 .lights i.on{background:var(--c);box-shadow:0 0 12px var(--c)}
 .f-grad .lights i{background:rgba(20,16,29,.18)}.f-grad .lights i.on{background:#16111D;box-shadow:none}
+/* AST / AFC faces: the brand mark fills the block and stands out of it in 3D */
+.bigmk{position:absolute;left:50%;top:50%;width:104%;transform:translate(-50%,-50%);z-index:1}
+.card3d .bigmk{visibility:hidden}
+.pop{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
+.pop.pb{transform:rotateY(180deg)}
+.pop i{position:absolute;left:-4%;right:-4%;top:0;bottom:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  -webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;background:var(--col)}
+.bfan .bigmk{width:96%}
 .rid{font-family:ui-monospace,Menlo,monospace;font-size:11px;opacity:.6;position:relative;z-index:1}
 .inf{height:64px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.5))}
 .mk{height:22px}.f-grad .mk{filter:invert(1) brightness(.12)}
@@ -80,7 +88,8 @@ a{color:inherit;text-decoration:none}
 .chain-l{display:flex;justify-content:space-between;font-size:11.5px;opacity:.8;position:relative;z-index:1}
 .chain-l span{width:62px;text-align:center}.chain-l span:first-child{text-align:left;width:auto}.chain-l span:last-child{text-align:right;width:auto}
 .techno{font-size:46px;font-weight:800;letter-spacing:-.04em;line-height:1;position:relative;z-index:1}
-.techno em{font-style:italic;font-weight:400}
+.techno em{font-style:normal;font-weight:400;text-transform:none}
+.tn{text-transform:none;letter-spacing:.02em}
 .marks{display:flex;gap:16px;align-items:center}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative;z-index:1}
 .cols>div{border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font-size:13px;font-weight:600}
@@ -99,7 +108,7 @@ a{color:inherit;text-decoration:none}
 .scene--r{right:max(48px,calc(50% - 560px));text-align:right}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:30px}
 .tile{height:64px;border-radius:14px;background:linear-gradient(180deg,#121215,#0A0A0C);border:1px solid rgba(255,255,255,.07);display:grid;place-items:center;font-size:13px;color:#DADAE0;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
-.techno-h em{font-style:italic;font-weight:400}
+.techno-h em{font-style:normal;font-weight:400}
 
 /* ---------- after the story ---------- */
 section.block{position:relative;padding:140px 24px;text-align:center}
@@ -203,7 +212,7 @@ footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 @media (max-width:860px){
-  .nav{padding:14px 18px}.nav__links{display:none}
+  .nav{padding:12px 18px}.nav img{height:42px}.nav__links{display:none}
   .scene{width:auto;left:20px!important;right:20px!important;top:auto;bottom:28px;text-align:left}
   .scene h2{font-size:38px;line-height:1.08;margin-bottom:10px}.scene p{font-size:15px}
   .tiles,.panel{display:none}
@@ -221,7 +230,7 @@ footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
 <header class="nav">
   <a href="/" aria-label="Aros Studio Tokenomics — home"><img src="/brand/aros-infinity-white.png" alt="Aros Studio"></a>
   <nav class="nav__links" aria-label="Main">
-    <a href="/technologic">TECHNOlogic</a><a href="/institutions">Institutions</a><a href="/investment">Investment</a><a href="/resources">Resources</a><a href="/contact">Contact</a>
+    <a href="/technologic">TECHNOlogic</a><a href="/investment">Investment</a><a href="/company">Company</a><a href="/resources">Resources</a><a href="/contact">Contact</a>
   </nav>
   <a class="pill" href="/login">Enter the portal</a>
 </header>
@@ -245,19 +254,19 @@ footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
       <p>The lifecycle logic behind institutional assets — two engines under one method.</p>
     </div>
     <div class="scene scene--l" data-scene="3">
-      <div class="eye">TECHNOlogic · AST</div>
+      <div class="eye"><span class="tn">TECHNOlogic</span> · AST</div>
       <h2 class="tight grad">Aros Studio Tokenomics</h2>
       <p>Process token-economy: valuation recorded after confirmed work. NodeChain is the source of truth.</p>
       <a class="pill pill--ghost" href="/technologic/ast">About · Resources →</a>
     </div>
     <div class="scene scene--r" data-scene="4">
-      <div class="eye">TECHNOlogic · AFC</div>
+      <div class="eye"><span class="tn">TECHNOlogic</span> · AFC</div>
       <h2 class="tight grad">Aros Financial Core</h2>
       <p>The process of executing the Aros API Contract between independent, licensed parties. It coordinates — it never holds funds.</p>
       <a class="pill pill--ghost" href="/technologic/afc">About · Resources →</a>
     </div>
     <div class="scene scene--l" data-scene="5">
-      <div class="eye">TECHNOlogic · Simulator</div>
+      <div class="eye"><span class="tn">TECHNOlogic</span> · Simulator</div>
       <h2 class="tight grad">Settlement Simulator</h2>
       <p>The same process today and with AFC / AST, side by side.</p>
       <a class="pill" href="/simulator">Open the simulator →</a>
@@ -285,12 +294,12 @@ footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
   <div class="row"><div class="marks"><img class="mk" src="/brand/ast-mark-white.png" alt="AST"><img class="mk" src="/brand/afc-mark-white.png" alt="AFC"></div><span class="lbl">AST · AFC · Simulator</span></div>
 </template>
 <template data-face="3" data-cls="f-grad">
-  <div class="row"><img class="mk" src="/brand/ast-mark-white.png" alt="AST"><span class="lbl">TECHNOlogic</span></div>
+  <div class="row"><img class="mk" src="/brand/ast-mark-white.png" alt="AST"><span class="lbl tn">TECHNOlogic</span></div>
   <div><div class="ttl">Aros Studio Tokenomics</div><div class="sub">Valuation recorded after confirmed work.</div></div>
   <div class="row"><div class="lights"><i style="--c:#8fb6ff" class="on"></i><i style="--c:#a9a6ff" class="on"></i><i style="--c:#c69bff" class="on"></i><i style="--c:#a6d8ff"></i><i style="--c:#8affc8"></i></div><img class="mk" src="/brand/nodechain-wordmark-white.png" alt="NodeChain" style="height:15px;filter:invert(1) brightness(.12)"></div>
 </template>
 <template data-face="4" data-cls="f-blue">
-  <div class="row"><img class="mk" src="/brand/afc-mark-white.png" alt="AFC"><span class="lbl">TECHNOlogic</span></div>
+  <div class="row"><img class="mk" src="/brand/afc-mark-white.png" alt="AFC"><span class="lbl tn">TECHNOlogic</span></div>
   <div><div class="ttl">Aros Financial Core</div><div class="sub">It coordinates — it never holds funds.</div></div>
   <div class="row"><div class="lights"><i style="--c:#8fb6ff" class="on"></i><i style="--c:#a9a6ff" class="on"></i><i style="--c:#c69bff" class="on"></i><i style="--c:#a6d8ff" class="on"></i><i style="--c:#8affc8" class="on"></i></div><span class="lbl">Aros API Contract</span></div>
 </template>
@@ -342,7 +351,7 @@ footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
 <footer>
   <div class="foot">
     <img src="/brand/aros-infinity-white.png" alt="Aros Studio">
-    <nav aria-label="Footer"><a href="/technologic">TECHNOlogic</a><a href="/institutions">Institutions</a><a href="/investment">Investment</a><a href="/resources">Resources</a><a href="/contact">Contact</a></nav>
+    <nav aria-label="Footer"><a href="/technologic">TECHNOlogic</a><a href="/investment">Investment</a><a href="/company">Company</a><a href="/resources">Resources</a><a href="/contact">Contact</a></nav>
   </div>
   <div class="copy">© <span id="yr"></span> Aros Studio Tokenomics</div>
   <div class="marquee" aria-hidden="true"><div>Aros Studio — Aros Studio — Aros Studio — Aros Studio — Aros Studio — Aros Studio — Aros Studio — Aros Studio — </div></div>
@@ -392,6 +401,16 @@ footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
   }
   // the face for scene i lives on the front (even) or back (odd) side; fill it just before it turns towards the viewer
   var loaded = [-1,-1];
+  var pops = [card.querySelector('.pf'), card.querySelector('.pb')];
+  function extrude(el, t){
+    if (!t.dataset.pop){ el.innerHTML = ''; return; }
+    var h = '', N = 12, m = 'url(' + t.dataset.pop + ')';
+    // side walls: stacked silhouettes in the depth colour, then the white face on top
+    for (var k = 0; k < N; k++){ var z = 10 + k*2.2, mix = k/(N-1);
+      h += '<i style="--m:' + m + ';--col:color-mix(in srgb,' + t.dataset.depth + ' ' + Math.round(100-mix*45) + '%,#ffffff);transform:translateZ(' + z.toFixed(1) + 'px)"></i>'; }
+    h += '<i style="--m:' + m + ';--col:#fff;transform:translateZ(' + (10 + N*2.2).toFixed(1) + 'px)"></i>';
+    el.innerHTML = h;
+  }
   function load(i){ var f = faces[i%2]; if (loaded[i%2] === i) return; var t = tpl[i];
     f.className = 'face ' + (i%2 ? 'back ' : 'front ') + t.dataset.cls; f.innerHTML = t.innerHTML; loaded[i%2] = i; }
   load(0); load(1);

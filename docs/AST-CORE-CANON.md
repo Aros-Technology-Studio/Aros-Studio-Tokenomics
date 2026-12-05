@@ -392,6 +392,14 @@ below do not alter any invariant, formula, or hard prohibition above.
   admission, PoT, attestation, idempotency, OCR, auth, invariants, formulas
   or prohibitions; the portal stays edge-only and never mints.
 
+- **2026-12-05** — `portal/frontend` build and home copy: `app/layout.tsx`
+  loads its fonts from self-hosted files in `app/fonts/` (`next/font/local`),
+  so the production build no longer fetches Google Fonts. The home page
+  header logo is larger, the navigation reads TECHNOlogic · Investment ·
+  Company · Resources · Contact, and "TECHNOlogic" keeps its spelling in
+  uppercase labels. Presentation only: no change to admission, PoT,
+  attestation, idempotency, OCR, auth, invariants, formulas or prohibitions.
+
 ---
 
 **End of canon.**
