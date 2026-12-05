@@ -1,0 +1,39 @@
+# Portal home — landing page (owner-approved 2026-12-05)
+
+## What it is
+
+The portal home (`/`) is a single static page, `portal/frontend/public/home.html`, served through a
+`beforeFiles` rewrite in `portal/frontend/next.config.ts` (`/` → `/home.html`). It replaces the
+rendered `app/page.tsx` at that address; every other route is unchanged.
+
+The page carries its own header and footer (same five sections as the site header) and uses only
+the live portal copy and brand assets from `public/brand/`. Visual reference: a dark, scroll-driven
+landing with one travelling object and gradient headings (owner direction).
+
+## Structure (top to bottom)
+
+1. **Hero** — "Any institutional asset in any jurisdiction", *Enter the portal* (`/login`) and
+   *How it works* (`/technologic`). A record block lies under the heading with the 3D Aros Studio
+   mark standing on it.
+2. **Scroll story** — the block rises, travels left/right and flips to a new face per scene:
+   - One gate. Every token, the same five steps (process → proof · PoT → mint → commission → reserve);
+   - **TECHNOlogic**, with its three parts: Aros Studio Tokenomics (`/technologic/ast`),
+     Aros Financial Core (`/technologic/afc`), Settlement Simulator (`/simulator`).
+3. **NodeChain orbit** — "Lifecycle logic for institutional assets."; the five steps orbit NodeChain.
+   While scrolling, rings and steps spread outwards and the NodeChain mark grows; the motion lasts
+   until the blog cards are on screen.
+4. **Resources · Blog** — the three posts from `content-packs/blog/` (links to `/resources/blog/<slug>`).
+5. **Aros Studio** — fan of three record blocks (AST · Aros Studio · AFC), *Enter the portal*.
+
+Motion respects `prefers-reduced-motion`. Layout is checked at 1440, 1024 and 390 px.
+
+## Release
+
+The page ships inside the `portal-ui` image (`COPY public`) and the rewrite is baked at build time.
+A release of the home page needs these files on top of what runs in production:
+`portal/frontend/public/home.html`, `portal/frontend/next.config.ts`,
+`portal/frontend/app/layout.tsx` and `portal/frontend/app/fonts/` (self-hosted fonts, so the
+build never fetches from Google)
+(see `SETTLEMENT-SIMULATOR.md` §10 for the droplet procedure; rebuild `portal-ui` with `--no-deps`).
+
+Rollback: remove `public/home.html` and the `beforeFiles` entry, rebuild `portal-ui`.

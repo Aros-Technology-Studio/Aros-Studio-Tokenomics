@@ -15,12 +15,18 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(__dirname),
   // Home / tunnel: browser calls same origin /v1/* → edge BFF
   async rewrites() {
-    return [
-      {
-        source: '/v1/:path*',
-        destination: `${edgeUrl}/v1/:path*`,
-      },
-    ];
+    return {
+      // Home page is the owner-approved static landing (public/home.html);
+      // beforeFiles so it wins over app/page.tsx.
+      beforeFiles: [{ source: '/', destination: '/home.html' }],
+      afterFiles: [
+        {
+          source: '/v1/:path*',
+          destination: `${edgeUrl}/v1/:path*`,
+        },
+      ],
+      fallback: [],
+    };
   },
 };
 
