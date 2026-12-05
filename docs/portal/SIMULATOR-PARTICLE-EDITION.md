@@ -12,7 +12,9 @@ Owner direction 2026-12-05: names, scenario content, step order, speed and the p
 
 - the 2026-12-03 retime (`retime.js`): Today automated checks in minutes, With AFC = 11 s of AFC time from the institution's request, institutions' own steps counted separately; clock label "AFC time · from the institution's request";
 - the v5 dark look (`v5skin.css`) on every screen, and the full-screen button (`fsbtn.js`);
-- the v5 playback engine (`v5engine.js`): dark dotted drawings on the Today route, the particle view on the With AFC route (institution → LacMusa core → anchors → NodeChain "AST" → recipient).
+- the v5 playback engine (`v5engine.js`): dark dotted drawings on the Today route, the particle view on the With AFC route (institution → core → anchors → NodeChain "AST" → recipient).
+
+- the core-node label of the With AFC view, as written in the owner's file. Product-owner ruling 2026-12-05: keep it; `.github/scripts/canon-gate.sh` excludes only `v5engine.js` and `settlement-simulator-particles.html` from the firewall for this label.
 
 ## 2. What changes: the topic cards
 
