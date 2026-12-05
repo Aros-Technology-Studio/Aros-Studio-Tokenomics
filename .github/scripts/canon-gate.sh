@@ -27,9 +27,10 @@ EXCLUDES=(
   --exclude-dir=rules
   # Product-owner ruling 2026-12-05: the owner's v5 simulator playback keeps its
   # "LacMusa" node label. Exception covers only these two presentation files
-  # (source and build of the v6 simulator); the firewall stays in force elsewhere.
+  # (source and builds of the v6 simulator, incl. the gradient variant); the firewall stays in force elsewhere.
   --exclude=v5engine.js
   --exclude=settlement-simulator-particles.html
+  --exclude=settlement-simulator-gradient.html
 )
 
 # Case-sensitive: "ALB" matches only the literal epoch acronym, never words like "totalBurned".

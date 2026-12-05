@@ -1,6 +1,6 @@
 # Settlement Simulator — fan edition (v6)
 
-**Status:** Spec v0.4 — topic-card screen only. Draft for owner review.
+**Status:** Spec v0.5 — topic-card screen only. Draft for owner review.
 **Date:** 2026-12-05 (v0.1 2026-12-04 and v0.2 2026-12-05 changed more than the owner asked and are withdrawn)
 **Parent spec:** `docs/portal/SETTLEMENT-SIMULATOR.md` (scenarios, steps, timings, metrics, results, notes).
 **Source:** `docs/portal/simulator-source/v6/`. The owner's v5 file (the 15 November simulator `v6/base-2026-11-15.html` plus the owner's v5 visual layer) is rebuilt exactly; only the topic-card screen is new.
@@ -14,7 +14,7 @@ Owner direction 2026-12-05: names, scenario content, step order, speed and the p
 - the v5 dark look (`v5skin.css`) on every screen, and the full-screen button (`fsbtn.js`);
 - the v5 playback engine (`v5engine.js`): dark dotted drawings on the Today route, the particle view on the With AFC route (institution → core → anchors → NodeChain "AST" → recipient).
 
-- the core-node label of the With AFC view, as written in the owner's file. Product-owner ruling 2026-12-05: keep it; `.github/scripts/canon-gate.sh` excludes only `v5engine.js` and `settlement-simulator-particles.html` from the firewall for this label.
+- the core-node label of the With AFC view, as written in the owner's file. Product-owner ruling 2026-12-05: keep it; `.github/scripts/canon-gate.sh` excludes only `v5engine.js` and the built simulator files (`settlement-simulator-particles.html`, `settlement-simulator-gradient.html`) from the firewall for this label.
 
 ## 2. What changes: the topic cards
 
@@ -24,6 +24,14 @@ Owner direction 2026-12-05: names, scenario content, step order, speed and the p
 | Turning | — | Mouse wheel or trackpad scroll (vertical or horizontal), finger swipe or mouse drag with snap and momentum, arrow keys. **No arrow buttons** |
 | Opening | Tap a card | A tap on a side card brings it to the front; a tap on the front card opens the topic |
 | Counter | — | `03 / 13` under the fan, with the hint "Scroll or swipe to turn the cards. Tap the front card to open it." |
+
+## 2a. Participant icons and the With AFC view (owner direction 2026-12-05, v0.5)
+
+The owner found the dot pictograms unreadable and the With AFC view too busy. Amends §1 for these points only; steps, captions, timing and the particle core stay as they are.
+
+- **Icons everywhere.** Every node in every scenario (Today and With AFC) shows a crisp line icon chosen from its label: bank, public institution, anchor, wallet, person, group of people, company, shop, card rails, exchange, blockchain network, verifier/audit (shield), cash agent, custody vault, document, donor funds. NodeChain shows "AST" in solid gold type.
+- **With AFC.** The sender, both anchors, NodeChain and the recipient are crisp icons in rings. Removed: the flickering background points, the gold particle stream, the expanding flash around the core, and the screen-wide scatter at the start (the core now grows out of its centre). Kept: the particle core (its label as in the owner's file), its agent hierarchy and the moving head that shows where the action goes.
+- **Lines follow the action.** No connection is drawn before its action. While a step runs, the moving head draws its line from sender to receiver; the line then stays. A participant lights up when the head reaches it.
 
 ## 3. Access and motion
 
