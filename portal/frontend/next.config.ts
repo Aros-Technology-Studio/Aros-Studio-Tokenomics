@@ -16,9 +16,15 @@ const nextConfig: NextConfig = {
   // Home / tunnel: browser calls same origin /v1/* → edge BFF
   async rewrites() {
     return {
-      // Home page is the owner-approved static landing (public/home.html);
-      // beforeFiles so it wins over app/page.tsx.
-      beforeFiles: [{ source: '/', destination: '/home.html' }],
+      // Home and Resources are owner-approved static pages (public/home.html,
+      // public/resources.html); beforeFiles so they win over the app routes.
+      // Resources is the Blog: index and articles are generated static pages.
+      beforeFiles: [
+        { source: '/', destination: '/home.html' },
+        { source: '/resources', destination: '/resources.html' },
+        { source: '/resources/blog', destination: '/resources.html' },
+        { source: '/resources/blog/:slug', destination: '/blog-pages/:slug.html' },
+      ],
       afterFiles: [
         {
           source: '/v1/:path*',

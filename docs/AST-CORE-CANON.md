@@ -407,6 +407,14 @@ below do not alter any invariant, formula, or hard prohibition above.
   no change to admission, PoT, attestation, idempotency, OCR, auth,
   invariants, formulas or prohibitions.
 
+- **2026-12-05** — `portal/frontend` Resources page: `/resources` is served
+  as the Blog, a static page in the new portal style (`public/resources.html`,
+  articles in `public/blog-pages/`) through `beforeFiles` rewrites in
+  `next.config.ts` (`docs/portal/HOME-LANDING.md`). It reuses the existing
+  blog copy; the documentation cards, key terms and FAQ are no longer shown
+  on it. Presentation only: no change to admission, PoT, attestation,
+  idempotency, OCR, auth, invariants, formulas or prohibitions.
+
 ---
 
 **End of canon.**

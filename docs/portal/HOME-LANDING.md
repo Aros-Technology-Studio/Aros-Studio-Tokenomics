@@ -37,3 +37,16 @@ build never fetches from Google)
 (see `SETTLEMENT-SIMULATOR.md` §10 for the droplet procedure; rebuild `portal-ui` with `--no-deps`).
 
 Rollback: remove `public/home.html` and the `beforeFiles` entry, rebuild `portal-ui`.
+
+## Resources = Blog (2026-12-05)
+
+`/resources` (and `/resources/blog`) is a static page in the same style, `portal/frontend/public/resources.html`;
+each article is `public/blog-pages/<slug>.html`, served by `/resources/blog/:slug`. All are generated from
+`content-packs/blog/*.en.md` (front matter: title, date, summary, author, order, tags, optional
+`videos: url | url`) and from `content-packs/blog/videos.json` (`[{"title","summary","url"}]`, YouTube, Vimeo or a
+direct mp4 link). The page shows only the blog and the videos: documentation, white paper, deep dive, system page,
+key terms and FAQ are no longer linked from it (their routes still exist).
+
+Add an article or video: edit the pack, regenerate the pages, copy them into `public/`, rebuild `portal-ui`.
+Release files: `public/resources.html`, `public/blog-pages/`, `next.config.ts`. English only.
+Rollback: remove the three rewrites in `next.config.ts` and the generated files.
