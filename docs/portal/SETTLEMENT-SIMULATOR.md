@@ -639,3 +639,11 @@ Georgian uses `sim-i18n.js` from the embed folder.
 Build: `python3 docs/portal/simulator-source/v4/build.py` writes `portal/frontend/public/embed/settlement-simulator.html`.
 
 Canon firewall: by product-owner ruling 2026-12-01, `.github/scripts/canon-gate.sh` exempts this spec, `docs/portal/simulator-source/` and the built embed from the name firewall only; the vocabulary gate still applies.
+
+## 14. Gradient variant — new visual style (2026-12-05, owner request)
+
+The embed `portal/frontend/public/embed/settlement-simulator.html` is replaced by the owner's gradient variant, delivered as one finished file to match the new portal home: black ground, coral-to-periwinkle gradient headings and edges, frosted top bar, pill buttons, blur-in reveals. Topics, scenarios, steps, captions, clocks, counters, playback and texts are those of the v4 build (§13); only the presentation changed. The page title is "Settlement Simulator". Georgian still uses `sim-i18n.js` from the same folder.
+
+The embed is now the source: do **not** re-run `docs/portal/simulator-source/v4/build.py`, which would overwrite it with the v4 look. Release files: `portal/frontend/public/embed/settlement-simulator.html` (and, with the new home, the files listed in `HOME-LANDING.md`); rebuild `portal-ui` with `--no-deps` as in §10.
+
+Rollback: restore the previous embed from git (commit 0f5fb09) and rebuild `portal-ui`.

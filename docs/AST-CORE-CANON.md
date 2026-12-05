@@ -400,6 +400,13 @@ below do not alter any invariant, formula, or hard prohibition above.
   uppercase labels. Presentation only: no change to admission, PoT,
   attestation, idempotency, OCR, auth, invariants, formulas or prohibitions.
 
+- **2026-12-05** — `portal/frontend` Settlement Simulator: the embed
+  (`public/embed/settlement-simulator.html`) takes the owner's gradient
+  visual style to match the new home (`docs/portal/SETTLEMENT-SIMULATOR.md`
+  §14). Presentation only: scenarios, steps, texts and timing are unchanged;
+  no change to admission, PoT, attestation, idempotency, OCR, auth,
+  invariants, formulas or prohibitions.
+
 ---
 
 **End of canon.**
