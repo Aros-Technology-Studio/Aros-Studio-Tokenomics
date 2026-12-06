@@ -1,0 +1,82 @@
+/* ===== Settlement Simulator v5 · visual layer over the 15 November simulator =====
+   Dark window like the chosen screenshot; fan of topic cards; With AFC as the particle system view.
+   Texts, scenarios, inputs and logic of base-2026-11-15.html are unchanged. */
+:root{
+  --bg:#050507; --ink:#ECEEF4; --muted:#8C92A2; --line:rgba(255,255,255,.09); --soft:rgba(255,255,255,.04);
+  --afc:#8FB0FF; --hold:#FF9A6B; --ok:#4FE0B2; --gold:#F5C96A;
+  --font:"Inter","Open Sauce Sans","Helvetica Neue",Arial,sans-serif; color-scheme:dark;
+}
+html,body{background:radial-gradient(1100px 600px at 50% 120%,rgba(60,80,140,.18),transparent 60%),var(--bg);color:var(--ink)}
+html.embed,html.embed body{background:transparent}
+.frame{background:#08080B;color:var(--ink);color-scheme:dark;border:1px solid rgba(255,255,255,.08);border-radius:22px;box-shadow:0 40px 100px -40px rgba(0,0,0,.9)}
+.frame:fullscreen{border-radius:0;max-width:none;width:100vw;height:100vh}
+.frame:fullscreen .frame__body{height:calc(100vh - 54px)}
+.frame__bar{border-bottom:1px solid var(--line)}
+.crumb span::before{color:#4A4F5B}
+.fsbtn{flex:none;margin-left:6px;display:grid;place-items:center;width:32px;height:30px;border-radius:9px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.fsbtn:hover{background:rgba(255,255,255,.06);color:var(--ink)}
+.scr__foot{background:linear-gradient(rgba(8,8,11,0),#08080B 30%)}
+.playbar{background:#08080B;border-top:1px solid var(--line)}
+.btn{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.22);color:var(--ink)}
+.btn:hover{background:rgba(255,255,255,.08)}
+.btn.primary,.btn.continue{background:var(--ink);border-color:var(--ink);color:#08080B}
+.btn.primary:hover{background:#fff}
+select,input{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:var(--ink)}
+select option,select optgroup{background:#111217;color:var(--ink)}
+.chip{background:transparent;border-color:rgba(255,255,255,.16);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#08080B}
+.chip[aria-pressed="true"] span{color:rgba(8,8,11,.6)}
+.grouplabel{display:none}
+.intro__lede{color:#C5C9D3}
+.setupcard{background:rgba(255,255,255,.035);border-color:var(--line)}
+.route{background:linear-gradient(160deg,#15161C,#0A0A0E);border-color:rgba(255,255,255,.09);color:var(--ink)}
+.route:hover,.route:focus-visible{border-color:rgba(143,176,255,.55)}
+.route__art{filter:invert(1) hue-rotate(180deg) brightness(1.1)}
+.legendpop{background:rgba(16,17,22,.96);border-color:var(--line)}
+.legendpop svg{filter:invert(1) hue-rotate(180deg)}
+.ov{background:rgba(5,5,7,.45)}
+.ov__card{background:rgba(16,17,22,.86);border-color:rgba(255,255,255,.1)}
+.ov th,.ov td{border-bottom-color:rgba(255,255,255,.08)}
+.ov__actions{background:linear-gradient(rgba(16,17,22,0),rgba(16,17,22,.96) 34%)}
+.ov__close:hover{background:rgba(255,255,255,.06)}
+.note a{color:var(--ink)}
+.rail .bar{background:rgba(255,255,255,.1)}
+.rail .bar i{background:var(--hold)}
+
+/* ---- fan of topic cards ---- */
+.v5fan{position:relative;margin:0 -30px}
+.cards{display:flex;gap:0;overflow-x:auto;overflow-y:visible;scroll-snap-type:x mandatory;scrollbar-width:none;
+  padding:34px calc(50% - 115px) 70px;align-items:flex-start;grid-template-columns:none}
+.cards::-webkit-scrollbar{display:none}
+.card{flex:0 0 230px;aspect-ratio:auto;height:300px;min-height:0;margin-right:-88px;scroll-snap-align:center;padding:20px 20px 18px;
+  background:linear-gradient(160deg,#1C1D25 0%,#0E0E13 60%,#08080B 100%);border:1px solid rgba(255,255,255,.1);border-radius:20px;color:var(--ink);
+  transform-origin:50% 140%;transform:translateY(var(--lift,0)) rotate(var(--rot,0)) scale(var(--sc,1));
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .2s ease,box-shadow .2s ease;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 24px 50px -24px rgba(0,0,0,.9)}
+.card:last-child{margin-right:0}
+.card:hover,.card:focus-visible{transform:translateY(calc(var(--lift,0) - 8px)) rotate(var(--rot,0)) scale(var(--sc,1));border-color:rgba(143,176,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 30px 60px -24px rgba(0,0,0,.95)}
+.card.is-centre{border-color:rgba(255,255,255,.22)}
+.card__no{color:var(--muted)}
+.card__nm{font-size:21px;line-height:1.12}
+.card__sb{font-size:13.5px}
+.card__motif{filter:invert(.75)}
+.v5fan__arrow{position:absolute;top:50%;transform:translateY(-70%);z-index:200;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.16);
+  background:rgba(8,8,11,.8);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.v5fan__arrow:hover{border-color:rgba(255,255,255,.4)}
+.v5fan__arrow--prev{left:18px}.v5fan__arrow--next{right:18px}
+
+/* ---- play: black stage; Today keeps its drawing in light lines, With AFC is the particle view ---- */
+.stage-scroll{background:radial-gradient(120% 90% at 50% 40%,#0E0F15 0%,#030304 75%);border-radius:18px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.stage rect[fill="#FFFFFF"],.stage circle[fill="#FFFFFF"],.stage path[fill="#FFFFFF"],.stage ellipse[fill="#FFFFFF"],.stage polygon[fill="#FFFFFF"],.stage rect[fill="#F6F8FA"],.stage circle[fill="#F6F8FA"],.stage path[fill="#F6F8FA"],.stage ellipse[fill="#F6F8FA"],.stage polygon[fill="#F6F8FA"],.stage rect[fill="#EEF1F5"],.stage circle[fill="#EEF1F5"],.stage path[fill="#EEF1F5"],.stage ellipse[fill="#EEF1F5"],.stage polygon[fill="#EEF1F5"],.stage rect[fill="#FBFBFC"],.stage circle[fill="#FBFBFC"],.stage path[fill="#FBFBFC"],.stage ellipse[fill="#FBFBFC"],.stage polygon[fill="#FBFBFC"],.stage rect[fill="#F5FBF8"],.stage circle[fill="#F5FBF8"],.stage path[fill="#F5FBF8"],.stage ellipse[fill="#F5FBF8"],.stage polygon[fill="#F5FBF8"],.stage rect[fill="#F1F3F6"],.stage circle[fill="#F1F3F6"],.stage path[fill="#F1F3F6"],.stage ellipse[fill="#F1F3F6"],.stage polygon[fill="#F1F3F6"],.stage rect[fill="#DADFE6"],.stage circle[fill="#DADFE6"],.stage path[fill="#DADFE6"],.stage ellipse[fill="#DADFE6"],.stage polygon[fill="#DADFE6"],.stage rect[fill="#E6F3FC"],.stage circle[fill="#E6F3FC"],.stage path[fill="#E6F3FC"],.stage ellipse[fill="#E6F3FC"],.stage polygon[fill="#E6F3FC"]{fill:#121319}
+.stage text{fill-opacity:.95}
+canvas.v5afc{position:absolute;inset:0;width:100%;height:100%;display:block}
+.v5via{position:absolute;left:16px;top:14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-size:12px;letter-spacing:.04em;color:var(--muted);max-width:60%;pointer-events:none}
+.v5via b{color:var(--ink);font-weight:600}.v5via .afc{color:var(--afc);font-weight:600}.v5via i{font-style:normal;opacity:.6}
+.v5via small{flex-basis:100%;font-size:11.5px;letter-spacing:0;opacity:.85}
+@media (max-width:760px){
+  .card{flex-basis:190px;height:250px;margin-right:-70px}
+  .cards{padding-inline:calc(50% - 95px)}
+  .v5fan{margin:0 -16px}
+  canvas.v5afc{position:relative;height:420px}
+  .stage-scroll:has(canvas.v5afc) .stage{display:none}
+}

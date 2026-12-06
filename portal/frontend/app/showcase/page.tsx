@@ -11,5 +11,5 @@ export const metadata: Metadata = {
 
 /** Copy lives in content-packs/showcase-home.en.md — edit the pack, not this file. */
 export default async function ShowcaseHomePage() {
-  return <PackPage pack={loadContentPack('showcase-home', await getLocale())} />;
+  return <PackPage lens="NodeChain" pack={loadContentPack('showcase-home', await getLocale())} />;
 }

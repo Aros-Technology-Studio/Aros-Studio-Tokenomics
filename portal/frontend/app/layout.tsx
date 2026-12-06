@@ -1,40 +1,62 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-// Fonts are self-hosted (app/fonts) so the production build never fetches from Google.
-import localFont from 'next/font/local';
+import { Sora, IBM_Plex_Mono, Inter, Noto_Sans_Georgian, Instrument_Sans, DM_Mono, Hanken_Grotesk, Fragment_Mono, Doto } from 'next/font/google';
 import '../styles/globals.css';
 import '../styles/theme.css';
 import '../styles/starks.css';
+import '../styles/kerrfield.css';
+import '../styles/mh-kit.css';
+import '../styles/horizon.css';
+import '../styles/sluice.css';
+import '../styles/landing.css';
 import { AppHeader } from '../components/layout/app-header';
 import { AppFooter } from '../components/layout/app-footer';
 import { Providers } from '../components/providers';
+import { getLook } from '../lib/look';
 
-const sora = localFont({
-  src: './fonts/sora-latin.woff2',
-  weight: '300 800',
+const sora = Sora({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700', '800'],
   display: 'swap',
   variable: '--font-sora',
 });
 
-const inter = localFont({
-  src: './fonts/inter-latin.woff2',
-  weight: '100 900',
+const inter = Inter({
+  subsets: ['latin'],
   display: 'swap',
   variable: '--font-inter',
 });
 
-const georgian = localFont({
-  src: './fonts/noto-georgian.woff2',
-  weight: '400 600',
+const georgian = Noto_Sans_Georgian({
+  subsets: ['georgian'],
+  weight: ['400', '500', '600'],
   display: 'swap',
   variable: '--font-georgian',
 });
 
-const ibmMono = localFont({
-  src: [
-    { path: './fonts/plexmono-400-latin.woff2', weight: '400', style: 'normal' },
-    { path: './fonts/plexmono-500-latin.woff2', weight: '500', style: 'normal' },
-  ],
+// Kerrfield template type: Instrument Sans (display/body) and DM Mono (labels).
+const instrument = Instrument_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  display: 'swap',
+  variable: '--font-instrument',
+});
+
+const dmMono = DM_Mono({
+  subsets: ['latin'],
+  weight: ['300', '400', '500'],
+  display: 'swap',
+  variable: '--font-dm-mono',
+});
+
+// Sluice template type (second look): Hanken Grotesk, Fragment Mono, Doto pixel labels.
+const hanken = Hanken_Grotesk({ subsets: ['latin'], weight: ['400', '500', '600'], display: 'swap', variable: '--font-hanken' });
+const fragment = Fragment_Mono({ subsets: ['latin'], weight: ['400'], display: 'swap', variable: '--font-fragment' });
+const doto = Doto({ subsets: ['latin'], weight: ['500', '700'], display: 'swap', variable: '--font-doto' });
+
+const ibmMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
   display: 'swap',
   variable: '--font-mono-ibm',
 });
@@ -55,9 +77,10 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const look = await getLook();
   return (
-    <html lang="en" className={`${sora.variable} ${ibmMono.variable} ${inter.variable} ${georgian.variable}`} suppressHydrationWarning>
+    <html lang="en" data-look={look} className={`${sora.variable} ${ibmMono.variable} ${inter.variable} ${georgian.variable} ${instrument.variable} ${dmMono.variable} ${hanken.variable} ${fragment.variable} ${doto.variable}`} suppressHydrationWarning>
       <body>
         <Providers>
           <div className="shell">
