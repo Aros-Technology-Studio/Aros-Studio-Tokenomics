@@ -9,6 +9,8 @@ const edgeUrl = (
 ).replace(/\/$/, '');
 
 const nextConfig: NextConfig = {
+  // no floating Next.js badge in development screenshots/previews
+  devIndicators: false,
   reactStrictMode: true,
   poweredByHeader: false,
   output: 'standalone',

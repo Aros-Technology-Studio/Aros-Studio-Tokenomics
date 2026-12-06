@@ -425,6 +425,23 @@ below do not alter any invariant, formula, or hard prohibition above.
   only: no change to admission, PoT, attestation, idempotency, OCR, auth,
   invariants, formulas or prohibitions.
 
+- **2026-12-06** — `portal/frontend` sign-in page and portal theme
+  (`app/(auth)/login/page.tsx`, `lib/i18n/messages.ts`, `styles/design.css`,
+  `app/layout.tsx`): the sign-in page becomes a plain Login + Password form
+  (masked password, no prefilled values, no stack health banners, no
+  institution list), and the whole Next.js portal is pinned to the dark AST
+  design theme. Specified in `docs/portal/PORTAL-LOGIN-AND-THEME.md`.
+  Presentation only: the request to `POST /v1/auth/login` and the session
+  handling are unchanged. No change to admission, PoT, attestation,
+  idempotency, OCR, auth behaviour, invariants, formulas or prohibitions.
+
+- **2026-12-06** — `portal/` rebuild specified: the NodeChain journal becomes
+  a separate, always-public, read-only surface and the institutional cabinet
+  is rebuilt for asset tokenization (`docs/portal/NODECHAIN-PUBLIC-JOURNAL.md`,
+  `docs/portal/PORTAL-TOKENIZATION.md`). Edge only: no change to admission,
+  PoT, attestation, idempotency, OCR, invariants, formulas or prohibitions;
+  the portal still never mints and NodeChain remains the sole source of truth.
+
 ---
 
 **End of canon.**

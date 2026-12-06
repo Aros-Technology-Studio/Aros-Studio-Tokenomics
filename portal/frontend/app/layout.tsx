@@ -5,6 +5,7 @@ import localFont from 'next/font/local';
 import '../styles/globals.css';
 import '../styles/theme.css';
 import '../styles/starks.css';
+import '../styles/design.css';
 import { AppHeader } from '../components/layout/app-header';
 import { AppFooter } from '../components/layout/app-footer';
 import { Providers } from '../components/providers';

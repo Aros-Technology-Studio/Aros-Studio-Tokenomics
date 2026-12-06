@@ -3,18 +3,17 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { LangSwitch } from './lang-switch';
 
 /**
  * Single shared navigation — transparent, fixed to the top of every page.
- * Matches the AST site map: TECHNOlogic · Institutions · Investment · Resources · Contact.
+ * Identical to the home page header: logo left, TECHNOlogic · Investment · Company · Resources · Contact centred, language + portal entry right.
  * Turns solid-glass on scroll for legibility over the iridescent backdrop.
  */
 
 const NAV_ITEMS: { label: string; href: string }[] = [
   { label: 'TECHNOlogic', href: '/technologic' },
-  { label: 'Institutions', href: '/institutions' },
   { label: 'Investment', href: '/investment' },
+  { label: 'Company', href: '/company' },
   { label: 'Resources', href: '/resources' },
   { label: 'Contact', href: '/contact' },
 ];
@@ -29,7 +28,6 @@ const CABINET_PREFIXES = [
   '/setting',
   '/tokenization',
   '/assets',
-  '/nodechain',
 ];
 
 export function AppHeader() {
@@ -52,21 +50,33 @@ export function AppHeader() {
     setOpen(false);
   }, [pathname]);
 
+  // NodeChain is its own public surface: own header, no portal navigation.
+  if (pathname === '/nodechain' || pathname.startsWith('/nodechain/')) {
+    return (
+      <header className="site-nav site-nav--nc">
+        <Link href="/nodechain" className="site-nav__brand" aria-label="NodeChain — public journal">
+          <img src="/brand/nodechain-wordmark-white.png" alt="NodeChain" width={160} height={40} />
+        </Link>
+        <nav className="site-nav__links site-nav__links--nc" aria-label="NodeChain">
+          <Link href="/nodechain">Journal</Link>
+          <Link href="/">Aros Studio Tokenomics</Link>
+        </nav>
+        <div className="site-nav__actions">
+          <Link href="/login" className="site-nav__enter">Institution portal</Link>
+        </div>
+      </header>
+    );
+  }
+
   return (
     <header
       className={`site-nav${solid ? ' solid' : ''}`}
       data-open={open ? 'true' : 'false'}
       data-cabinet={inCabinet ? 'true' : 'false'}
     >
-      <button
-        type="button"
-        className="site-nav__burger"
-        aria-label="Toggle menu"
-        aria-expanded={open}
-        onClick={() => setOpen((v) => !v)}
-      >
-        {open ? '✕' : '☰'}
-      </button>
+      <Link href="/" className="site-nav__brand" aria-label="Aros Studio Tokenomics — home">
+        <img src="/brand/aros-infinity-white.png" alt="Aros Studio" width={128} height={80} />
+      </Link>
 
       <nav className="site-nav__links" aria-label="Main">
         {NAV_ITEMS.map((item) => {
@@ -77,20 +87,24 @@ export function AppHeader() {
             </Link>
           );
         })}
-        <LangSwitch />
       </nav>
 
-      {/* reserved, empty on purpose — room for a future action (e.g. Sign up)
-          between the nav links and the brand mark */}
-      <span className="site-nav__slot" aria-hidden="true" />
-
-      <Link href="/" className="site-nav__brand" aria-label="Aros Studio Tokenomics — home">
-        <img src="/brand/aros-infinity-white.png" alt="Aros Studio" width={128} height={80} />
-      </Link>
-
-      {/* mirrors the reserved slot before the mark, so it sits centered
-          between two equal gaps */}
-      <span className="site-nav__slot" aria-hidden="true" />
+      <div className="site-nav__actions">
+        {!inCabinet && pathname !== '/login' && (
+          <Link href="/login" className="site-nav__enter">
+            Enter the portal
+          </Link>
+        )}
+        <button
+          type="button"
+          className="site-nav__burger"
+          aria-label="Toggle menu"
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+        >
+          {open ? '✕' : '☰'}
+        </button>
+      </div>
 
       {/* tap-outside-to-close scrim behind the right-side mobile drawer */}
       <div
