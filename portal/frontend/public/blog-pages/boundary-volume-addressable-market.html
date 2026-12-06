@@ -1,0 +1,415 @@
+<!doctype html>
+<!-- Portal Blog page in the new portal style. Generated from content-packs/blog; presentation only. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Volume at the boundary between systems: a quantitative estimate of AFC&#x27;s addressable market · Aros Studio Tokenomics</title><meta name="description" content="The total daily volume of institutional flows at the boundary between systems is estimated at $2.7–3.5 trillion a day.">
+<link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&family=Noto+Sans+Georgian:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{
+  --bg:#000; --ink:#F4F4F6; --muted:#A3A3AD; --dim:#6B6B75; --line:rgba(255,255,255,.08); --tile:#0B0B0D;
+  --g1:#FFC3B5; --g2:#F39BB8; --g3:#C79BF2; --g4:#8F98FF;
+  --grad:linear-gradient(100deg,var(--g1) 0%,var(--g2) 30%,var(--g3) 62%,var(--g4) 100%);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.08em 0 .16em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.tight{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.035em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px 44px;
+  background:linear-gradient(#000 0%,rgba(0,0,0,.6) 60%,transparent)}
+.nav img{height:34px;display:block}
+.nav__links{display:flex;gap:26px;font-size:14.5px;color:#D6D6DC}
+.nav__links a{transition:color .2s;text-underline-offset:4px}.nav__links a:hover{color:#fff}
+.nav__links a[aria-current]{color:#fff;text-decoration:underline}
+.pill{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 18px;border-radius:999px;background:#fff;color:#000;font-size:15px;font-weight:500;border:0;cursor:pointer;font-family:inherit;
+  transition:transform .3s var(--ease),box-shadow .3s}
+.pill:hover{transform:translateY(-1px);box-shadow:0 8px 30px -8px rgba(199,155,242,.7)}
+.pill--ghost{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid rgba(255,255,255,.16)}
+
+.eye{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.h2c{font-size:clamp(36px,4.4vw,60px);font-weight:700;line-height:1.08}
+.lead{font-size:17px;line-height:1.55;color:#C8C8D0}
+.lead strong{color:#fff;font-weight:600}
+.reveal{opacity:0;transform:translateY(40px);filter:blur(10px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease),filter 1.1s var(--ease)}
+.reveal.in{opacity:1;transform:none;filter:none}
+.d1{transition-delay:.1s!important}.d2{transition-delay:.2s!important}.d3{transition-delay:.3s!important}
+
+/* record-block faces (same as the home page) */
+.face{position:relative;border-radius:30px;overflow:hidden;padding:26px 28px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.1),0 50px 100px -30px rgba(0,0,0,.95);
+  display:flex;flex-direction:column;justify-content:space-between}
+.f-dark{background:radial-gradient(120% 120% at 0% 0%,rgba(70,66,84,.92) 0%,rgba(22,21,27,.96) 45%,#09090B 100%);color:var(--ink)}
+.f-grad{background:linear-gradient(120deg,var(--g1) 0%,var(--g2) 32%,var(--g3) 64%,var(--g4) 100%);color:#16111D}
+.f-blue{background:linear-gradient(150deg,#16162A 0%,#2B2D63 45%,#7C83E8 100%);color:var(--ink)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1}
+.lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
+.ttl{font-size:26px;line-height:1.08;font-weight:600;letter-spacing:-.02em;position:relative;z-index:1}
+.sub{font-size:13px;opacity:.72;margin-top:6px;line-height:1.45;position:relative;z-index:1}
+.lights{display:flex;gap:7px;align-items:center;position:relative;z-index:1}
+.lights i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.18)}
+.lights i.on{background:var(--c);box-shadow:0 0 12px var(--c)}
+.f-grad .lights i{background:rgba(20,16,29,.18)}.f-grad .lights i.on{background:#16111D;box-shadow:none}
+.mk{height:22px}.f-grad .mk{filter:invert(1) brightness(.12)}
+.techno{font-size:46px;font-weight:800;letter-spacing:-.04em;line-height:1;position:relative;z-index:1}
+.techno em{font-style:italic;font-weight:400}
+
+/* gradient-outline card (blog cards on the home page) */
+.glowcard{position:relative;isolation:isolate;border-radius:22px;background:linear-gradient(180deg,#141416,#0D0D0F);border:1px solid rgba(255,255,255,.06);
+  transition:border-color .3s,transform .5s var(--ease)}
+.glowcard::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.08) 0%,rgba(255,255,255,.05) 40%,rgba(243,155,184,.75) 78%,rgba(143,152,255,1) 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.glowcard::after{content:"";position:absolute;left:8%;right:8%;bottom:-1px;height:60%;border-radius:0 0 22px 22px;pointer-events:none;z-index:-1;
+  background:radial-gradient(70% 90% at 50% 100%,rgba(199,155,242,.28),rgba(143,152,255,.1) 55%,transparent 80%)}
+a.glowcard:hover{border-color:rgba(199,155,242,.45);transform:translateY(-4px)}
+
+/* closing band */
+.outro{position:relative;text-align:center;padding:150px 24px 140px;overflow:hidden}
+.outro::after{content:"";position:absolute;left:50%;bottom:-300px;width:1000px;height:560px;margin-left:-500px;border-radius:50%;background:radial-gradient(closest-side,rgba(243,155,184,.32),rgba(143,152,255,.16) 50%,transparent);filter:blur(24px);pointer-events:none}
+.outro h2{font-size:clamp(46px,6vw,88px);font-weight:700;line-height:1.05;position:relative;z-index:1}
+.outro .lead{position:relative;z-index:1;max-width:560px;margin:18px auto 0}
+.outro .ctas{display:flex;gap:10px;justify-content:center;margin-top:28px;position:relative;z-index:1;flex-wrap:wrap}
+
+footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding:48px 44px 30px}
+.foot img{height:44px}
+.foot nav{display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-size:14px;color:#C9C9D0}
+.foot nav a:hover{color:#fff}
+.copy{font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding:18px 0;margin:0 44px}
+.marquee{white-space:nowrap;font-size:clamp(80px,13vw,200px);font-weight:700;letter-spacing:-.04em;color:#161618;line-height:1.05;padding-bottom:10px}
+.marquee div{display:inline-block;animation:mq 30s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (max-width:860px){
+  .nav{padding:14px 18px}.nav__links{display:none}
+  .foot{padding:36px 20px 24px}.copy{margin:0 20px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none;filter:none}}
+
+.hero{padding-top:190px;padding-bottom:10px;text-align:left}
+.hero h1{font-size:clamp(64px,10vw,140px);font-weight:700;line-height:1.02;margin:14px 0 20px}
+.hero .lead{max-width:680px}
+.block{padding-top:60px}
+.cards{margin-top:30px!important}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:10px}
+.pcard{display:flex;flex-direction:column;padding:0;min-height:270px}
+.phead{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;padding:28px 26px 24px;min-height:270px;cursor:pointer;width:100%}
+.phead:focus-visible{outline:2px solid var(--g3);outline-offset:-2px;border-radius:22px}
+.pcard:hover{border-color:rgba(199,155,242,.4)}
+.rtag{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.pcard h3{font-family:"Inter Tight",Inter,sans-serif;font-size:23px;line-height:1.15;font-weight:600;letter-spacing:-.025em;color:#fff}
+.pcard p{font-size:15px;line-height:1.55;color:#B4B4BC}
+.go{margin-top:auto;padding-top:14px;font-size:14.5px;font-weight:500;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.go i{display:inline-block;width:8px;height:8px;margin-left:8px;border-right:2px solid #C79BF2;border-bottom:2px solid #C79BF2;transform:translateY(-3px) rotate(-45deg)}
+/* the card opens into a glass reading panel; the page stays in place behind it */
+.pmodal{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:clamp(10px,3vh,32px) clamp(10px,3vw,32px);visibility:hidden;pointer-events:none}
+.pmodal.show{visibility:visible;pointer-events:auto}
+.pback{position:absolute;inset:0;background:rgba(6,6,10,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .5s}
+.pmodal.show .pback{opacity:1}
+.ppanel{position:relative;width:min(960px,100%);max-height:100%;display:flex;flex-direction:column;border-radius:26px;overflow:hidden;
+ border:1px solid rgba(255,255,255,.17);
+ background:radial-gradient(70% 36% at 10% 0%,rgba(199,155,242,.20),transparent 70%),radial-gradient(60% 40% at 96% 100%,rgba(255,150,100,.12),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.04)),rgba(16,16,22,.66);
+ -webkit-backdrop-filter:blur(30px) saturate(160%);backdrop-filter:blur(30px) saturate(160%);
+ box-shadow:0 60px 140px -40px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.14);transform-origin:0 0;will-change:transform}
+.pbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 14px 24px;border-bottom:1px solid rgba(255,255,255,.1);min-height:30px}
+.ltoggle{display:flex;gap:4px;padding:3px;border-radius:999px;background:rgba(255,255,255,.07)}
+.ltoggle button{all:unset;cursor:pointer;padding:6px 14px;border-radius:999px;font-size:13px;color:#C8C8D0}
+.ltoggle button.on{background:#fff;color:#0B0B0D;font-weight:600}
+.ltoggle button:focus-visible{outline:2px solid var(--g3)}
+.pclosebtn{all:unset;cursor:pointer;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#fff;font-size:20px;line-height:1}
+.pclosebtn:hover{background:rgba(255,255,255,.16)}.pclosebtn:focus-visible{outline:2px solid var(--g3)}
+.pscroll{overflow:auto;overscroll-behavior:contain;padding:34px clamp(22px,5vw,58px) 54px;max-width:none}
+.pscroll>.pc{max-width:780px;margin:0 auto}
+.lang{display:none}.lang.on{display:block}
+[lang="ka"],[lang="ka"] *{font-family:"Noto Sans Georgian",Inter,sans-serif}
+.ptitle{font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(30px,4.4vw,48px);line-height:1.08;font-weight:700;letter-spacing:-.03em;color:#fff;margin:0 0 14px}
+.lang-ka .ptitle{font-size:clamp(26px,3.8vw,40px);line-height:1.2;letter-spacing:0}
+.pmeta{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 20px}
+.psum{font-size:19px;line-height:1.55;color:#C8C8D0;margin:0 0 30px}
+.prose table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.5;margin:1.2em 0 1.6em;display:block;overflow-x:auto}
+.prose th,.prose td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.1)}
+.prose th{color:#fff;font-weight:600;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+.prose img{display:block;width:100%;height:auto;border-radius:16px;margin:1.2em 0}
+.lang-ka .prose{font-size:16.5px;line-height:1.8}.lang-ka .prose h2{font-size:25px;line-height:1.3;letter-spacing:0}.lang-ka .prose h3{font-size:19px;line-height:1.35}
+body.pm-open{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.pback{transition:none}}
+.vgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:30px}
+.vgrid.one{grid-template-columns:1fr}
+.vid{margin:0}
+.vid__frame{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#0B0B0D;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 40px 80px -30px rgba(0,0,0,.9)}
+.vid__frame iframe,.vid__frame video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.vid figcaption{margin-top:12px;font-size:15px;color:#C8C8D0;line-height:1.45}
+.vid figcaption b{display:block;color:#fff;font-weight:600;font-size:17px;margin-bottom:2px}
+.art{max-width:760px;padding-top:170px}
+.art .back{font-size:14px;color:var(--muted)}.art .back:hover{color:#fff}
+.art h1{font-size:clamp(36px,5.4vw,64px);font-weight:700;line-height:1.06;margin:16px 0 18px;color:#fff}
+.art .meta{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.art .sum{font-size:19px;line-height:1.55;color:#C8C8D0;margin:18px 0 34px}
+.prose{font-size:17.5px;line-height:1.72;color:#D2D2D9}
+.prose p{margin:0 0 1.15em}.prose strong{color:#fff;font-weight:600}.prose a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.prose h2{font-family:"Inter Tight",Inter,sans-serif;font-size:28px;line-height:1.15;letter-spacing:-.025em;font-weight:600;color:#fff;margin:1.7em 0 .5em}
+.prose h3{font-size:21px;font-weight:600;color:#fff;margin:1.5em 0 .4em}
+.prose ul,.prose ol{margin:0 0 1.15em 1.3em}.prose li{margin:.3em 0}
+.prose blockquote{margin:1.4em 0;padding:4px 0 4px 20px;border-left:2px solid var(--g3);color:#fff;font-size:1.06em}
+.prose code{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px;font-size:.92em}
+.prose img{max-width:100%;border-radius:16px}
+.art .vid{margin:2em 0}
+.endnav{display:flex;flex-wrap:wrap;gap:10px;margin-top:44px;padding-top:26px;border-top:1px solid var(--line)}
+@media (max-width:900px){.cards{grid-template-columns:1fr 1fr}.vgrid{grid-template-columns:1fr}}
+@media (max-width:620px){.cards{grid-template-columns:1fr}.hero{padding-top:130px}.art{padding-top:120px}.block{padding-top:44px}}
+</style></head><body>
+<header class="nav">
+  <a href="/" aria-label="Aros Studio Tokenomics — home"><img src="/brand/aros-infinity-white.png" alt="Aros Studio"></a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="/technologic">TECHNOlogic</a><a href="/investment">Investment</a><a href="/company">Company</a><a href="/resources" aria-current="page">Resources</a><a href="/contact">Contact</a>
+  </nav>
+  <a class="pill" href="/login">Enter the portal</a>
+</header>
+
+<main><article class="wrap art"><a class="back reveal" href="/resources/blog">← Blog</a><div style="margin:18px 0 8px"><div class="ltoggle" role="group" aria-label="Language"><button type="button" data-lang="en" class="on">English</button><button type="button" data-lang="ka">ქართული</button></div></div>
+<div class="artbody"><div class="lang lang-en on"><h2 class="ptitle">Volume at the boundary between systems: a quantitative estimate of AFC&#x27;s addressable market</h2><div class="pmeta">6 December 2026 · Ketevan Arevadze</div><div class="prose"><p>The total daily volume of institutional flows at the boundary between systems — transactions that have no automated atomic settlement path and require manual correspondent or bilateral settlement — is estimated at $2.7–3.5 trillion a day. The core of this figure is confirmed: $2.2 trillion a day of FX settlement without risk reduction (BIS, April 2022) plus at least $500 billion a day of same-day FX outside CLS (CLS, 2025). For the "new" platforms (Kinexys, Broadridge DLR, Citi Token Services, Partior, BUIDL, OUSG, HSBC Orion, EnsembleTX), the volume at the boundary is still small in absolute terms. Structurally, though, practically 100% of their external transactions go through manual correspondent banking. The operators themselves acknowledge this, as they are rapidly building interoperability frameworks (DBS–Kinexys, Ondo–Kinexys–Mastercard–Ripple, Broadridge–Fnality, Broadridge–HQLAX).</p>
+<p>The main conclusion: AFC's real TAM is not the volume of these platforms but the gap between them. Each platform is an "island" of atomic settlement within its own perimeter. Everything that leaves it returns to the world of frozen nostro accounts and fragmentation, whose cost reaches $0.6–5.7 trillion of global GDP (WEF/Oliver Wyman, Jan. 2025).</p>
+<h2>Key findings</h2>
+<h3>Macro level: the size of the "boundary" (verified)</h3>
+<p><strong>$2.2 trillion a day — FX turnover without settlement risk reduction.</strong> BIS (Glowka &amp; Nilsson, "FX settlement risk: an unsettled issue", Quarterly Review, Dec. 2022): "almost a third of deliverable FX turnover, or $2.2 trillion, was still at risk on any given day in April 2022, up from $1.9 trillion in April 2019". Breakdown: of the $2.2 trillion, about $1.6 trillion goes through other non-PvP mechanisms, and $550 billion is "on-us" with no protection. This is the most direct and authoritative indicator of the "boundary".</p>
+<p><strong>At least $500 billion a day — same-day FX outside CLS, without PvP protection.</strong> CLS (ShapingFX "Reimagining same-day FX", 2025), direct quote: "Most of the same-day FX settlement market, estimated to be at least USD500 billion, settles bilaterally and without PvP protection outside of CLSSettlement".</p>
+<p><strong>$27 trillion frozen globally in nostro/vostro accounts</strong> — Circle's estimate (analysis, 19 March 2025): "That $27 trillion in nostro and vostro accounts? It's essentially working capital held hostage to keep the pipes flowing". Important: estimates differ sharply. Other sources put the aggregate for the whole system at $400 billion to $1+ trillion, of which $15–25 billion sits at JPMorgan (FintechProf). The $27 trillion is most likely an upper, marketing-level bound and not a consensus.</p>
+<p><strong>$146 trillion a year — wholesale cross-border payments.</strong> Convera (on FXC Intelligence data, 2025): "The wholesale market, which consists of high-value transactions between commercial banks typically related to FX trading and related activities, amounted to an impressive $146 trillion in 2023".</p>
+<p><strong>$0.6–5.7 trillion — the cost of fragmentation of the global financial system.</strong> WEF + Oliver Wyman ("Navigating Global Financial System Fragmentation", Jan. 2025): "policy-driven fragmentation could cost the global economy $0.6 trillion to as much as $5.7 trillion in an extreme scenario — up to roughly 5% of current global GDP".</p>
+<p><strong>The cost of manual handling:</strong> Swift (press release, 17 Apr. 2025): "Financial institutions spend more than USD 1.6 billion each year on labour-intensive processes to investigate payments that get held up… with some of the largest global banks incurring more than USD 20 million annually in fees and penalties" (a new solution could save more than $600 million a year and cut time by about 80%). LexisNexis Risk Solutions: 14% of cross-border payments fail to complete and generate fees (on average $12 per rejected or corrected payment). PYMNTS: failed cross-border payments cost US merchants about $3.8 billion (2024).</p>
+<h3>Summary table by system</h3>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>System volume (confirmed)</th>
+<th>Volume at the "boundary" (manual / non-automated)</th>
+<th>Data status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JPMorgan Kinexys</td>
+<td>&gt;$5 billion/day ADV; &gt;$3 trillion cumulative</td>
+<td>Not disclosed; about 100% of payments outside JPM's perimeter → manual correspondent banking</td>
+<td>Gap / extrapolation</td>
+</tr>
+<tr>
+<td>CLS Group</td>
+<td>$7.9 trillion/day PvP (H1 2025)</td>
+<td>At least $500 billion/day same-day outside CLS; $2.2 trillion/day FX without risk reduction (market share)</td>
+<td>Confirmed (CLS, BIS)</td>
+</tr>
+<tr>
+<td>Broadridge DLR</td>
+<td>$368 billion/day ADV (Apr. 2026)</td>
+<td>Cash leg of repo outside DLR; volume not disclosed</td>
+<td>Data gap</td>
+</tr>
+<tr>
+<td>Citi Token Services</td>
+<td>"Billions" cumulative since 2024; network of up to 1,500 FIs / 250+ banks</td>
+<td>Cross-bank payments: the receiving bank decides itself whether to credit, manually</td>
+<td>Data gap</td>
+</tr>
+<tr>
+<td>HSBC Orion</td>
+<td>&gt;$3.5 billion of digital bonds (cumulative)</td>
+<td>Cash leg outside HSBC without atomic settlement DvP</td>
+<td>Data gap</td>
+</tr>
+<tr>
+<td>Ondo OUSG</td>
+<td>~$770 million TVL (Apr. 2026)</td>
+<td>Redemption through 4 separate parties by hand (pilot of 6 May 2026); daily volume not disclosed</td>
+<td>Data gap</td>
+</tr>
+<tr>
+<td>BlackRock BUIDL</td>
+<td>~$2.3–2.9 billion AUM; 9 blockchains</td>
+<td>Cross-network transfers (Wormhole) + fiat redemption (Circle); volume not disclosed</td>
+<td>Partial / gap</td>
+</tr>
+<tr>
+<td>Partior</td>
+<td>&gt;$1 billion cumulative (Nov. 2024)</td>
+<td>Payments in currencies outside USD/EUR/SGD → correspondent banking</td>
+<td>Gap (no update)</td>
+</tr>
+<tr>
+<td>HKMA EnsembleTX</td>
+<td>7 banks; first transaction HK$3.8 million (Nov. 2025)</td>
+<td>Interbank HKD via RTGS; cross-border — manual</td>
+<td>Data gap</td>
+</tr>
+<tr>
+<td>DLR + HQLAX</td>
+<td>Broadridge investment Apr. 2026</td>
+<td>Collateral movement DLR↔HQLAX — volume not disclosed</td>
+<td>Data gap</td>
+</tr>
+</tbody>
+</table>
+<h2>Details</h2>
+<h3>1. JPMorgan Kinexys</h3>
+<p>ADV above $5 billion a day (some sources say above $7 billion a day), cumulative volume above $3 trillion; the target is to double to more than $10 billion a day (J.P. Morgan materials, 2026; American Banker). For scale: J.P. Morgan Payments as a whole processes $10 trillion a day. Structural fact: Kinexys works only between clients who hold deposits at JPMorgan; for a client of a non-JPMorgan bank, the payment goes through traditional correspondent banking. This is what gave rise to the DBS–Kinexys framework (11 Nov. 2025), whose aim is to "reduce fragmentation", because "existing single-bank solutions for tokenized deposits work only between clients of one institution" (Ledger Insights) — a direct acknowledgement of the "boundary". The exact share of Kinexys flow that goes through external correspondent banking has not been disclosed publicly (a gap). A reasonable extrapolation is a significant share, given Kinexys's "hundreds" of clients against thousands of banks worldwide.</p>
+<h3>2. CLS Group</h3>
+<p>CLSSettlement settled an average of $7.9 trillion a day in PvP mode in 18 currencies in H1 2025 (CLS, Eurofi magazine, Sept. 2025: "In the first half of 2025, CLS settled an average daily value of USD7.9 trillion… capturing 90% of the CLSSettlement addressable market", +12% y/y); the one-day record is $19.1 trillion — 20 June 2024. The "boundary" shows in two places:</p>
+<ul>
+<li>Same-day FX outside CLS: at least $500 billion a day, bilaterally, without PvP (CLS, 2025).</li>
+<li>FX without any risk reduction: $2.2 trillion a day (BIS 2022) — currencies that CLS does not cover (growing EM currencies, whose share rose from $0.2 trillion in 2010 to $0.7 trillion in 2022), plus "on-us without protection".</li>
+</ul>
+<p>CLSNet (bilateral netting for 120+ currencies): ADV about $148 billion, record $593 billion — itself a "workaround" layer for flows that cannot fit into PvP.</p>
+<p>Outside CLS, the dollar value is full principal (Herstatt) risk; inside CLS it is eliminated by PvP. EFAMA estimated that the move to T+1 in the US would push about $50–70 billion a day out of CLS (The TRADE, 2024).</p>
+<h3>3. Broadridge DLR</h3>
+<p>ADV $368 billion a day (April 2026; +268% y/y), monthly volume about $8 trillion (Broadridge, 4 May 2026). Repos open and close every 24–48 hours. The "boundary" is the cash leg of the repo when it connects to a system outside DLR. The DLR + Fnality demonstration (9 April 2025) addressed exactly this: real-time DvP for intraday repo, using a digital representation of funds in accounts at central banks as the settlement rail — a link between DLR and settlement money that did not exist before. Broadridge's investment in HQLAX (21 April 2026) and the migration to the Canton Network aim at collateral mobility between DLR and HQLAX. The specific daily volume of collateral that requires cross-system manual orchestration has not been disclosed (a gap).</p>
+<h3>4. Citi Token Services</h3>
+<p>Launched in 2024; cumulatively processed "billions of dollars" (Citi, 2025); operates in the US, the UK, Singapore and Hong Kong. The 24/7 USD Clearing network has 250+ banks in 40+ markets (up to 1,500 FI clients globally). The structural "boundary": CTS tokenizes liquidity inside Citi's network. When a Citi client pays a client of a non-Citi correspondent bank, the receiving bank itself decides whether to credit the funds immediately — there is no atomic settlement, and manual confirmation/matching is needed. The daily volume of cross-bank transactions with manual intervention, and the share of failures, has not been disclosed publicly (a gap).</p>
+<h3>5. HSBC Orion / digital bonds</h3>
+<p>Orion has supported the issuance of more than $3.5 billion of digital bonds cumulatively (sovereign, supranational, corporate), including the largest digital bond — Hong Kong's multi-currency "green" bond at $1.3 billion (2025). The UK DIGIT pilot (HSBC Orion selected on 12 Feb. 2026) will test on-chain settlement of the cash leg with tokenized commercial-bank deposits for atomic settlement DvP — closing a gap where the cash leg previously came from outside HSBC's system with no atomic settlement path. The volume of this gap has not been disclosed (a gap); the gilt market as a whole is more than £2.6 trillion of outstanding debt.</p>
+<h3>6. Ondo Finance (OUSG)</h3>
+<p>OUSG TVL about $770 million (April 2026) on Ethereum, Solana, XRPL and Polygon; Ondo's total TVL exceeds $3 billion. The pilot of 6 May 2026 (Ondo + Kinexys by J.P. Morgan + Mastercard MTN + Ripple/XRPL) was the first near-real-time cross-border, cross-bank redemption of tokenized US Treasuries: Ripple redeemed OUSG on XRPL (under 5 seconds), Ondo initiated fiat through Mastercard MTN → Kinexys debited the Blockchain Deposit Account → USD settlement reached Ripple's Singapore account through J.P. Morgan's correspondent network. In other words, even the "successful" pilot relied on 4 separate parties and on correspondent banking in the final leg; traditionally such settlement takes 1–3 business days. The daily/weekly volume of OUSG redemptions has not been disclosed (a gap); terms — mint/redeem 24/7, 0% fee, minimum $5,000.</p>
+<h3>7. BlackRock BUIDL</h3>
+<p>AUM about $2.3–2.9 billion (a spread between sources; a peak of about $2.9 billion in mid-2025, falling to about $2.3 billion in early 2026); on 9 blockchains through Wormhole (Ethereum about 40%, the rest on other networks). The "boundary": cross-network transfers (Wormhole) and fiat redemption through Circle's USDC pool (24/7, atomic settlement liquidity). The specific daily volume of BUIDL cross-network transfers and of fiat redemptions through Circle has not been disclosed (only the Wormhole aggregate exists — $17.6 billion in 2025 across all assets on the network). The only hard flow figure is about $447 million of outflow in August 2025 (CCN); monthly dividends are $4–8 million.</p>
+<h3>8. Partior</h3>
+<p>Supports USD, EUR and SGD; plans AED, AUD, BRL, CAD, CNH, GBP, JPY, MYR, QAR and SAR. Cumulative volume of "more than $1 billion" is the last public figure (Nov. 2024, at the time of Deutsche Bank's investment); there is no update for 2025–2026 (a critical gap). When a Partior participant pays a bank outside the Partior network, or in a currency outside USD/EUR/SGD, the flow moves to correspondent banking. Integration with OSTTRA/Baton (June 2025) for FX PvP is an attempt to extend coverage exactly at the "boundary". (Note: $20–30 billion a day and $17 trillion cumulative are Baton Systems volumes, not Partior's.)</p>
+<h3>9. HKMA EnsembleTX</h3>
+<p>The real-transaction phase (from November 2025, through the whole of 2026); 7 banks (BOCHK, CCB Asia, Fubon, Fusion, StanChart HK, BEA, HSBC HK) + BlackRock, Franklin Templeton, HKEX, Ant. The first live cross-bank transaction — HSBC transferred HK$3.8 million (about $489,000) for Ant International to a wallet at another bank (13 Nov. 2025). Interbank settlement goes through HKD RTGS (not 24/7 atomic settlement — HKMA plans an upgrade to tokenized central bank money). Each bank has its own DLT infrastructure, so interbank flow requires cross-DLT orchestration. The projected aggregate volume has not been disclosed (a gap).</p>
+<h3>10. DLR + HQLAX</h3>
+<p>See item 3. The specific volume of collateral between DLR and HQLAX has not been disclosed (a gap).</p>
+<h2>Notes and limitations</h2>
+<p><strong>Verified against primary sources:</strong> CLS ADV $7.9 trillion (H1 2025); $2.2 trillion a day of FX without risk reduction (BIS 2022); at least $500 billion of same-day outside CLS (CLS 2025); Kinexys &gt;$5 billion a day; DLR $368 billion a day (Apr. 2026); Citi 250+ banks / "billions" cumulative; HSBC Orion &gt;$3.5 billion; OUSG about $770 million; $0.6–5.7 trillion of fragmentation (WEF/Oliver Wyman); Swift $1.6 billion a year; the DBS–Kinexys, Broadridge–Fnality, Broadridge–HQLAX and Ondo redemption pilots.</p>
+<p><strong>Estimates/extrapolations:</strong> The total "boundary" of $2.7–3.5 trillion a day is the verified FX gap ($2.2 trillion without risk reduction, partly overlapping the at least $0.5 trillion of same-day) plus a rough add-on for correspondent/repo/settlement flows outside atomic settlement systems; accuracy ±30% and more. This is not a double count with the platforms' volumes — it is volume that physically goes through manual handling today.</p>
+<p><strong>Critical gaps (not disclosed publicly):</strong> the share of Kinexys outside the perimeter; the daily volume of Citi's cross-bank failures; the cash leg of repo outside DLR; the DLR↔HQLAX collateral volume; OUSG daily redemptions; BUIDL cross-network volume; Partior's volume in 2025–2026 (frozen at "&gt;$1 billion" since November 2024); the EnsembleTX aggregate forecast. Any figure on these items is an extrapolation and not a fact.</p>
+<p><strong>Differences between sources:</strong> The $27 trillion in nostro is Circle's estimate (March 2025), not BIS data; competing estimates give an aggregate of $400 billion to $1 trillion; BUIDL AUM ($2.3 vs $2.9 billion) and Kinexys ADV ($5 vs $7 billion) differ by date; consulting figures ($20 per transaction, McKinsey 2018; $120 billion, Oliver Wyman/JPM 2021) are outdated and supplied through third-party sources.</p>
+<p>Many figures for the "new" platforms come from crypto media (secondary sources, to be marked as approximate); the primary and reliable sources are BIS, CLS, Swift, WEF/Oliver Wyman and banks' press releases.</p></div></div><div class="lang lang-ka" lang="ka"><h2 class="ptitle">„სისტემების მიჯნაზე“ არსებული მოცულობა: AFC-ის (Aros Financial Core) მისამართებადი ბაზრის რაოდენობრივი შეფასება</h2><div class="pmeta">6 December 2026 · Ketevan Arevadze</div><div class="prose"><p>ინსტიტუციური ნაკადების „სისტემების მიჯნაზე“ არსებული ჯამური ყოველდღიური მოცულობა — ტრანზაქციები, რომლებსაც არ აქვთ ავტომატიზებული atomic settlement გზა და მოითხოვენ ხელით კორესპონდენტულ/ორმხრივ დარეგულირებას — ფასდება დღეში $2,7–3,5 ტრილიონად. ამ თანხის ბირთვი დადასტურებულია: დღეში $2,2 ტრილიონი FX-ანგარიშსწორება რისკის შემცირების გარეშე (BIS, აპრილი 2022) პლუს ≥$500 მლრდ/დღე same-day FX CLS-ის გარეთ (CLS, 2025). „ახალი“ პლატფორმების შემთხვევაში (Kinexys, Broadridge DLR, Citi Token Services, Partior, BUIDL, OUSG, HSBC Orion, EnsembleTX) „მიჯნაზე“ არსებული მოცულობა აბსოლუტურ მნიშვნელობაში ჯერ მცირეა, მაგრამ სტრუქტურულად მათი გარე ტრანზაქციების პრაქტიკულად 100% ხელით კორესპონდენტულ ბანკინგზე გადის — ამას თავად ოპერატორებიც აღიარებენ, რადგან დაჩქარებულად აშენებენ ინტეოპერაბელურობის ჩარჩოებს (DBS–Kinexys, Ondo–Kinexys–Mastercard–Ripple, Broadridge–Fnality, Broadridge–HQLAX).</p>
+<p>მთავარი დასკვნა: AFC-ის რეალური TAM არის არა ამ პლატფორმების მოცულობა, არამედ მათ შორის არსებული ხარვეზი. თითოეული პლატფორმა atomic settlement ანგარიშსწორების „კუნძულია“ საკუთარ პერიმეტრში; ყველაფერი, რაც გარეთ გადის, ბრუნდება გაყინული ნოსტრო-ანგარიშებისა და ფრაგმენტაციის სამყაროში, რომლის ღირებულებაც გლობალური მშპ-ის $0,6–5,7 ტრილიონს აღწევს (WEF/Oliver Wyman, იანვ. 2025).</p>
+<h2>ძირითადი მიგნებები</h2>
+<h3>მაკრო დონე: „მიჯნის“ ზომა (ვერიფიცირებული)</h3>
+<p><strong>$2,2 ტრილიონი/დღე — FX-ბრუნვა ანგარიშსწორების რისკის შემცირების გარეშე.</strong> BIS (Glowka &amp; Nilsson, „FX settlement risk: an unsettled issue“, Quarterly Review, დეკ. 2022): „almost a third of deliverable FX turnover, or $2.2 trillion, was still at risk on any given day in April 2022, up from $1.9 trillion in April 2019“. დეტალიზაცია: $2,2 ტრილიონიდან ~$1,6 ტრილიონი გადის სხვა non-PvP-მექანიზმებით, ხოლო $550 მლრდ — „on-us“ რეჟიმით დაცვის გარეშე. ეს არის „მიჯნის“ ყველაზე პირდაპირი და ავტორიტეტული ინდიკატორი.</p>
+<p><strong>≥$500 მლრდ/დღე — same-day FX CLS-ის გარეთ, PvP-დაცვის გარეშე.</strong> CLS (ShapingFX „Reimagining same-day FX“, 2025), პირდაპირი ციტატა: „Most of the same-day FX settlement market, estimated to be at least USD500 billion, settles bilaterally and without PvP protection outside of CLSSettlement“.</p>
+<p><strong>$27 ტრილიონი გლობალურად გაყინულია ნოსტრო/ვოსტრო-ანგარიშებზე</strong> — Circle-ის შეფასება (ანალიზი, 19 მარტი 2025): „That $27 trillion in nostro and vostro accounts? It's essentially working capital held hostage to keep the pipes flowing“. მნიშვნელოვანია: შეფასებები მკვეთრად განსხვავდება — სხვა წყაროები მთლიანი სისტემისთვის $400 მლრდ–$1+ ტრილიონის აგრეგატს ასახელებენ, საიდანაც JPMorgan-ზე $15–25 მლრდ მოდის (FintechProf). $27 ტრილიონი, დიდი ალბათობით, ზედა/მარკეტინგული ზღვარია და არა კონსენსუსი.</p>
+<p><strong>$146 ტრილიონი/წელი — საბითუმო ტრანსსასაზღვრო გადახდები.</strong> Convera (FXC Intelligence-ის მონაცემებზე, 2025): „The wholesale market, which consists of high-value transactions between commercial banks typically related to FX trading and related activities, amounted to an impressive $146 trillion in 2023“.</p>
+<p><strong>$0,6–5,7 ტრილიონი — გლობალური ფინანსური სისტემის ფრაგმენტაციის ღირებულება.</strong> WEF + Oliver Wyman („Navigating Global Financial System Fragmentation“, იანვ. 2025): „policy-driven fragmentation could cost the global economy $0.6 trillion to as much as $5.7 trillion in an extreme scenario — up to roughly 5% of current global GDP“.</p>
+<p><strong>ხელით დამუშავების ღირებულება:</strong> Swift (პრესრელიზი, 17 აპრ. 2025): „Financial institutions spend more than USD 1.6 billion each year on labour-intensive processes to investigate payments that get held up… with some of the largest global banks incurring more than USD 20 million annually in fees and penalties“ (ახალ გადაწყვეტას შეუძლია დაზოგოს &gt;$600 მლნ/წელი და დრო ~80%-ით შეამციროს). LexisNexis Risk Solutions: ტრანსსასაზღვრო გადახდების 14% არ სრულდება და წარმოშობს საკომისიოს (საშუალოდ $12 უარყოფილ/შესწორებულ გადახდაზე). PYMNTS: წარუმატებელი ტრანსსასაზღვრო გადახდები აშშ-ის მერჩანტებს ~$3,8 მლრდ დაუჯდათ (2024).</p>
+<h3>შემაჯამებელი ცხრილი სისტემების მიხედვით</h3>
+<table>
+<thead>
+<tr>
+<th>სისტემა</th>
+<th>სისტემის მოცულობა (დადასტ.)</th>
+<th>„მიჯნაზე“ არსებული მოცულობა (ხელით/არაავტომატ.)</th>
+<th>მონაცემების სტატუსი</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JPMorgan Kinexys</td>
+<td>&gt;$5 მლრდ/დღე ADV; &gt;$3 ტრილიონი დაგროვებით</td>
+<td>არ გამჟღავნებულა; JPM-ის პერიმეტრს გარეთ გადახდების ~100% → ხელით კორესპ. ბანკინგი</td>
+<td>ხარვეზი / ექსტრაპოლაცია</td>
+</tr>
+<tr>
+<td>CLS Group</td>
+<td>$7,9 ტრილიონი/დღე PvP (H1 2025)</td>
+<td>≥$500 მლრდ/დღე same-day CLS-ის გარეთ; $2,2 ტრილიონი/დღე FX რისკის შემცირების გარეშე (ბაზრის წილი)</td>
+<td>დადასტურებულია (CLS, BIS)</td>
+</tr>
+<tr>
+<td>Broadridge DLR</td>
+<td>$368 მლრდ/დღე ADV (აპრ. 2026)</td>
+<td>რეპოს ფულადი ფეხი DLR-ის გარეთ; მოცულობა არ გამჟღავნებულა</td>
+<td>მონაცემების ხარვეზი</td>
+</tr>
+<tr>
+<td>Citi Token Services</td>
+<td>„მილიარდები“ დაგროვებით 2024-დან; ქსელი 1 500-მდე FI / 250+ ბანკი</td>
+<td>კროს-ბანკური გადახდები: მიმღები ბანკი თავად წყვეტს, ჩაირიცხოს თუ არა ხელით</td>
+<td>მონაცემების ხარვეზი</td>
+</tr>
+<tr>
+<td>HSBC Orion</td>
+<td>&gt;$3,5 მლრდ ციფრული ობლიგაციები (დაგროვებით)</td>
+<td>ფულადი ფეხი HSBC-ის გარეთ atomic settlement DvP-ის გარეშე</td>
+<td>მონაცემების ხარვეზი</td>
+</tr>
+<tr>
+<td>Ondo OUSG</td>
+<td>~$770 მლნ TVL (აპრ. 2026)</td>
+<td>გამოსყიდვა 4 ხელით მონაწილე მხარის გავლით (პილოტი 6 მაისი 2026); დღიური მოცულობა არ გამჟღავნებულა</td>
+<td>მონაცემების ხარვეზი</td>
+</tr>
+<tr>
+<td>BlackRock BUIDL</td>
+<td>~$2,3–2,9 მლრდ AUM; 9 ბლოკჩეინი</td>
+<td>ქსელთაშორისი გადარიცხვები (Wormhole) + ფიატ-გამოსყიდვა (Circle); მოცულობა არ გამჟღავნებულა</td>
+<td>ნაწილობრივ / ხარვეზი</td>
+</tr>
+<tr>
+<td>Partior</td>
+<td>&gt;$1 მლრდ დაგროვებით (ნოე. 2024)</td>
+<td>გადახდები USD/EUR/SGD-ის გარეთ არსებულ ვალუტებში → კორესპ. ბანკინგი</td>
+<td>ხარვეზი (განახლება არ არის)</td>
+</tr>
+<tr>
+<td>HKMA EnsembleTX</td>
+<td>7 ბანკი; პირველი გარიგება HK$3,8 მლნ (ნოე. 2025)</td>
+<td>ბანკთაშორისი HKD RTGS-ის გავლით; ტრანსსასაზღვროდ — ხელით</td>
+<td>მონაცემების ხარვეზი</td>
+</tr>
+<tr>
+<td>DLR + HQLAX</td>
+<td>Broadridge-ის ინვესტიცია აპრ. 2026</td>
+<td>უზრუნველყოფის გადაადგილება DLR↔HQLAX — მოცულობა არ გამჟღავნებულა</td>
+<td>მონაცემების ხარვეზი</td>
+</tr>
+</tbody>
+</table>
+<h2>დეტალები</h2>
+<h3>1. JPMorgan Kinexys</h3>
+<p>ADV &gt;$5 მლრდ/დღე (წყაროების ნაწილი — &gt;$7 მლრდ/დღე), დაგროვებითი მოცულობა &gt;$3 ტრილიონი; მიზანი — გაორმაგება &gt;$10 მლრდ/დღემდე (J.P. Morgan-ის მასალები, 2026; American Banker). მასშტაბისთვის: მთლიანობაში J.P. Morgan Payments დღეში $10 ტრილიონს ამუშავებს. სტრუქტურული ფაქტი: Kinexys მუშაობს მხოლოდ იმ კლიენტებს შორის, რომლებსაც დეპოზიტები JPMorgan-ში აქვთ; არა-JPMorgan ბანკის კლიენტისთვის გადახდა ტრადიციულ კორესპონდენტულ ბანკინგში გადის. სწორედ ამან წარმოშვა DBS–Kinexys ჩარჩო (11 ნოე. 2025), რომლის მიზანია „ფრაგმენტაციის შემცირება“, რადგან „არსებული ერთბანკიანი გადაწყვეტები ტოკენიზებული დეპოზიტებისთვის მუშაობს მხოლოდ ერთი ინსტიტუტის კლიენტებს შორის“ (Ledger Insights) — „მიჯნის“ პირდაპირი აღიარება. Kinexys-ის ნაკადის ზუსტი წილი, რომელიც გარე კორესპონდენტულ ბანკინგში გადის, საჯაროდ არ გამჟღავნებულა (ხარვეზი); გონივრული ექსტრაპოლაციაა — მნიშვნელოვანი წილი, თუ გავითვალისწინებთ Kinexys-ის „ასეულობით“ კლიენტს მსოფლიოს ათასობით ბანკთან შედარებით.</p>
+<h3>2. CLS Group</h3>
+<p>CLSSettlement საშუალოდ დღეში $7,9 ტრილიონს არეგულირებს PvP რეჟიმში 18 ვალუტაში H1 2025-ში (CLS, Eurofi magazine, სექტ. 2025: „In the first half of 2025, CLS settled an average daily value of USD7.9 trillion… capturing 90% of the CLSSettlement addressable market“, +12% წ/წ); ერთდღიანი რეკორდი $19,1 ტრილიონია — 20 ივნისი 2024. „მიჯნა“ ორ ადგილას ჩანს:</p>
+<ul>
+<li>Same-day FX CLS-ის გარეთ: ≥$500 მლრდ/დღე, ორმხრივად, PvP-ის გარეშე (CLS, 2025).</li>
+<li>FX საერთოდ რისკის შემცირების გარეშე: $2,2 ტრილიონი/დღე (BIS 2022) — ვალუტები, რომლებიც CLS-ს არ შეესაბამება (მზარდი EM-ვალუტები, რომელთა წილი 2010 წელს $0,2 ტრილიონიდან 2022 წელს $0,7 ტრილიონამდე გაიზარდა), პლუს „on-us დაცვის გარეშე“.</li>
+</ul>
+<p>CLSNet (ორმხრივი ნეტინგი 120+ ვალუტისთვის): ADV ~$148 მლრდ, რეკორდი $593 მლრდ — თავისთავად „შემოვლითი“ ფენა იმ ნაკადებისთვის, რომლებიც PvP-ში ვერ თავსდება.</p>
+<p>CLS-ის გარეთ დოლარის ღირებულება სრული პრინციპული (ჰერშტატის) რისკია; CLS-ის შიგნით ის PvP-ით არის აღმოფხვრილი. EFAMA აფასებდა, რომ აშშ-ში T+1-ზე გადასვლა CLS-იდან დღეში ~$50–70 მლრდ-ს გამოდევნის (The TRADE, 2024).</p>
+<h3>3. Broadridge DLR</h3>
+<p>ADV $368 მლრდ/დღე (აპრილი 2026; +268% წ/წ), თვიური მოცულობა ~$8 ტრილიონი (Broadridge, 4 მაისი 2026). რეპოები იხსნება/იხურება ყოველ 24–48 საათში. „მიჯნა“ არის რეპოს ფულადი ფეხი, როცა ის DLR-ის გარეთ არსებულ სისტემას უკავშირდება. DLR + Fnality დემონსტრაცია (9 აპრილი 2025) სწორედ ამას წყვეტდა: real-time DvP შიდადღიური რეპოსთვის ცენტრალურ ბანკებში არსებულ ანგარიშებზე სახსრების ციფრული წარმოდგენის გამოყენებით, როგორც ანგარიშსწორების რელსი — ხიდი DLR-სა და ანგარიშსწორების ფულს შორის, რომელიც ადრე არ არსებობდა. Broadridge-ის ინვესტიცია HQLAX-ში (21 აპრილი 2026) და Canton Network-ზე მიგრაცია მიზნად ისახავს უზრუნველყოფის მობილობას DLR-სა და HQLAX-ს შორის. უზრუნველყოფის კონკრეტული დღიური მოცულობა, რომელიც კროს-სისტემურ ხელით ორკესტრაციას მოითხოვს, არ გამჟღავნებულა (ხარვეზი).</p>
+<h3>4. Citi Token Services</h3>
+<p>გაშვებულია 2024 წელს; დაგროვებით დაამუშავა „მილიარდობით დოლარი“ (Citi, 2025); მუშაობს აშშ-ში, დიდ ბრიტანეთში, სინგაპურსა და ჰონგ-კონგში. 24/7 USD Clearing ქსელი — 250+ ბანკი 40+ ბაზარზე (გლობალურად 1 500-მდე FI-კლიენტი). სტრუქტურული „მიჯნა“: CTS ახდენს ლიკვიდობის ტოკენიზაციას Citi-ის ქსელის შიგნით; როდესაც Citi-ის კლიენტი უხდის არა-Citi კორესპონდენტი ბანკის კლიენტს, მიმღები ბანკი თავად წყვეტს, ჩაირიცხოს თუ არა თანხა დაუყოვნებლივ — atomic settlement ანგარიშსწორება არ არსებობს, საჭიროა ხელით დადასტურება/შედარება. კროს-ბანკური ტრანზაქციების დღიური მოცულობა ხელით ჩარევით და ჩავარდნების წილი საჯაროდ არ გამჟღავნებულა (ხარვეზი).</p>
+<h3>5. HSBC Orion / ციფრული ობლიგაციები</h3>
+<p>Orion-მა უზრუნველყო &gt;$3,5 მლრდ ციფრული ობლიგაციების გამოშვება დაგროვებით (სუვერენული, ზენაციონალური, კორპორატიული), მათ შორის ყველაზე დიდი ციფრული ობლიგაცია — ჰონგ-კონგის მულტივალუტური „მწვანე“ ბონდი $1,3 მლრდ-ზე (2025). UK DIGIT პილოტი (HSBC Orion არჩეულია 12 თებ. 2026) შეამოწმებს ფულადი ფეხის ონ-ჩეინ ანგარიშსწორებას კომერციული ბანკების ტოკენიზებული დეპოზიტებით atomic settlement DvP-ისთვის — ხურავს ხარვეზს, სადაც ადრე ფულადი ფეხი HSBC-ის სისტემის გარედან მოდიოდა atomic settlement გზის გარეშე. ამ ხარვეზის მოცულობა არ გამჟღავნებულა (ხარვეზი); გილტების ბაზარი მთლიანობაში &gt;£2,6 ტრილიონი დაუფარავი ვალია.</p>
+<h3>6. Ondo Finance (OUSG)</h3>
+<p>OUSG TVL ~$770 მლნ (აპრილი 2026) Ethereum-ზე, Solana-ზე, XRPL-ზე, Polygon-ზე; Ondo-ს მთლიანი TVL $3 მლრდ-ს აჭარბებს. 6 მაისი 2026-ის პილოტი (Ondo + Kinexys by J.P. Morgan + Mastercard MTN + Ripple/XRPL) — ტოკენიზებული US Treasuries-ის პირველი near-real-time ტრანსსასაზღვრო კროს-ბანკური გამოსყიდვა: Ripple-მა OUSG გამოისყიდა XRPL-ზე (&lt;5 წმ), Ondo-მ ფიატი Mastercard MTN-ის გავლით ინიციირდა → Kinexys-მა Blockchain Deposit Account დაადებეტა → USD-ის ანგარიშსწორება Ripple-ის სინგაპურის ანგარიშზე განხორციელდა J.P. Morgan-ის კორესპონდენტული ქსელის გავლით. ანუ „წარმატებული“ პილოტიც კი ეყრდნობოდა 4 ცალკეულ მხარეს და კორესპონდენტულ ბანკინგს საბოლოო ფეხში; ტრადიციულად ასეთი ანგარიშსწორება 1–3 სამუშაო დღეს იღებს. OUSG-ის გამოსყიდვების დღიური/კვირეული მოცულობა არ გამჟღავნებულა (ხარვეზი); პირობები — mint/redeem 24/7, 0% საკომისიო, მინიმუმ $5 000.</p>
+<h3>7. BlackRock BUIDL</h3>
+<p>AUM ~$2,3–2,9 მლრდ (წყაროებს შორის სხვაობა; პიკი ~$2,9 მლრდ 2025 წლის შუაში, შემცირება ~$2,3 მლრდ-მდე 2026 წლის დასაწყისში); 9 ბლოკჩეინზე Wormhole-ის მეშვეობით (Ethereum ~40%, დანარჩენი სხვა ქსელებზე). „მიჯნა“: ქსელთაშორისი გადარიცხვები (Wormhole) და ფიატ-გამოსყიდვა Circle-ის USDC პულით (24/7, atomic settlement ლიკვიდობა). BUIDL-ის ქსელთაშორისი გადარიცხვებისა და Circle-ის გავლით ფიატ-გამოსყიდვების კონკრეტული დღიური მოცულობა არ გამჟღავნებულა (არსებობს მხოლოდ Wormhole-ის აგრეგატი — $17,6 მლრდ 2025 წელს ქსელის ყველა აქტივზე). ერთადერთი მკაცრი ნაკადის ციფრი — ~$447 მლნ გადინება 2025 წლის აგვისტოში (CCN); თვიური დივიდენდები $4–8 მლნ.</p>
+<h3>8. Partior</h3>
+<p>მხარს უჭერს USD, EUR, SGD-ს; გეგმავს AED, AUD, BRL, CAD, CNH, GBP, JPY, MYR, QAR, SAR-ს. დაგროვებითი მოცულობა „&gt;$1 მლრდ“ — ბოლო საჯარო ციფრია (ნოე. 2024, Deutsche Bank-ის ინვესტიციის დროს); 2025–2026 წლების განახლება არ არის (კრიტიკული ხარვეზი). როდესაც Partior-ის მონაწილე უხდის Partior-ის ქსელის გარეთ არსებულ ბანკს ან USD/EUR/SGD-ის გარეთ არსებულ ვალუტაში, ნაკადი კორესპონდენტულ ბანკინგში გადადის. OSTTRA/Baton-თან ინტეგრაცია (ივნისი 2025) FX PvP-ისთვის — მცდელობაა, გაფართოვდეს დაფარვა სწორედ „მიჯნაზე“. (ყურადღება: $20–30 მლრდ/დღე და $17 ტრილიონი დაგროვებით — Baton Systems-ის მოცულობებია და არა Partior-ის.)</p>
+<h3>9. HKMA EnsembleTX</h3>
+<p>რეალური ტრანზაქციების ფაზა (2025 წლის ნოემბრიდან, მთელი 2026 წლის განმავლობაში); 7 ბანკი (BOCHK, CCB Asia, Fubon, Fusion, StanChart HK, BEA, HSBC HK) + BlackRock, Franklin Templeton, HKEX, Ant. პირველი ცოცხალი კროს-ბანკური გარიგება — HSBC-მ HK$3,8 მლნ (~$489 000) გადარიცხა Ant International-ისთვის სხვა ბანკის საფულეში (13 ნოე. 2025). ბანკთაშორისი ანგარიშსწორება გადის HKD RTGS-ით (არ არის atomic settlement 24/7 — HKMA გეგმავს განახლებას ცენტრალური ბანკის ტოკენიზებულ ფულამდე). თითოეულ ბანკს საკუთარი DLT-ინფრასტრუქტურა აქვს, ამიტომ ბანკთაშორისი ნაკადი კროს-DLT-ორკესტრაციას მოითხოვს. პროგნოზული აგრეგატული მოცულობა არ გამჟღავნებულა (ხარვეზი).</p>
+<h3>10. DLR + HQLAX</h3>
+<p>იხ. პ.3. DLR-სა და HQLAX-ს შორის უზრუნველყოფის კონკრეტული მოცულობა არ გამჟღავნებულა (ხარვეზი).</p>
+<h2>შენიშვნები და შეზღუდვები</h2>
+<p><strong>პირველადი წყაროებით ვერიფიცირებულია:</strong> CLS ADV $7,9 ტრილიონი (H1 2025); $2,2 ტრილიონი/დღე FX რისკის შემცირების გარეშე (BIS 2022); ≥$500 მლრდ same-day CLS-ის გარეთ (CLS 2025); Kinexys &gt;$5 მლრდ/დღე; DLR $368 მლრდ/დღე (აპრ. 2026); Citi 250+ ბანკი/„მილიარდები“ დაგროვებით; HSBC Orion &gt;$3,5 მლრდ; OUSG ~$770 მლნ; $0,6–5,7 ტრილიონი ფრაგმენტაცია (WEF/Oliver Wyman); Swift $1,6 მლრდ/წელი; DBS–Kinexys, Broadridge–Fnality, Broadridge–HQLAX, Ondo-გამოსყიდვის პილოტები.</p>
+<p><strong>შეფასებები/ექსტრაპოლაციები:</strong> ჯამური „მიჯნა“ $2,7–3,5 ტრილიონი/დღე — ვერიფიცირებული FX-ხარვეზის ($2,2 ტრილიონი რისკის შემცირების გარეშე, ნაწილობრივ კვეთს ≥$0,5 ტრილიონ same-day-ს) პლუს უხეში დანამატი კორესპონდენტულ/რეპო/ანგარიშსწორების ნაკადებზე atomic settlement სისტემების გარეთ; სიზუსტე ±30% და მეტი. ეს არ არის პლატფორმების მოცულობებთან ორმაგი დათვლა — ეს არის მოცულობა, რომელიც დღეს ფიზიკურად ხელით გადის.</p>
+<p><strong>კრიტიკული ხარვეზები (საჯაროდ არ გამჟღავნებულა):</strong> Kinexys-ის წილი პერიმეტრს გარეთ; Citi-ის კროს-ბანკური ჩავარდნების დღიური მოცულობა; რეპოს ფულადი ფეხი DLR-ის გარეთ; DLR↔HQLAX უზრუნველყოფის მოცულობა; OUSG-ის დღიური გამოსყიდვები; BUIDL-ის ქსელთაშორისი მოცულობა; Partior-ის მოცულობა 2025–2026 წლებში (გაყინულია „&gt;$1 მლრდ“-ზე 2024 წლის ნოემბრიდან); EnsembleTX-ის აგრეგატული პროგნოზი. ამ პუნქტებზე ნებისმიერი ციფრი ექსტრაპოლაციაა და არა ფაქტი.</p>
+<p><strong>წყაროებს შორის სხვაობები:</strong> $27 ტრილიონი ნოსტრო — Circle-ის შეფასებაა (მარტი 2025), არა BIS-ის მონაცემები; კონკურენტული შეფასებები $400 მლრდ–$1 ტრილიონის აგრეგატს ასახელებს; BUIDL AUM ($2,3 vs $2,9 მლრდ) და Kinexys ADV ($5 vs $7 მლრდ) თარიღების მიხედვით განსხვავდება; საკონსულტაციო ციფრები ($20/ტრანზაქცია McKinsey 2018; $120 მლრდ Oliver Wyman/JPM 2021) მოძველებულია და მესამე წყაროებით არის მოწოდებული.</p>
+<p>„ახალი“ პლატფორმების მრავალი ციფრი კრიპტო-მედიიდანაა (მეორადი წყაროები, უნდა მოინიშნოს როგორც მიახლოებითი); პირველადი და სანდო წყაროებია BIS, CLS, Swift, WEF/Oliver Wyman, ბანკების პრესრელიზები.</p></div></div></div><div class="endnav"><a class="pill pill--ghost" href="/resources/blog">← All posts</a><a class="pill pill--ghost" href="/resources/blog/budget-flows">Next: Budget flows →</a></div></article><section class="outro"><h2 class="tight"><span class="grad">Get in touch</span></h2><p class="lead">Write to us at <a href="mailto:info@arosstudio.com"><strong>info@arosstudio.com</strong></a>. Tell us who you are, your jurisdiction, and what you want to achieve.</p><div class="ctas"><a class="pill" href="mailto:info@arosstudio.com">Email Aros Studio</a><a class="pill pill--ghost" href="/contact">Contact</a></div></section></main>
+<footer>
+  <div class="foot">
+    <a href="/" aria-label="Home"><img src="/brand/aros-infinity-white.png" alt="Aros Studio"></a>
+    <nav aria-label="Footer"><a href="/technologic">TECHNOlogic</a><a href="/investment">Investment</a><a href="/company">Company</a><a href="/resources">Resources</a><a href="/contact">Contact</a></nav>
+  </div>
+  <div class="copy">© <span id="yr"></span> Aros Studio Tokenomics</div>
+  <div class="marquee" aria-hidden="true"><div>Aros Studio — Aros Studio — Aros Studio — Aros Studio — Aros Studio — Aros Studio — Aros Studio — Aros Studio — </div></div>
+</footer>
+
+<script>document.getElementById('yr').textContent=new Date().getFullYear();
+(function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.reveal,[data-reveal]').forEach(function(el){io.observe(el)})})();
+</script><script>document.addEventListener('click',function(e){var b=e.target.closest('button[data-lang]');if(!b)return;var l=b.dataset.lang;document.querySelectorAll('.lang').forEach(function(x){x.classList.toggle('on',x.classList.contains('lang-'+l))});document.querySelectorAll('.ltoggle button').forEach(function(x){x.classList.toggle('on',x.dataset.lang===l)})})</script></body></html>
