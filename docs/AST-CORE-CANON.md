@@ -448,6 +448,11 @@ below do not alter any invariant, formula, or hard prohibition above.
   show an Error page, and the TECHNOlogic menu item opens the TECHNOlogic scene
   of the home page. Presentation only: no change to admission, PoT,
   attestation, idempotency, OCR, auth, invariants, formulas or prohibitions.
+- **2026-12-06** — `portal/frontend` `/simulator` page heading: the framed
+  simulator keeps its frame; its page heading now uses the same gradient
+  headline, eyebrow and lead as the full-screen simulator. Presentation only:
+  no change to admission, PoT, attestation, idempotency, OCR, auth,
+  invariants, formulas or prohibitions.
 
 ---
 

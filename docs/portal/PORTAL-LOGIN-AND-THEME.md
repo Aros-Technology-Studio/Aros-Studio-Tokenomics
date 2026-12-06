@@ -63,3 +63,10 @@ does not follow the system colour scheme). Fonts remain self-hosted.
 - `/login` shows only the form described above; pilot/pilot signs in.
 - Cabinet pages render on the dark theme with no light-theme remnants.
 - `npx tsc --noEmit`, `next build` and the canon gates pass.
+
+## Simulator page heading
+
+The `/simulator` page keeps the simulator in its frame. Its heading matches the
+full-screen simulator (`/embed/settlement-simulator.html`): eyebrow
+"Aros Technologic · AFC & AST", gradient headline "Settlement Simulator", short
+lead, with the same fade-in. The embed file itself is unchanged.

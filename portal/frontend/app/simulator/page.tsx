@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 
 /** Spec: docs/portal/SETTLEMENT-SIMULATOR.md. The simulator itself is public/embed/settlement-simulator.html. */
 const LEAD = {
-  en: 'One institutional process, two routes: how it runs today, and how it runs when the same institutions are connected through AFC. Illustrative model.',
-  ka: 'ერთი ინსტიტუციური პროცესი, ორი მარშრუტი: როგორ მიმდინარეობს დღეს და როგორ — როცა იგივე ინსტიტუციები AFC-ით არიან დაკავშირებული. საილუსტრაციო მოდელი.',
+  en: 'Pick a topic, enter your own data, then watch the same process run today and with AFC.',
+  ka: 'აირჩიეთ თემა, შეიყვანეთ თქვენი მონაცემები და ნახეთ, როგორ მიმდინარეობს იგივე პროცესი დღეს და AFC-ით.',
 };
 
 export default async function SimulatorPage() {
@@ -19,9 +19,11 @@ export default async function SimulatorPage() {
   return (
     <section className="page">
       <div className="pad">
-        <p className="page__eyebrow">TECHNOlogic · Simulator</p>
-        <h1 className="page__title">Settlement Simulator</h1>
-        <p className="page__lead">{lead}</p>
+        <header className="sim-head">
+          <p className="sim-head__eyebrow">Aros Technologic · AFC &amp; AST</p>
+          <h1 className="sim-head__title">Settlement Simulator</h1>
+          <p className="sim-head__lead">{lead}</p>
+        </header>
         <SimulatorWindow src="/embed/settlement-simulator.html" title="settlement-simulator · illustrative model" />
       </div>
     </section>
