@@ -415,6 +415,16 @@ below do not alter any invariant, formula, or hard prohibition above.
   on it. Presentation only: no change to admission, PoT, attestation,
   idempotency, OCR, auth, invariants, formulas or prohibitions.
 
+- **2026-12-06** — `portal/frontend` presentation experiments committed as
+  work in progress: two candidate looks for the Next.js pages (`lib/look.ts`,
+  `lib/horizon/core.ts`, `components/{landing,sluice,horizon}/`,
+  `components/ui/pack-page.tsx`, `styles/*.css`, `docs/portal/simulator-source/v5/`),
+  chosen by a `portal-look` cookie until the owner picks one. The live home
+  and Resources/Blog remain the static pages served through `beforeFiles`
+  rewrites, so these files do not change what is deployed. Presentation
+  only: no change to admission, PoT, attestation, idempotency, OCR, auth,
+  invariants, formulas or prohibitions.
+
 ---
 
 **End of canon.**
