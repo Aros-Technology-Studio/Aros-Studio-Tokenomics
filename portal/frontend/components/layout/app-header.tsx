@@ -4,21 +4,19 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { LangSwitch } from './lang-switch';
-import { useI18n } from '../../lib/i18n/context';
 
 /**
  * Single shared navigation — transparent, fixed to the top of every page.
- * Matches the AST site map: TECHNOlogic · Institutions · Investment · Resources · Contact,
- * now sections of the single landing page (owner direction 2026-12-03).
+ * Matches the AST site map: TECHNOlogic · Institutions · Investment · Resources · Contact.
  * Turns solid-glass on scroll for legibility over the iridescent backdrop.
  */
 
 const NAV_ITEMS: { label: string; href: string }[] = [
-  { label: 'TECHNOlogic', href: '/#technologic' },
-  { label: 'Institutions', href: '/#institutions' },
-  { label: 'Investment', href: '/#investment' },
-  { label: 'Resources', href: '/#resources' },
-  { label: 'Contact', href: '/#contact' },
+  { label: 'TECHNOlogic', href: '/technologic' },
+  { label: 'Institutions', href: '/institutions' },
+  { label: 'Investment', href: '/investment' },
+  { label: 'Resources', href: '/resources' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 // Routes that live inside the authenticated cabinet — the cabinet's own
@@ -36,7 +34,6 @@ const CABINET_PREFIXES = [
 
 export function AppHeader() {
   const pathname = usePathname();
-  const { locale } = useI18n();
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
   const inCabinet = CABINET_PREFIXES.some(
@@ -60,7 +57,6 @@ export function AppHeader() {
       className={`site-nav${solid ? ' solid' : ''}`}
       data-open={open ? 'true' : 'false'}
       data-cabinet={inCabinet ? 'true' : 'false'}
-      data-login={pathname === '/login' ? 'true' : 'false'}
     >
       <button
         type="button"
@@ -95,11 +91,6 @@ export function AppHeader() {
       {/* mirrors the reserved slot before the mark, so it sits centered
           between two equal gaps */}
       <span className="site-nav__slot" aria-hidden="true" />
-
-      <Link href="/login" className="mh-btn mh-btn--sm site-nav__cta">
-        <span>{locale === 'ka' ? 'პორტალში შესვლა' : 'Enter the portal'}</span>
-        <span className="mh-dot" />
-      </Link>
 
       {/* tap-outside-to-close scrim behind the right-side mobile drawer */}
       <div
