@@ -47,8 +47,12 @@ each article is `public/blog-pages/<slug>.html`, served by `/resources/blog/:slu
 direct mp4 link). The page shows only the blog and the videos: documentation, white paper, deep dive, system page,
 key terms and FAQ are no longer linked from it (their routes still exist).
 
-On the Blog index each post is a glass card that expands in place (one open at a time, `#<slug>` deep link);
-the standalone `/resources/blog/:slug` pages stay available. Articles may contain tables.
+The Blog index shows the Videos block first and the Articles cards below it. A card opens into a translucent
+reading panel over the page (the page stays visible behind it; Esc, the close button or a click outside closes it,
+`#<slug>` deep-links). An article can have a Georgian version, `content-packs/blog/<slug>.ka.md`
+(front matter: title, summary), shown through an English / ქართული switch in the panel. The standalone
+`/resources/blog/:slug` pages stay available. Articles may contain tables and images (`public/blog-media/`).
+The full text of a source document is always published; nothing is trimmed.
 
 Add an article or video: edit the pack, regenerate the pages, copy them into `public/`, rebuild `portal-ui`.
 Release files: `public/resources.html`, `public/blog-pages/`, `next.config.ts`. English only.

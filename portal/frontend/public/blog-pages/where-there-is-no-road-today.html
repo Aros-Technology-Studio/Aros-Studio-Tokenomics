@@ -3,7 +3,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Where there is no road today · Aros Studio Tokenomics</title><meta name="description" content="Inside their own networks, the largest settlement systems work well. Between them, money still moves the old way. This post looks at where those gaps are, using figures the institutions themselves have published.">
 <link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&family=Noto+Sans+Georgian:wght@400;600;700&display=swap" rel="stylesheet">
 <style>:root{
   --bg:#000; --ink:#F4F4F6; --muted:#A3A3AD; --dim:#6B6B75; --line:rgba(255,255,255,.08); --tile:#0B0B0D;
   --g1:#FFC3B5; --g2:#F39BB8; --g3:#C79BF2; --g4:#8F98FF;
@@ -92,34 +92,49 @@ footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
 .hero h1{font-size:clamp(64px,10vw,140px);font-weight:700;line-height:1.02;margin:14px 0 20px}
 .hero .lead{max-width:680px}
 .block{padding-top:60px}
+.cards{margin-top:30px!important}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:10px}
-.pcard{scroll-margin-top:96px;display:flex;flex-direction:column;padding:0;min-height:270px;transition:background .5s,border-color .5s,box-shadow .5s}
+.pcard{display:flex;flex-direction:column;padding:0;min-height:270px}
 .phead{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;padding:28px 26px 24px;min-height:270px;cursor:pointer;width:100%}
 .phead:focus-visible{outline:2px solid var(--g3);outline-offset:-2px;border-radius:22px}
 .pcard:hover{border-color:rgba(199,155,242,.4)}
-.pbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.2,.7,.2,1)}
-.pin{overflow:hidden;min-height:0;padding:0 26px;opacity:0;transition:opacity .45s .1s,padding .6s}
-.pcard.open{grid-column:1/-1;background:radial-gradient(70% 38% at 12% 0%,rgba(199,155,242,.20),transparent 70%),radial-gradient(60% 40% at 95% 100%,rgba(255,150,100,.13),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.035));-webkit-backdrop-filter:blur(26px) saturate(150%);backdrop-filter:blur(26px) saturate(150%);border-color:rgba(255,255,255,.16);box-shadow:0 50px 120px -40px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.12)}
-.pcard.open .phead{min-height:0;padding-bottom:10px;max-width:820px;margin:0 auto}
-.pcard.open .pbody{grid-template-rows:1fr}
-.pcard.open .pin{opacity:1;padding:8px 26px 36px;max-width:820px;margin:0 auto;width:100%;box-sizing:border-box}
-.pcard.open .phead p,.pcard.open .phead h3{max-width:none}
-.pcard.open .phead h3{font-size:clamp(28px,4vw,44px)}
-.pcard.open .phead p{font-size:18px;color:#C8C8D0}
-.pmeta{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 0 22px;padding-top:20px;border-top:1px solid var(--line)}
-.t-close{display:none}.pcard.open .t-close{display:inline}.pcard.open .t-open{display:none}
-.go i{display:inline-block;width:8px;height:8px;margin-left:8px;border-right:2px solid #C79BF2;border-bottom:2px solid #C79BF2;transform:translateY(-3px) rotate(45deg);transition:transform .4s}
-.pcard.open .go i{transform:translateY(1px) rotate(-135deg)}
-.pcard .go{margin-top:auto}
-.pclose{margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}
-.prose table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.5;margin:1.2em 0 1.6em;display:block;overflow-x:auto}
-.prose th,.prose td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.1)}
-.prose th{color:#fff;font-weight:600;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
-@media (prefers-reduced-motion:reduce){.pbody,.pin,.pcard{transition:none}}
 .rtag{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
 .pcard h3{font-family:"Inter Tight",Inter,sans-serif;font-size:23px;line-height:1.15;font-weight:600;letter-spacing:-.025em;color:#fff}
 .pcard p{font-size:15px;line-height:1.55;color:#B4B4BC}
 .go{margin-top:auto;padding-top:14px;font-size:14.5px;font-weight:500;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.go i{display:inline-block;width:8px;height:8px;margin-left:8px;border-right:2px solid #C79BF2;border-bottom:2px solid #C79BF2;transform:translateY(-3px) rotate(-45deg)}
+/* the card opens into a glass reading panel; the page stays in place behind it */
+.pmodal{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:clamp(10px,3vh,32px) clamp(10px,3vw,32px);visibility:hidden;pointer-events:none}
+.pmodal.show{visibility:visible;pointer-events:auto}
+.pback{position:absolute;inset:0;background:rgba(6,6,10,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .5s}
+.pmodal.show .pback{opacity:1}
+.ppanel{position:relative;width:min(960px,100%);max-height:100%;display:flex;flex-direction:column;border-radius:26px;overflow:hidden;
+ border:1px solid rgba(255,255,255,.17);
+ background:radial-gradient(70% 36% at 10% 0%,rgba(199,155,242,.20),transparent 70%),radial-gradient(60% 40% at 96% 100%,rgba(255,150,100,.12),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.04)),rgba(16,16,22,.66);
+ -webkit-backdrop-filter:blur(30px) saturate(160%);backdrop-filter:blur(30px) saturate(160%);
+ box-shadow:0 60px 140px -40px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.14);transform-origin:0 0;will-change:transform}
+.pbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 14px 24px;border-bottom:1px solid rgba(255,255,255,.1);min-height:30px}
+.ltoggle{display:flex;gap:4px;padding:3px;border-radius:999px;background:rgba(255,255,255,.07)}
+.ltoggle button{all:unset;cursor:pointer;padding:6px 14px;border-radius:999px;font-size:13px;color:#C8C8D0}
+.ltoggle button.on{background:#fff;color:#0B0B0D;font-weight:600}
+.ltoggle button:focus-visible{outline:2px solid var(--g3)}
+.pclosebtn{all:unset;cursor:pointer;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#fff;font-size:20px;line-height:1}
+.pclosebtn:hover{background:rgba(255,255,255,.16)}.pclosebtn:focus-visible{outline:2px solid var(--g3)}
+.pscroll{overflow:auto;overscroll-behavior:contain;padding:34px clamp(22px,5vw,58px) 54px;max-width:none}
+.pscroll>.pc{max-width:780px;margin:0 auto}
+.lang{display:none}.lang.on{display:block}
+[lang="ka"],[lang="ka"] *{font-family:"Noto Sans Georgian",Inter,sans-serif}
+.ptitle{font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(30px,4.4vw,48px);line-height:1.08;font-weight:700;letter-spacing:-.03em;color:#fff;margin:0 0 14px}
+.lang-ka .ptitle{font-size:clamp(26px,3.8vw,40px);line-height:1.2;letter-spacing:0}
+.pmeta{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 20px}
+.psum{font-size:19px;line-height:1.55;color:#C8C8D0;margin:0 0 30px}
+.prose table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.5;margin:1.2em 0 1.6em;display:block;overflow-x:auto}
+.prose th,.prose td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.1)}
+.prose th{color:#fff;font-weight:600;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+.prose img{display:block;width:100%;height:auto;border-radius:16px;margin:1.2em 0}
+.lang-ka .prose{font-size:16.5px;line-height:1.8}.lang-ka .prose h2{font-size:25px;line-height:1.3;letter-spacing:0}.lang-ka .prose h3{font-size:19px;line-height:1.35}
+body.pm-open{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.pback{transition:none}}
 .vgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:30px}
 .vgrid.one{grid-template-columns:1fr}
 .vid{margin:0}
@@ -153,9 +168,9 @@ footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
   <a class="pill" href="/login">Enter the portal</a>
 </header>
 
-<main><article class="wrap art"><a class="back reveal" href="/resources/blog">← Blog</a><h1 class="tight reveal d1">Where there is no road today</h1>
-<div class="meta reveal d1">6 December 2026 · Ketevan Arevadze · AFC · Settlement · Interoperability</div>
-<p class="sum reveal d2">Inside their own networks, the largest settlement systems work well. Between them, money still moves the old way. This post looks at where those gaps are, using figures the institutions themselves have published.</p><div class="prose"><h2>Islands and the sea between them</h2>
+<main><article class="wrap art"><a class="back reveal" href="/resources/blog">← Blog</a><div style="margin:18px 0 8px"><div class="ltoggle" role="group" aria-label="Language"><button type="button" data-lang="en" class="on">English</button><button type="button" data-lang="ka">ქართული</button></div></div>
+<div class="artbody"><div class="lang lang-en on"><h2 class="ptitle">Where there is no road today</h2><div class="pmeta">6 December 2026 · Ketevan Arevadze</div><div class="prose"><p>Inside their own networks, the largest settlement systems work well. Between them, money still moves the old way. This post looks at where those gaps are, using figures the institutions themselves have published.</p>
+<h2>Islands and the sea between them</h2>
 <p>Every large financial system is an island. Inside it, settlement is fast and both legs of a trade move together. J.P. Morgan clients pay each other instantly on Kinexys. CLS settles both sides of an FX trade at once for its members. Broadridge runs repo between participants on its own ledger.</p>
 <p>When a transaction has to leave the island, it reaches open sea. There is no shared settlement there and no automatic coordination. There are correspondent banks, manual instructions, phone calls, cut-off times and one to three business days of waiting. For hours, one side has paid and the other has not yet received.</p>
 <p>Trillions of dollars cross that sea every day. They do so because there is no other way across.</p>
@@ -285,7 +300,320 @@ footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
 <li><a href="https://www.coindesk.com/markets/2026/05/07/ripple-jpmorgan-settle-first-cross-border-tokenized-treasury-redemption-on-xrp-ledger">Ripple, JPMorgan settle first cross-border tokenized Treasury redemption</a>, CoinDesk, May 2026</li>
 <li><a href="https://cryptoslate.com/jpmorgan-mastercard-and-ripple-complete-cross-border-tokenized-treasury-settlement/">JPMorgan, Mastercard and Ripple complete cross-border tokenized Treasury settlement</a>, CryptoSlate</li>
 <li><a href="https://coinedition.com/jpmorgan-and-dbs-launch-24-7-cross-border-tokenized-dollar-transfers/">JPMorgan and DBS launch 24/7 cross-border tokenized dollar transfers</a>, Coin Edition, November 2026</li>
-</ul></div><div class="endnav"><a class="pill pill--ghost" href="/resources/blog">← All posts</a><a class="pill pill--ghost" href="/resources/blog/boundaries-by-design">Next: Seven things AFC will never do →</a></div></article><section class="outro"><h2 class="tight"><span class="grad">Get in touch</span></h2><p class="lead">Write to us at <a href="mailto:info@arosstudio.com"><strong>info@arosstudio.com</strong></a>. Tell us who you are, your jurisdiction, and what you want to achieve.</p><div class="ctas"><a class="pill" href="mailto:info@arosstudio.com">Email Aros Studio</a><a class="pill pill--ghost" href="/contact">Contact</a></div></section></main>
+</ul></div></div><div class="lang lang-ka" lang="ka"><h2 class="ptitle">სად არ არსებობს გზა დღეს?</h2><div class="pmeta">6 December 2026 · Ketevan Arevadze</div><div class="prose"><p><strong>სრული ანალიტიკური დოკუმენტი</strong></p>
+<p>ყველა მონაცემი 2025–2026 წლებიდან. წყაროები მითითებულია ტექსტში.</p>
+<p>მთავარი სტატისტიკა ერთი შეხედვით</p>
+<ul>
+<li>
+<p><strong>$2,2</strong> ტრილიონი — დღიური FX ვაჭრობა ანგარიშსწორების რისკის გარეშე (BIS)</p>
+</li>
+<li>
+<p><strong>$500</strong> მილიარდი+ — same-day FX CLS-ის გარეთ (CLS Group)</p>
+</li>
+<li>
+<p><strong>$27</strong> ტრილიონი — გაყინული ნოსტრო/ვოსტრო ანგარიშებში (Circle)</p>
+</li>
+<li>
+<p><strong>$0,6-$5,7</strong> ტრილიონი — წლიური ზარალი ფრაგმენტაციიდან (WEF)</p>
+</li>
+<li>
+<p><strong>14%</strong> — საზღვრისგარე გადარიცხვების პირველი ვერ სრულდება (LexisNexis)</p>
+</li>
+</ul>
+<h2>რა არის „ხარვეზი" და რატომ არის ის მნიშვნელოვანი</h2>
+<p>სამყაროს ყველა მსხვილი ფინანსური სისტემა კუნძულია. კუნძულის შიგნით ყველაფერი სწრაფად, <strong>atomic settlement</strong> და საიმედოდ მუშაობს. JPMorgan მყისიერად გადარიცხავს ფულს საკუთარ კლიენტებს შორის. CLS <strong>atomic settlement</strong> ასრულებს სავალუტო ტრანზაქციებს 70-ზე მეტ წევრს შორის. Broadridge მყისიერად ამუშავებს რეპო-ოპერაციებს პლატფორმის მონაწილეებს შორის.</p>
+<p>მაგრამ როდესაც ტრანზაქცია კუნძულის ფარგლებს სცდება — ის ზღვაში ხვდება. გზების გარეშე ზღვაში. იქ არ არის <strong>atomic settlement</strong> ანგარიშსწორება. იქ არ არის ავტომატური კოორდინაცია. იქ არის კორესპონდენტი ბანკები, ხელით გაცემული ინსტრუქციები, სატელეფონო ზარები, ელ-ფოსტები, დილის შეჯერება, 1–3 სამუშაო დღის დაგვიანება, ფულის დაკარგვის რისკი რამდენიმე საათის განმავლობაში, სანამ ორივე მხარე მიღებას არ დაადასტურებს. ამ ზღვას კორესპონდენტი საბანკო სისტემა ეწოდება. და მასში ყოველდღიურად ტრილიონობით დოლარი გადის — არა იმიტომ, რომ ასე სწორია, არამედ იმიტომ, რომ სხვა გზა არ არსებობს.</p>
+<p>AFC ეს გზაა ზღვაში.</p>
+<h2>ზღვის მასშტაბი: რას ამბობს მონაცემები</h2>
+<p>სანამ თითოეულ მოთამაშეს განვიხილავთ, უნდა გავიგოთ პრობლემის სიდიდე ავტორიტეტული წყაროებით დადასტურებულ ციფრებში. საერთაშორისო ანგარიშსწორებათა ბანკი <strong>(BIS), 2022</strong> წლის დეკემბერი: სავალუტო ვაჭრობის $2,2 ტრილიონი ყოველდღიურად გადის ანგარიშსწორების რისკისგან ნებისმიერი დაცვის გარეშე. ეს ნიშნავს: ფული ერთი მხრიდან უკვე გაგზავნილია, მაგრამ მეორე მხრიდან ჯერ არ არის მიღებული. თუ ამ მომენტში კონტრაგენტთაგან ერთ-ერთი გაკოტრდება — ფული გაქრება. ამას ჰერშტატის რისკი ეწოდება, 1974 წელს გაკოტრებული გერმანული ბანკის სახელით, რომელიც ზუსტად ასეთ მომენტში დაემხო. ნახევარი საუკუნის შემდეგ $2,2 ტრილიონი დღეში კვლავ ამ რისკით მოძრაობს.</p>
+<p><strong>CLS Group, 2025:</strong> კომპანია, რომელიც სპეციალურად ამ რისკის აღმოსაფხვრელად შეიქმნა, თავად ადასტურებს, რომ მინიმუმ $500 მილიარდი same-day FX ყოველდღიურად ორმხრივად, ხელით, დაცვის გარეშე ანგარიშდება — სისტემის გარეთ.</p>
+<p>მსოფლიო ეკონომიკური ფორუმი <strong>Oliver Wyman</strong>-თან ერთად, 2025 წლის იანვარი: მსოფლიო ფინანსური სისტემის ფრაგმენტაცია ღირს $0,6-დან $5,7 ტრილიონამდე წელიწადში — სცენარის მიხედვით. ეს არ არის აბსტრაქტული შეფასება: ეს რეალური ზარალია სატრანზაქციო ხარჯებზე, გაყინულ კაპიტალზე, გაცდენილ გარიგებებზე. <strong>Circle</strong>, 2025 წლის მარტი: $27 ტრილიონი გლობალურად გაყინულია ნოსტრო- და ვოსტრო-ანგარიშებში — წინასწარ დაფინანსებულ ბუფერებში, რომლებსაც ბანკები უცხოურ ვალუტებში ინახავენ, რათა საერთაშორისო გადარიცხვებს საერთოდ შეძლებდნენ. ეს ტრილიონები არ მუშაობს და შემოსავალს არ ქმნის.</p>
+<p><strong>SWIFT:</strong> ბანკები $1,6 მილიარდზე მეტს ხარჯავენ წელიწადში მხოლოდ გადარიცხვების გამოძიებაზე, რომლებიც გაჩერდა ან ვერ მიაღწია. უმსხვილეს ბანკებს $20 მილიონზე მეტი ჯდება წელიწადში მხოლოდ ჯარიმებსა და საურავებში ასეთ შემთხვევებზე.</p>
+<p><strong>LexisNexis Risk Solutions:</strong> საზღვრისგარე გადარიცხვების 14% პირველი მცდელობიდან ვერ სრულდება — დაბრუნებით, შეცდომით, დაგვიანებით. თითოეული ასეთი შემთხვევა საშუალოდ $12-ს ღირს გასწორებისთვის.</p>
+<p>ეს და არის ზღვა. ახლა განვიხილოთ თითოეული კუნძული და მისი სანაპირო ზოლი.</p>
+<h2>პლატფორმების შედარება</h2>
+<table>
+<thead>
+<tr>
+<th>პლატფორმა</th>
+<th>დღიური მოცულობა</th>
+<th>მთავარი პრობლემა</th>
+<th>AFC-ის როლი</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JPMorgan Kinexys</td>
+<td>$5+ მილიარდი</td>
+<td>მხოლოდ JPM კლიენტებს შორის</td>
+<td>კავშირი სხვა ბანკებთან</td>
+</tr>
+<tr>
+<td>CLS Group</td>
+<td>$7,9 ტრილიონი</td>
+<td>$500მ+ same-day დაუცველი</td>
+<td>PvP same-day FX-სთვის</td>
+</tr>
+<tr>
+<td>Broadridge DLR</td>
+<td>$368 მილიარდი</td>
+<td>ფულადი ფეხი გარე სისტემაში</td>
+<td>atomic settlement DvP ორქესტრაცია</td>
+</tr>
+<tr>
+<td>Citi Token Services</td>
+<td>250+ ბანკი</td>
+<td>მიმღები თავად წყვეტს დროს</td>
+<td>დეტერმინირებული დადასტურება</td>
+</tr>
+<tr>
+<td>HSBC Orion</td>
+<td>$3,5 მილიარდი</td>
+<td>ობლიგაცია ≠ ფული</td>
+<td>atomic settlement DvP</td>
+</tr>
+<tr>
+<td>Ondo Finance</td>
+<td>$770 მილიონი TVL</td>
+<td>4 მხარე ერთი ტრანზაქციისთვის</td>
+<td>ერთი API გამოძახება</td>
+</tr>
+<tr>
+<td>BlackRock BUIDL</td>
+<td>$2,5 მილიარდი AUM</td>
+<td>9 ქსელი, ფიატი გარეთ</td>
+<td>on-chain → ბანკი</td>
+</tr>
+<tr>
+<td>Partior</td>
+<td>$1 მილიარდი+</td>
+<td>მხოლოდ 3 ვალუტა</td>
+<td>საზღვრის გარეთ ოპერაციები</td>
+</tr>
+<tr>
+<td>HKMA EnsembleTX</td>
+<td>7 ბანკი</td>
+<td>7 ცალკე სისტემა</td>
+<td>ტრანსგრანიკული კოორდინაცია</td>
+</tr>
+<tr>
+<td>DLR + HQLAX</td>
+<td>N/A</td>
+<td>გირაო 2 სისტემაში</td>
+<td>atomic settlement გაცვლა</td>
+</tr>
+</tbody>
+</table>
+<h2>1. JPMorgan Kinexys — $5+ მილიარდი დღეში, და მაინც ებმება</h2>
+<h3>რა არის Kinexys</h3>
+<p>JPMorgan-მა შექმნა საკუთარი ბლოქჩეინ-სისტემა საკუთარ კლიენტებს შორის მყისიერი ანგარიშსწორებისთვის. სისტემას Kinexys Digital Payments ეწოდება, და მის შიგნით მუშაობს JPM Coin (JPMD) — ციფრული ტოკენი, რომელიც JPMorgan-ის ბალანსზე დოლარს წარმოადგენს. Siemens, Trafigura, FedEx, Mitsubishi და ასობით სხვა მსხვილი კორპორაცია იყენებს მას JPMorgan-ის ანგარიშებს შორის მყისიერი გადარიცხვებისთვის, 24 საათი, კვირაში 7 დღე. ეს შესანიშნავად მუშაობს.</p>
+<p>2026 წლის მაისისთვის Kinexys-მა $3 ტრილიონზე მეტი ტრანზაქცია დაამუშავა კუმულაციურ ჯამში. საშუალო დღიური მოცულობა $5 მილიარდს გადასცდა.</p>
+<p>JPMorgan-ს სურს ეს $10 მილიარდამდე გაორმაგდეს.</p>
+<h3>სად იწყება ხარვეზი</h3>
+<p>აი, სად არის პრობლემა: JPMD JPMorgan-ის ტოკენია. ის მხოლოდ JPMorgan- ის სისტემაში არსებობს. თუ JPMorgan-ის კლიენტს სურს DBS-ის, ან HSBC-ის, ან მსოფლიოს ნებისმიერი სხვა ბანკის კლიენტს გადაუხადოს — JPMD იქ ვერ აღწევს. რა ხდება ნაცვლად? ტრანზაქცია Kinexys-დან გამოდის და ჩვეულებრივ კორესპონდენტ საბანკო სისტემაში გადადის. ყველა მისი „სიამოვნებით": SWIFT-შეტყობინება, შუამავლები, დაგვიანება, გაურკვევლობა, რისკი.</p>
+<p>JPMorgan-მა ეს პრობლემა საჯაროდ აღიარა. 2025 წლის ნოემბერში ბანკმა DBS-თან ერთობლივი ინტეროპერაბელობის ჩარჩოს შემუშავება გამოაცხადა — რათა JPMorgan-ის კლიენტმა DBS-ის კლიენტს Base ბლოქჩეინზე JPMD-ის მეშვეობით გადაუხადოს. ეს პირველი ორმხრივი ხიდია. ერთი. მსოფლიოს ათასობით ბანკიდან. Ledger Insights-ის ძირითადი ციტატა: „არსებული ერთბანკიანი გადაწყვეტილებები ტოკენიზებულ დეპოზიტებზე მუშაობს მხოლოდ ერთი ბანკის კლიენტებს შორის". ეს პირდაპირი აღიარებაა: კუნძულები არსებობს, მათ შორის გზები კი — არა.</p>
+<h3>რა დგას გარანტიაზე</h3>
+<p>Kinexys-ის ნაკადების ის წილი, რომელიც გარე კორესპონდენტ საბანკო სისტემაში მიდის, JPMorgan-ს საჯაროდ არ გაუმჟღავნებია. მაგრამ ლოგიკა მარტივია: JPMorgan-ს ათასობით კორპორატიული კლიენტი ჰყავს, რომლებიც სხვა ათასობით კლიენტს სხვა ბანკებში უხდიან. თუნდაც $5 მილიარდის დღიური მოცულობის 20% გარეთ გადის — ეს $1 მილიარდია დღეში, რომელიც ყოველდღე ხელით კორესპონდენტ სარელსო გზაზე გადის.</p>
+<h3>რას აკეთებს AFC</h3>
+<p>AFC Kinexys-ის გვერდით დგება, როგორც გამოძახებადი გაფართოება. როდესაც JPMorgan-ის კლიენტი Kinexys-ის მეშვეობით X ბანკის კლიენტს უხდის — კორესპონდენტ ზღვაში გასვლის ნაცვლად, Kinexys AFC-ს API-ის გავლით იძახებს. AFC ოკრეცტრირებს ტრანზაქციას: კოორდინირებს ორივე მხარეს, უზრუნველყოფს <strong>atomic settlement</strong>, Kinexys-ს ანგარიშსწორების დადასტურებას უბრუნებს. JPMorgan ათასობით ბანკთან ორმხრივ ხიდს არ აშენებს. ის ერთხელ AFC-ს უკავშირდება — და ყველასთან წვდომა ეძლევა.</p>
+<h2>2. CLS Group — $7,9 ტრილიონი დღეში, და $500 მილიარდი+ მაინც დაუცველი</h2>
+<h3>რა არის CLS</h3>
+<p>CLS (Continuous Linked Settlement) — ეს ფინანსური ინფრასტრუქტურაა, სპეციალურად შექმნილი სავალუტო ვაჭრობაში ჰერშტატის რისკის აღმოსაფხვრელად. პრინციპი მარტივია: იმის ნაცვლად, რომ თითოეული კონტრაგენტი ფულს ცალ-ცალკე გაგზავნიდეს, მეორე მხარის არ გადახდის რისკით, CLS ორივე მხარეს ერთდროულად იღებს და <strong>atomic settlement</strong> ახდენს ანგარიშსწორებას — ორივე ან არცერთი. ამას PvP ეწოდება: Payment versus Payment.</p>
+<p>CLS 2002 წლიდან მუშაობს. 2025 წლისთვის მასში $7,9 ტრილიონი დღეში 18 ვალუტაში გადის. ეს CLS-ის ადრესებადი ბაზრის დაახლოებით 90%-ს ფარავს.</p>
+<h3>სად იწყება ხარვეზი</h3>
+<p>საკვანძო სიტყვებია — „CLS-ის ადრესებადი" და „18 ვალუტა". ამ 18 ვალუტისა და ამ საზღვრების გარეთ — უზარმაზარი ბაზარია, რომელსაც CLS არ ფარავს.</p>
+<p>CLS-მა 2025 წელს თავად გამოაქვეყნა ანგარიში (ShapingFX სერია) კონკრეტული ციფრით: მინიმუმ <strong>$500</strong> მილიარდი same-day სავალუტო ბაზრის დღეში ორმხრივად, PvP-დაცვის გარეშე, CLS-ის სისტემის გარეთ ანგარიშდება. ეს ოფიციალური ციფრია თავად CLS-ისგან.</p>
+<p>რა ოპერაციებია ეს? Same-day FX — გარიგებები, რომლებიც ფორდება და იმავე დღეს უნდა ანგარიშდეს. CLS ვიწრო დროის ფანჯარაში დღეში ერთხელ მუშაობს. Same-day ამ ფანჯარაში უბრალოდ ვერ ეტევა. ამიტომ $500 მილიარდი ყოველდღე ბანკებს შორის ორმხრივი შეთანხმებებით გადის — შენ დოლარებს მიგზავნი, მე ევროებს, და ვიმედოვნებთ, რომ ორივე არ გავკოტრდებით, სანამ ფული გზაშია.</p>
+<p>გარდა ამისა, BIS-ის უფრო ფართო ციფრი არსებობს: $2,2 ტრილიონი დღეში საერთო FX-ბრუნვის ანგარიშსწორების რისკის ქვეშ იმყოფება — მათ შორის განვითარებადი ბაზრების ვალუტები, რომლებიც CLS-ში საერთოდ არ შედის.</p>
+<h3>ხელით ანგარიშსწორების ღირებულება</h3>
+<p>CLS-ის გარეთ ყოველი დოლარი ანგარიშსწორების პერიოდის განმავლობაში სრულ პრინციპიულ რისკს ატარებს. $500 მილიარდისთვის დღეში რამდენიმე საათის ტიპური რისკის ფანჯარით — ეს ასობით მილიარდის პოტენციური ზარალია, თუ რამე გაფუჭდება. ბანკები ამ რისკისგან კონტრაგენტის ლიმიტებით, გირაოებით, მონიტორინგის საოპერაციო რესურსებით იზღვევენ.</p>
+<h3>რას აკეთებს AFC</h3>
+<p>AFC-ს შეუძლია PvP-მსგავსი მექანიზმის ორქესტრირება same-day FX-ისა და CLS-ში არარსებული EM-ვალუტებისთვის. ორ ბანკს, რომლებსაც ტენგეში ან დირჰამში სავალუტო სვოპის ჩატარება სურთ, დღეს <strong>atomic settlement</strong> გზა არ გააჩნიათ. AFC ამ გზას ქმნის: ყოველი ბანკის API-გამოძახებით ორივე მხარეს სინქრონიზებს, ფინალობას ორივე მხარეს ერთდროულად ადასტურებს.</p>
+<h2>3. Broadridge DLR — $368 მილიარდი დღეში, და ყოველ დღე ხიდი სჭირდება</h2>
+<h3>რა არის Broadridge DLR</h3>
+<p>Broadridge Distributed Ledger Repo (DLR) — მსოფლიოში უმსხვილესი ინსტიტუციური DLT-პლატფორმა რეპო-ოპერაციებისთვის. რეპო (sale and repurchase agreement) — ეს მოკლევადიანი სესხია ფასიანი ქაღალდების გირაოს სანაცვლოდ. ბანკი A ობლიგაციებს ბანკ B-ს ყიდის ვალდებულებით, რომ ხვალ ისევ გამოისყიდის. DLR-მა ეს პროცესი ავტომატიზირა და ტოკენიზება მოახდინა.</p>
+<p>2026 წლის აპრილისთვის DLR $368 მილიარდს დღეში ამუშავებს — საშუალო დღიური მოცულობა წელიწადში 268%-ით გაიზარდა. ეს ექსპერიმენტი არ არის. ეს საწარმოო სისტემაა ყოველდღიურად ასობით მილიარდი დოლარით.</p>
+<h3>სად იწყება ხარვეზი</h3>
+<p>რეპო ორმხრივი ოპერაციაა: ფასიანი ქაღალდების მოძრაობა (გირაოს ფეხი) და ფულის მოძრაობა (ფულადი ფეხი). DLR გირაოს ფეხს შესანიშნავად ამუშავებს. მაგრამ ფულადი ფეხი — ეს პრობლემაა.</p>
+<p>რეპოს ანგარიშსწორებისთვის ფული საბანკო სისტემიდან უნდა მოვიდეს. როდესაც ეს სისტემა DLR-ის გარეთ არის — ხოლო ხშირად არის — ხიდი სჭირდება. სწორედ ამიტომ 2025 წლის აპრილში Broadridge-მა Fnality-თან ერთობლივი დემონსტრაცია ჩაატარა: real-time DvP (Delivery versus Payment) შიდადღიური რეპო-ტრანზაქციებისთვის. ეს დემონსტრაცია რას ახდენდა? ის DLR-ს (გირაოს ფეხი) და ცენტრალური ბანკის ფულადი ანგარიშების (ფულადი ფეხი) შორის ხიდის შექმნას ცდილობდა. ამ დემონსტრამდე — ხიდი არ იყო. ხელით კოორდინაცია იყო.</p>
+<p>2026 წლის აპრილში Broadridge-მა HQLAX-ში ინვესტიცია განახორციელა — გირაოს მობილობის პლატფორმაში — სწორედ DLR-სა და სხვა სისტემებს შორის გირაოების გადასაადგილებლად. ეს ინვესტიციის თავად ფაქტი ამბობს: პრობლემა რეალურია და გადაუჭრელი.</p>
+<h3>პრობლემის მასშტაბი</h3>
+<p>$368 მილიარდი რეპო-ოპერაციები დღეში ყოველ 24–48 საათში იხსნება და იკეტება. ყოველ ჯერზე, როდესაც ფულადი ფეხი სისტემის საზღვრის გადასვლას ითხოვს — ხელით კოორდინაცია იწყება. ამ ჯვარედინი სისტემური ნაკადის კონკრეტული მოცულობა Broadridge-ს საჯაროდ არ გაუმჟღავნებია, მაგრამ სტრუქტურულად ის არსებობს ყოველი ოპერაციის დროს, სადაც ორივე ფეხი ერთ სისტემაში არ არის.</p>
+<h3>რას აკეთებს AFC</h3>
+<p>AFC <strong>atomic settlement</strong> DvP-ს ორკესტრირებს: გირაოს ფეხი DLR-ით მოძრაობს, ფულადი ფეხი გარე სისტემით, AFC ორივე ფინალობას ერთდროულად კოორდინირებს. ბანკი-ინიციატორი AFC-ს იძახებს, AFC ამოწმებს ორივე ფეხის მზადყოფნას და სინქრონულად იძლევა სტარტს. Broadridge იღებს იმას, რასაც Fnality-თან ერთად უკვე ცდილობს — მხოლოდ ნებისმიერი ფულადი სისტემისთვის, და არა მხოლოდ ერთისთვის.</p>
+<h2>4. Citi Token Services — 250+ ბანკი, და თითოეული თავად წყვეტს</h2>
+<h3>რა არის Citi Token Services</h3>
+<p>Citi Token Services (CTS) — Citibank-ის პლატფორმაა ტოკენიზებული დეპოზიტებისა და ბანკთაშორისი გადარიცხვებისთვის. 2025 წლის სექტემბერში Citi-მ მისი ინტეგრაციის შესახებ 24/7 USD Clearing სისტემასთან გამოაცხადა, რომელიც 40-ზე მეტ ქვეყანაში 250-ზე მეტ ბანკს მოიცავს. ეს უზარმაზარი ქსელია. Citi ამას „ინდუსტრიულ გარღვევად" პოზიციონებს — ტოკენიზებული სერვისების პირველი ინტეგრაცია საათის გარშემო კლირინგთან.</p>
+<h3>სად იწყება ხარვეზი</h3>
+<p>Citi-მ პრობლემა ნებისმიერ ანალიტიკოსზე უკეთ აღწერა. როდესაც Citi-ს კლიენტი CTS-ის გავლით სხვა ბანკის კლიენტს ფულს უგზავნის — მიმღები ბანკი თავად წყვეტს, სახსრები მყისიერად ჩარიცხოს თუ არა. <strong>atomic settlement</strong> არ არსებობს. გარანტია არ არსებობს. მიმღები ბანკი ამას შეიძლება საათში ან დღეში დაამუშავოს — ეს მისი გადაწყვეტილებაა.</p>
+<p>ეს ნიშნავს: Citi-ს მხრიდან ტოკენიზაციის მიუხედავად, ანგარიშსწორების საბოლოო ფეხი განუსაზღვრელი რჩება. კორპორატიულ ხაზინადარს ზუსტად არ იცის, როდის მიაღწევს ფული. ეს ლიკვიდობის მართვის, შეჯერების, ნდობის პრობლემას ქმნის.</p>
+<p>Citi-ს ლიკვიდობის მართვის სერვისების გლობალური ხელმძღვანელი სტივენ რენდალი ინტერვიუში პირდაპირ თქვა: ადრე ხაზინადარს, რომელსაც სამშაბათს ფული სჭირდებოდა ორშაბათის დღესასწაულის შემდეგ, პარასკევს უნდა ეფინანსებინა — ფული სამი დღით იყინებოდა. CTS ამ პრობლემას Citi-ის შიგნით აგვარებს. მაგრამ სხვა ბანკებთან საზღვარზე პრობლემა რჩება.</p>
+<h3>ხელით პროცესის ღირებულება</h3>
+<p>250 ბანკი 40 ქვეყანაში — ეს Citi-ს კორპორატიული კლიენტების ათასობით ყოველდღიური ბანკთაშორისი ტრანზაქციაა. მიმღებ ბანკში გაგზავნილი ყოველი ტრანზაქცია, რომელიც „თავად წყვეტს" — ეს პოტენციური დაგვიანებაა, ტელეფონის ზარის, წერილის, ხელით დადასტურების პოტენციური საჭიროება. Citi-ს ხელით ჩარევის კონკრეტული დღიური მოცულობა არ ქვეყნდება, მაგრამ ის სტრუქტურულად არსებობს სინქრონიზებული ქსელის ფარგლებს გარეთ ყოველი ტრანზაქციისას.</p>
+<h3>რას აკეთებს AFC</h3>
+<p>AFC Citi-ს გაგზავნასა და სხვა ბანკში მიღებას შორის დგება. როდესაც Citi AFC- ის გავლით გადახდას იწყებს — AFC მხოლოდ მარშრუტიზაციას არ ახდენს: AFC უზრუნველყოფს, რომ ანგარიშსწორება მიმღებ ბანკს მოხდა და დეტერმინირებულ დადასტურებას უბრუნებს. ხაზინადარისთვის ეს ნიშნავს: ის ზუსტ მომენტს იცის, როდის მიაღწია ფულმა. არა „მიმღები ბანკის გადაწყვეტილებაზე დამოკიდებული", არამედ კონკრეტული დროის ნიშნული.</p>
+<h2>5. HSBC Orion — $3,5 მილიარდი ობლიგაციები, და ფული მათთვის არ არის</h2>
+<h3>რა არის HSBC Orion</h3>
+<p>HSBC Orion — ციფრული ობლიგაციების გამოშვებისა და სერვისირების პლატფორმაა. 2026 წლისთვის მასით $3,5 მილიარდზე მეტი ციფრული სასესხო ინსტრუმენტი გამოუშვეს: სუვერენული, სუპრანაციონალური, კორპორატიული. 2026 წლის თებერვალში HSBC შეირჩა UK DIGIT-ის პლატფორმად — დიდი ბრიტანეთის მთავრობის პილოტური პროგრამა ციფრული სახელმწიფო ობლიგაციებზე (gilts).</p>
+<h3>სად იწყება ხარვეზი</h3>
+<p>ეს „მიწოდება გადახდის სანაცვლოდ"-ის (Delivery versus Payment, DvP) კლასიკური პრობლემაა. ობლიგაცია Orion-ის ბლოქჩეინზეა. ფული მისთვის — საბანკო სისტემაში. როგორ გადავიტანოთ ობლიგაცია ზუსტად იმ მომენტში, როდესაც ფული გარანტირებულად მიღებულია?</p>
+<p>ტრადიციული ობლიგაციების ბაზარი ამას CSD-ების (ფასიანი ქაღალდების ცენტრალური დეპოზიტარები) და ცენტრალური ბანკების ანგარიშსწორების სისტემებით წყვეტს. ეს მუშაობს — მაგრამ ეს T+2-ია, ანუ ანგარიშსწორება ორ სამუშაო დღეში. ობლიგაციების ტოკენიზაციის მთელი აზრი — ამ პროცესის დაჩქარება, <strong>atomic settlement</strong> გახდომა, რისკის შემცირება.</p>
+<p>მაგრამ როდესაც ობლიგაციის მყიდველი იმავე DLT-სისტემაში არ არის, რაც Orion — <strong>atomic settlement</strong> DvP არ არსებობს. ფული SWIFT-იდან მოდის, RTGS- იდან, სხვა ბანკიდან, დაგვიანებით. ობლიგაცია ამ მომენტისთვის შეიძლება უკვე გადაცემული იყოს — ან ჯერ არა. ხელით კოორდინაცია.</p>
+<p>სწორედ ამას გადაწყვეტს UK DIGIT: პილოტი ციფრული gilts-ის ანგარიშსწორებას ტოკენიზებული კომერციული საბანკო დეპოზიტების გამოყენებით ატარებს — ანუ ცდილობს <strong>atomic settlement</strong> DvP-ის შექმნას. მაგრამ ეს პილოტია. საწარმოო გადაწყვეტა ჯერ არ არსებობს.</p>
+<h3>ბაზრის მასშტაბი</h3>
+<p>Gilts-ის (UK სახელმწიფო ობლიგაციები) ბაზარი — £2,6 ტრილიონზე მეტი გამოუფარგავი ვალი. დღიური სავაჭრო ბრუნვა — ასობით მილიარდი ფუნტი. ამ გარიგებათაგან თითოეული დღეს T+2 დაგვიანებით ტრადიციული სისტემების გავლით ანგარიშდება. <strong>atomic settlement</strong> DvP-ზე გადასვლის პოტენციალი — უზარმაზარია.</p>
+<h3>რას აკეთებს AFC</h3>
+<p>AFC ფულად ფეხს ორკესტრირებს, როდესაც ობლიგაციის მყიდველი სხვა სისტემაშია. Orion AFC-ს გარიგების დროს იძახებს, AFC კოორდინირებს ფულის მოძრაობას მყიდველის სისტემიდან და ობლიგაციის მოძრაობას Orion-ში <strong>atomic settlement</strong>. იაპონელი მყიდველი, ობლიგაცია ლონდონში, ფული იენებში — AFC ამას ერთი სინქრონიზებული მოქმედებით ახდენს.</p>
+<h2>6. Ondo Finance — 4 მხარის პილოტი, რომელიც პროდუქტი უნდა გახდეს</h2>
+<h3>რა არის Ondo Finance</h3>
+<p>Ondo Finance — ტოკენიზებული US Treasuries-ის წამყვანი პროვაიდერია. მთავარი პროდუქტები: OUSG (ტოკენიზებული მოკლევადიანი US Treasury fund) TVL-ით დაახლოებით $770 მილიონი, და Ondo Global Markets — ტოკენიზებული აქციებისა და ETF-ების პლატფორმა TVL-ით $1 მილიარდზე მეტი. Ondo-ს ტოკენიზებული Treasuries-ის ბაზრის 70%-ზე მეტი უჭირავს.</p>
+<p>მსოფლიოს ინვესტორები OUSG-ს ყიდულობენ, რათა USD-დოლარიანი სარგებელი ბანკში კი არ ინახონ, არამედ უფრო მოქნილ on-chain ფორმატში. სახსრები რომ დასჭირდეთ — OUSG-ს გამოსყიდვას (redemption) ახდენენ.</p>
+<h3>სად იწყება ხარვეზი</h3>
+<p>2026 წლის 6 მაისს Ondo-მ JPMorgan Kinexys-თან, Mastercard MTN-სა და Ripple-თან ერთად მსოფლიოში პირველი ტრანსგრანიკული ბანკთაშორისი ტოკენიზებული US Treasuries-ის გამოსყიდვა ჩაატარა. ღონისძიება გარღვევად გამოაცხადეს. და ტექნიკურად ეს გარღვევა იყო. მაგრამ ვნახოთ, როგორ მუშაობდა ეს მექანიკურად. ეს პატიოსანი შეხედულებაა PR-ის გარეშე:</p>
+<ol>
+<li>
+<p>Ripple-მა OUSG XRP Ledger-ზე გამოისყიდა</p>
+</li>
+<li>
+<p>Ondo-მ გამოსყიდვა დაამუშავა და ფიატური გადახდის ინსტრუქცია შექმნა</p>
+</li>
+<li>
+<p>ინსტრუქცია Mastercard Multi-Token Network-ის (MTN) გავლით გავიდა</p>
+</li>
+<li>
+<p>MTN-მა ის Kinexys-ში გადაამისამართა</p>
+</li>
+<li>
+<p>Kinexys-მა Ondo-ს Blockchain Deposit Account დებეტი გაუსვა</p>
+</li>
+<li>
+<p>ფული სინგაპურში Ripple-ს საბანკო ანგარიშზე შევიდა <strong>JPMorgan</strong>-ის კორესპონდენტი ქსელის გავლით</p>
+</li>
+</ol>
+<p>ბლოქჩეინ-ფეხი 5 წამზე ნაკლები დაიკავა. მაგრამ საბოლოო ფეხი — კვლავ კორესპონდენტი ქსელის გავლით. და რაც მთავარია: ამის საერთოდ შესაძლებლად, ოთხი ცალკეული კომპანია დასჭირდა, სპეციალურად ამ პილოტისთვის შეთანხმებული.</p>
+<p>ეს პროდუქტი არ არის. ეს დემონსტრაციაა, რომ „გზა არ არის"-ის სიტუაცია მტკივნეულია და გზის აშენება შეიძლება — მაგრამ ყოველ ჯერზე ის ნაწილებიდან ხელახლა უნდა შეიკრას.</p>
+<h3>პრობლემის მასშტაბი</h3>
+<p>$770 მილიონი TVL-ით, რამდენიმე კვირის საშუალო განთავსების ვადით — OUSG-ს ყოველდღიური გამოსყიდვის მოცულობა ათობით მილიონ დოლარს შეადგენს. ამ გამოსყიდვათაგან თითოეული დღეს ან ნელი ტრადიციული არხების გავლით გადის (T+1-T+2), ან აღწერილი პილოტის მსგავს სპეციალურ ორგანიზაციას ითხოვს. ავტომატიზებული სტანდარტული გზა არ არსებობს.</p>
+<h3>რას აკეთებს AFC</h3>
+<p>AFC ოთხმხარიანი პილოტის ჩანაცვლებას ახდენს ერთი API-გამოძახებით. როდესაც OUSG-ს ნებისმიერ მფლობელს სურს ტოკენები ნებისმიერ ფიატურ ვალუტაში ნებისმიერ ბანკში ანგარიშზე გამოისყიდოს — Ondo AFC-ს იძახებს. AFC ბლოქჩეინ-ფეხსა და ფიატურ ფეხს ერთდროულად ორკესტრირებს, დადასტურებას უბრუნებს. არანაირი სპეციალური შეთანხმება. არანაირი ოთხი მხარე. ერთი გამოძახება.</p>
+<h2>7. BlackRock BUIDL — $2,5+ მილიარდი 9 ქსელზე, და ფული გასვლისას ებმება</h2>
+<h3>რა არის BlackRock BUIDL</h3>
+<p>BUIDL (BlackRock USD Institutional Digital Liquidity Fund) — ფულადი ბაზრის ტოკენიზებული ფონდია BlackRock-ის, მსოფლიოს უმსხვილესი მართვის კომპანიის, მართვის ქვეშ. ფონდის AUM 2026 წლის მაისისთვის დაახლოებით $2,5–2,9 მილიარდი იყო. BUIDL 9 ბლოქჩეინზეა განთავსებული Wormhole-ის მეშვეობით: Arbitrum, Aptos, Avalanche, BNB Chain, Ethereum, Optimism, Polygon, Solana.</p>
+<p>ინსტიტუციური ინვესტორები BUIDL-ს კრიპტო-ბირჟებზე yield-bearing (შემოსავლის მომტანი) გირაოს სახით იყენებენ. BUIDL საზღვრო უზრუნველყოფის სახით Binance, Deribit, Crypto.com-ზე მიიღება.</p>
+<h3>სად იწყება ხარვეზი</h3>
+<p>ხარვეზის ორი წერტილია.</p>
+<p>პირველი — ქსელთაშორისი გადარიცხვები. როდესაც ინვესტორს სურს BUIDL Ethereum-დან Solana-ზე გადაიტანოს — ეს Wormhole-ის გავლით ქსელთაშორის ოპერაციას ითხოვს. Wormhole ტოკენის მოძრაობას წყვეტს, მაგრამ არ წყვეტს, რომ ფული <strong>atomic settlement</strong> უნდა მოძრაობდეს მასთან ერთად.</p>
+<p>მეორე — ფიატად გამოსყიდვა. როდესაც ინვესტორს სურს BUIDL-დან რეალურ დოლარებში გამოვიდეს — ფული on-chain სამყაროდან საბანკო ანგარიშზე უნდა მოვიდეს. BlackRock-მა ეს Circle-ის გავლით მოაწყო: BUIDL სპეციალური pool-ის მეშვეობით USDC-ში მყისიერად შეიძლება გაცვალო. მაგრამ USDC საბანკო ანგარიში არ არის. შემდგომი USDC → რეალური დოლარები → ბანკი ტრადიციული სარელსო გზის გავლით კვლავ გადის.</p>
+<h3>პრობლემის მასშტაბი</h3>
+<p>BUIDL-ის ყოველთვიური დივიდენდები $4–8 მილიონია — ეს ყოველთვიური ფულის მოძრაობის ინდიკატორია ფონდში და მისგან. თითოეული მსხვილი შემოსვლა და გასვლა პოტენციური ქსელთაშორისი ანგარიშსწორებაა.</p>
+<h3>რას აკეთებს AFC</h3>
+<p>AFC BUIDL-დან ნებისმიერ სამიზნე სისტემამდე გასვლის ორკესტრირებას ახდენს: კონკრეტული ბანკის ანგარიშზე კონკრეტულ იურისდიქციაში. BlackRock AFC-ს მსხვილი გამოსყიდვებისას იძახებს, AFC on-chain-დან ინვესტორის კონკრეტული ბანკამდე მოძრაობას ხელით ჩარევის გარეშე ორკესტრირებს.</p>
+<h2>8. Partior — ცოცხალი სისტემა, რომელიც ვალუტების კედელში ებმება</h2>
+<h3>რა არის Partior</h3>
+<p>Partior — ბლოქჩეინ-ანგარიშსწორების პლატფორმაა, ერთობლივად შექმნილი JPMorgan-ის, DBS-ის, Standard Chartered-ისა და Temasek-ის მიერ. 2024 წელს Deutsche Bank EUR-ის ანგარიშსწორების ბანკად შეუერთდა. სისტემა live რეჟიმში USD-ისთვის, EUR-ისა და SGD-ისთვის მუშაობს. კუმულაციური მოცულობა $1 მილიარდს გადასცდა.</p>
+<p>2025 წლის ივნისში Partior FX PvP-ანგარიშსწორებისთვის OSTTRA/Baton-ს დაუკავშირდა — ქსელი, რომელმაც $13 ტრილიონი ტრანზაქცია უკვე დაამუშავა.</p>
+<h3>სად იწყება ხარვეზი</h3>
+<p>Partior სამი ვალუტისთვის მუშაობს: დოლარი, ევრო, სინგაპური დოლარი. Partior-ის მონაწილე — მხოლოდ ქსელის წევრი ბანკები. იენებში, ფუნტებში, დირჰამებში, რეალებში, ვონებში ან ათობით სხვა ვალუტაში, რომლებიც დაგეგმილია, მაგრამ ჯერ არ გამოშვებულა — ტრანზაქცია Partior-იდან კორესპონდენტ საბანკო სისტემაში გადის.</p>
+<p>ან როდესაც Partior-ის წევრი არ არის ის ბანკი, რომელსაც გადახდა სჭირდება. ეს მსოფლიოს ბანკების უმრავლესობაა.</p>
+<p>ქსელი გეგმავს AED, AUD, BRL, CAD, CNH, GBP, JPY, MYR, QAR, SAR-ის დამატებას. მაგრამ „გეგმავს" და „მუშაობს" განსხვავებული რამეებია. სანამ ეს ვალუტები არ გაჩნდება — ყოველი გადახდა ძველ სარელსო გზაზე მიდის.</p>
+<h3>რას აკეთებს AFC</h3>
+<p>AFC Partior-ის საზღვარზე გადახდებს ორკესტრირებს: როდესაც Partior-ის მონაწილე მხარდაუჭერ ვალუტაში ან ქსელის წევრობის გარეშე ბანკს უხდის — Partior AFC-ს იძახებს, AFC სამიზნე სისტემამდე გზას პოულობს და ანგარიშსწორების სტატუსს უბრუნებს. Partior საკლუბო სიის გაფართოების ლოდინის გარეშე კოვერტაჟს იღებს.</p>
+<h2>9. HKMA EnsembleTX — 7 ცალ-ცალკე რეესტრი, ერთი ანგარიშსწორების ფენა</h2>
+<h3>რა არის HKMA EnsembleTX</h3>
+<p>2025 წლის ნოემბერში ჰონგ-კონგის მონეტარული მმართველობამ (HKMA) EnsembleTX გაუშვა — Project Ensemble-ის ფარგლებში რეალური ტრანზაქციების ფაზა. შვიდი ბანკი (HSBC, Standard Chartered HK, Bank of China HK, China Construction Bank Asia, Fubon, Fusion, Bank of East Asia) პლუს BlackRock, Franklin Templeton, HKEX და Ant პილოტში მონაწილეობს.</p>
+<p>პირველი ცოცხალი გარიგება: HSBC-მ HK$3,8 მილიონი (~$490,000) გადარიცხა Ant International-ისთვის სხვა ბანკის საფულეში.</p>
+<h3>სად იწყება ხარვეზი</h3>
+<p>EnsembleTX-ის სტრუქტურული თავისებურება: შვიდი ბანკიდან თითოეული საკუთარ DLT-ინფრასტრუქტურას მართავს. ეს ერთი საერთო სისტემა არ არის. ეს შვიდი ცალ-ცალკე სისტემაა, რომლებიც ერთმანეთთან შეთანხმებას ცდილობს.</p>
+<p>ბანკთაშორისი ანგარიშსწორება HKD RTGS-ის გავლით მიდის — ცენტრალური ბანკის ტრადიციული რეალური დროის სისტემა. ბლოქჩეინის გაგებით ეს <strong>atomic settlement</strong> არ არის. HKMA მომავალში CeBM-ზე (Central Bank digital Money) განახლებას გეგმავს 24/7 ფინალობისთვის — მაგრამ ეს მომავალშია.</p>
+<p>მეორე ხარვეზი — ტრანსგრანიკული. როდესაც BlackRock-ს ან Franklin Templeton-ს სურს BUIDL-ით ან BENJI-ით ოპერაციის ჩატარება, რომელიც ჰონგ- კონგს ეხება, მაგრამ ერთ-ერთი ფეხი სხვა იურისდიქციაშია — ეს ხელმეორე ხელით კოორდინაცია.</p>
+<h3>რას აკეთებს AFC</h3>
+<p>AFC EnsembleTX-ის ოპერაციების ტრანსგრანიკულ ფეხს ორკესტრირებს: როდესაც გარიგება ჰონგ-კონგის პერიმეტრს სცდება, AFC გარე სისტემებთან კოორდინირებს. ამასთან ჰონგ-კონგის შიგნით EnsembleTX სუვერენული რჩება — AFC მხოლოდ საზღვარზე დგება.</p>
+<h2>10. DLR + HQLAX — გირაოები სისტემებს შორის გაჭედილი</h2>
+<h3>რა არის HQLAX და რატომ სჭირდება ეს კავშირი</h3>
+<p>HQLAX — გირაოს მობილობის პლატფორმაა. ბანკები მაღალხარისხოვან ლიკვიდურ აქტივებს (ობლიგაციები, ETF-ები) სხვადასხვა კასტოდიალურ ქსელებში ინახავენ. ზოგჯერ ეს აქტივები ერთი სისტემიდან მეორეში სწრაფად გადატანა სჭირდება — მაგალითად, margin call-ის შესასრულებლად.</p>
+<p>2026 წლის აპრილში Broadridge-მა HQLAX-ში ინვესტიცია განახორციელა. ეს პრობლემის პირდაპირი აღიარებაა: DLR-ში გირაოს ზოგჯერ სხვა სისტემებში გადატანა სჭირდება, და ეს პროცესი დღეს ავტომატიზებული სახით არარსებული ქსელთაშორის კოორდინაციას ითხოვს.</p>
+<h3>სად იწყება ხარვეზი</h3>
+<p>DLR-ში გირაო — Broadridge-ის ბლოქჩეინზე ტოკენია. HQLAX-ში გირაო — სხვა სისტემაში ჩანაწერია. ბანკს სურს გირაო ერთიდან მეორეში გადაიტანოს — <strong>atomic settlement</strong> გაცვლა სჭირდება. <strong>atomic settlement</strong> გარეშე რისკი არსებობს: ერთი სისტემიდან გამოტანასა და მეორეში ჩარიცხვას შორის პერიოდში გირაო ჰაერში ჩამოკიდებულია.</p>
+<h3>რას აკეთებს AFC</h3>
+<p>AFC DLR-სა და HQLAX-სა, და სხვა სისტემებს შორის გირაოს <strong>atomic settlement</strong> გაცვლის ორკესტრირებას ახდენს: ორივე ტრანზაქცია ერთდროულად ხდება ან საერთოდ არ ხდება.</p>
+<h2>AFC ადრესებადი ბაზრის შემაჯამებელი სურათი</h2>
+<p>ყოველივე ზემოთ აღწერილის შეჯამება შემდეგ სურათს ქმნის. დამტკიცებული ხარვეზი კონკრეტული ციფრებით:</p>
+<p>დაახლოებით $2,2 ტრილიონი FX-ვაჭრობა დღეში ანგარიშსწორების რისკისგან დაცვის გარეშე — ეს BIS-ის 2022 წლის ციფრია. პლუს მინიმუმ $500 მილიარდი same-day FX CLS-ის გარეთ — ეს თავად CLS-ის 2025 წლის ციფრია. მხოლოდ FX სეგმენტში სულ: $2,5–2,7 ტრილიონი დღეში, რომელიც ყოველდღე ავტომატიზებული PvP-დაცვის გარეშე გადის.</p>
+<p>სტრუქტურული ხარვეზი ზუსტი ციფრების გარეშე:</p>
+<p>JPMorgan Kinexys, Citi Token Services, HSBC Orion, Broadridge DLR, Partior, Ondo, BUIDL, EnsembleTX — ყველა ამ სისტემისთვის ერთი რამ მართალია:</p>
+<p>ყოველი ტრანზაქცია მათი პერიმეტრის გარეთ დღეს ხელით კორესპონდენტ პროცესში მიდის. ამ ნაკადების ზუსტი მოცულობა არ ქვეყნდება, მაგრამ სტრუქტურულად ის ყოველ ქსელთაშორის ოპერაციაში არსებობს.</p>
+<p>საერთო ხარვეზის შეფასება: $2,7–3,5 ტრილიონი დღეში (±30%).</p>
+<h3>ბაზრის მოცულობის ვიზუალიზაცია</h3>
+<p><img alt="ბაზრის მოცულობის ვიზუალიზაცია" src="/blog-media/road-market.png" /></p>
+<h3>რისკების ანალიზი სისტემების მიხედვით</h3>
+<table>
+<thead>
+<tr>
+<th>პლატფორმა</th>
+<th>ტექნიკური რისკი</th>
+<th>ოპერაციული რისკი</th>
+<th>ფინანსური რისკი</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JPMorgan Kinexys</td>
+<td>ერთ ბანკზე მიჯაჭვულობა</td>
+<td>ხელით კოორდინაცია გარე გადახდებზე</td>
+<td>დაახლოებით $1B/ დღე დაუცველი</td>
+</tr>
+<tr>
+<td>CLS Group</td>
+<td>Same-day ფანჯრის შეზღუდვა</td>
+<td>EM ვალუტების გარიცხვა</td>
+<td>$500B+ დაუცველი რისკი</td>
+</tr>
+<tr>
+<td>Broadridge DLR</td>
+<td>ფულადი ფეხი გარე სისტემაში</td>
+<td>T+0 შეუძლებლობა</td>
+<td>ყოველდღიური $368B გაჭედვა</td>
+</tr>
+<tr>
+<td>Citi CTS</td>
+<td>დეტერმინიზმის ნაკლებობა</td>
+<td>250 ბანკის ხელით კოორდინაცია</td>
+<td>ლიკვიდობის მართვის გართულება</td>
+</tr>
+<tr>
+<td>HSBC Orion</td>
+<td>atomic settlement DvP-ის არარსებობა</td>
+<td>T+2 დაგვიანება</td>
+<td>£2.6T ბაზრის პოტენციალი</td>
+</tr>
+<tr>
+<td>Ondo Finance</td>
+<td>4 მხარე 1 ტრანზაქციაზე</td>
+<td>არა-სკალირებადი</td>
+<td>ყოველდღიური ათობით მილიონი</td>
+</tr>
+<tr>
+<td>BlackRock BUIDL</td>
+<td>9 ქსელი, ფიატი გარეთ</td>
+<td>USDC შუამავალი საჭირო</td>
+<td>$2.5B AUM მოძრაობა</td>
+</tr>
+<tr>
+<td>Partior</td>
+<td>მხოლოდ 3 ვალუტა</td>
+<td>წევრობის შეზღუდვა</td>
+<td>გლობალური მასშტაბის ნაკლებობა</td>
+</tr>
+</tbody>
+</table>
+<h2>AFC-ის მთავარი უპირატესობები:</h2>
+<ul>
+<li>ერთი <strong>API</strong> — ათასობით ბანკის ნაცვლად ერთი ინტეგრაცია</li>
+<li><strong>atomic settlement</strong> — ორივე ფეხი ერთდროულად ან არც ერთი</li>
+<li>რეალური დრო — წამების განმავლობაში დადასტურება</li>
+<li>გლობალური მასშტაბი — ყველა ვალუტა, ყველა სისტემა</li>
+</ul>
+<p>დოკუმენტი შედგენილია 2025–2026 წლების ვერიფიცირებული მონაცემების საფუძველზე. წყაროები: BIS Quarterly Review (2022 წლის დეკემბერი), CLS ShapingFX Report (2025), WEF/Oliver Wyman (2025 წლის იანვარი), Circle (2025 წლის მარტი), SWIFT (2025 წლის აპრილი), LexisNexis Risk Solutions, JPMorgan-ის, Citi-ის, HSBC-ის, Broadridge-ის, HKMA-ის, Ondo Finance-ის, BlackRock-ის ოფიციალური პრეს-რელიზები.</p></div></div></div><div class="endnav"><a class="pill pill--ghost" href="/resources/blog">← All posts</a><a class="pill pill--ghost" href="/resources/blog/boundaries-by-design">Next: Seven things AFC will never do →</a></div></article><section class="outro"><h2 class="tight"><span class="grad">Get in touch</span></h2><p class="lead">Write to us at <a href="mailto:info@arosstudio.com"><strong>info@arosstudio.com</strong></a>. Tell us who you are, your jurisdiction, and what you want to achieve.</p><div class="ctas"><a class="pill" href="mailto:info@arosstudio.com">Email Aros Studio</a><a class="pill pill--ghost" href="/contact">Contact</a></div></section></main>
 <footer>
   <div class="foot">
     <a href="/" aria-label="Home"><img src="/brand/aros-infinity-white.png" alt="Aros Studio"></a>
@@ -298,4 +626,4 @@ footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
 <script>document.getElementById('yr').textContent=new Date().getFullYear();
 (function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.18,rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll('.reveal,[data-reveal]').forEach(function(el){io.observe(el)})})();
-</script></body></html>
+</script><script>document.addEventListener('click',function(e){var b=e.target.closest('button[data-lang]');if(!b)return;var l=b.dataset.lang;document.querySelectorAll('.lang').forEach(function(x){x.classList.toggle('on',x.classList.contains('lang-'+l))});document.querySelectorAll('.ltoggle button').forEach(function(x){x.classList.toggle('on',x.dataset.lang===l)})})</script></body></html>
