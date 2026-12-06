@@ -81,6 +81,13 @@ export function AppHeader() {
       <nav className="site-nav__links" aria-label="Main">
         {NAV_ITEMS.map((item) => {
           const active = pathname === item.href || pathname.startsWith(item.href + '/');
+          if (item.href === '/technologic') {
+            return (
+              <a key={item.href} href={item.href} data-active="false">
+                {item.label}
+              </a>
+            );
+          }
           return (
             <Link key={item.href} href={item.href} data-active={active ? 'true' : 'false'}>
               {item.label}

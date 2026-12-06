@@ -223,13 +223,6 @@ footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
   .foot{padding:36px 20px 24px}.copy{margin:0 20px}
 }
 
-/* AST card: click expands it to the whole screen, then opens the sign-in page */
-.card-wrap.is-link{cursor:pointer}
-.card-wrap.is-link .card3d{transition:filter .3s}
-.card-wrap.is-link:hover .card3d{filter:brightness(1.06)}
-.expand{position:fixed;z-index:200;overflow:hidden;display:flex;align-items:center;justify-content:center;pointer-events:all;
-  background:linear-gradient(120deg,var(--g1) 0%,var(--g2) 32%,var(--g3) 64%,var(--g4) 100%);color:#16111D;box-shadow:0 50px 100px -30px rgba(0,0,0,.9)}
-.expand b{font-weight:600;letter-spacing:-.03em;white-space:nowrap;font-size:clamp(28px,4vw,54px);opacity:0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -439,7 +432,6 @@ footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
     stand.style.opacity = lift.toFixed(3); standShadow.style.opacity = lift.toFixed(3);
     stand.style.transform = 'translateZ(10px) rotateX(' + (-cur.rx).toFixed(2) + 'deg) scale(' + (.55 + .45*lift).toFixed(3) + ')';
     card.style.setProperty('--sheen', (((cur.ry % 180) / 180) * 160 - 80 + cur.x*60).toFixed(1) + '%');
-    wrap.classList.toggle('is-link', Math.abs(cur.ry-540) < 25);
     glow.style.transform = 'translate3d(' + (X*.8).toFixed(1) + 'px,' + (Y*.6).toFixed(1) + 'px,0)';
     var h = Math.min(1, p/.08);
     title.style.opacity = 1-h; title.style.transform = 'translateY(' + (-h*80) + 'px) scale(' + (1-h*.06) + ')'; title.style.filter = 'blur(' + (h*8) + 'px)';
@@ -448,23 +440,6 @@ footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
     requestAnimationFrame(frame);
   }
   measure(); addEventListener('resize', measure); requestAnimationFrame(frame);
-  // click on the AST card (scene 3, pink face): the card grows to fill the screen, then the sign-in page opens
-  var opening = false;
-  wrap.addEventListener('click', function(){
-    if (opening || Math.round(cur.ry/180) !== 3 || Math.abs(cur.ry - 540) > 25) return;
-    opening = true;
-    var r = faces[1].getBoundingClientRect();
-    var go = function(){ location.href = '/login?from=ast'; };
-    if (reduce) return go();
-    var el = document.createElement('div'); el.className = 'expand'; el.innerHTML = '<b>Aros Studio Tokenomics</b>';
-    var st = {left:r.left+'px', top:r.top+'px', width:r.width+'px', height:r.height+'px', borderRadius:'30px'};
-    Object.keys(st).forEach(function(k){ el.style[k] = st[k]; });
-    document.body.appendChild(el);
-    el.animate([st, {left:'0px', top:'0px', width:innerWidth+'px', height:innerHeight+'px', borderRadius:'0px'}],
-      {duration:850, easing:'cubic-bezier(.7,0,.2,1)', fill:'forwards'});
-    el.firstChild.animate([{opacity:0, transform:'scale(.9)'},{opacity:1, transform:'scale(1)'}], {duration:500, delay:380, easing:'ease-out', fill:'forwards'});
-    setTimeout(go, 950);
-  });
 
 
   // orbit: labels travel on their rings; while the section is scrolled, rings grow and labels spread out to the sides

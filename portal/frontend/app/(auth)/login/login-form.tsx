@@ -1,11 +1,11 @@
 'use client';
 
-import { FormEvent, useEffect, useRef, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { apiBase, loadSession, saveSession } from '../../../lib/auth';
 import { useI18n } from '../../../lib/i18n/context';
 
-export function LoginForm({ fromCard }: { fromCard: boolean }) {
+export function LoginForm() {
   const router = useRouter();
   const { t } = useI18n();
   const [login, setLogin] = useState('');
@@ -13,32 +13,10 @@ export function LoginForm({ fromCard }: { fromCard: boolean }) {
   const [show, setShow] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const panelRef = useRef<HTMLFormElement>(null);
-  const coverRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (loadSession()) router.replace('/dashboard');
   }, [router]);
-
-  // Arrived from the home page card: the full-screen pink card contracts into the sign-in panel.
-  useEffect(() => {
-    const cover = coverRef.current;
-    const panel = panelRef.current;
-    if (!fromCard || !cover || !panel) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) {
-      cover.remove();
-      return;
-    }
-    const r = panel.getBoundingClientRect();
-    const to = `inset(${r.top}px ${window.innerWidth - r.right}px ${window.innerHeight - r.bottom}px ${r.left}px round 26px)`;
-    const a = cover.animate(
-      [{ clipPath: 'inset(0px 0px 0px 0px round 0px)', opacity: 1 }, { clipPath: to, opacity: 1, offset: 0.8 }, { clipPath: to, opacity: 0 }],
-      { duration: 900, delay: 120, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'both' },
-    );
-    a.onfinish = () => cover.remove();
-    return () => a.cancel();
-  }, [fromCard]);
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -76,14 +54,13 @@ export function LoginForm({ fromCard }: { fromCard: boolean }) {
 
   return (
     <div className="lg">
-      {fromCard && <div ref={coverRef} className="lg__cover" aria-hidden="true" />}
       <section className="lg__about">
         <p className="lg__eyebrow lg__eyebrow--tn">TECHNOlogic · AST</p>
         <h2 className="lg__brand">Aros Studio Tokenomics</h2>
         <p className="lg__text">{t('login.about')}</p>
         <p className="lg__text lg__text--dim">{t('login.about2')}</p>
       </section>
-      <form ref={panelRef} className="lg__panel" onSubmit={onSubmit} noValidate={false}>
+      <form className="lg__panel" onSubmit={onSubmit} noValidate={false}>
         <p className="lg__eyebrow">{t('login.institution')}</p>
         <h1 className="lg__title">{t('login.title')}</h1>
         <p className="lg__lead">{t('login.lead')}</p>

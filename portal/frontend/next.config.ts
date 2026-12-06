@@ -23,6 +23,7 @@ const nextConfig: NextConfig = {
       // Resources is the Blog: index and articles are generated static pages.
       beforeFiles: [
         { source: '/', destination: '/home.html' },
+        { source: '/technologic', destination: '/technologic.html' },
         { source: '/resources', destination: '/resources.html' },
         { source: '/resources/blog', destination: '/resources.html' },
         { source: '/resources/blog/:slug', destination: '/blog-pages/:slug.html' },

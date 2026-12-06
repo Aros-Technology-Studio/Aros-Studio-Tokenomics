@@ -1,12 +1,5 @@
 import { LoginForm } from './login-form';
 
-export const dynamic = 'force-dynamic';
-
-export default async function LoginPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ from?: string }>;
-}) {
-  const { from } = await searchParams;
-  return <LoginForm fromCard={from === 'ast'} />;
+export default function LoginPage() {
+  return <LoginForm />;
 }

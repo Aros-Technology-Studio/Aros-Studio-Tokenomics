@@ -442,6 +442,13 @@ below do not alter any invariant, formula, or hard prohibition above.
   PoT, attestation, idempotency, OCR, invariants, formulas or prohibitions;
   the portal still never mints and NodeChain remains the sole source of truth.
 
+- **2026-12-06** — `portal/frontend` navigation cleanup: the old Next.js pages
+  TECHNOlogic (with AST/AFC subpages), Institutions, Investment and Contact are
+  removed; `/technologic` is an intentionally empty page, other removed routes
+  show an Error page, and the TECHNOlogic menu item opens the TECHNOlogic scene
+  of the home page. Presentation only: no change to admission, PoT,
+  attestation, idempotency, OCR, auth, invariants, formulas or prohibitions.
+
 ---
 
 **End of canon.**
