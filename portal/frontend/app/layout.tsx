@@ -9,6 +9,8 @@ import '../styles/design.css';
 import { AppHeader } from '../components/layout/app-header';
 import { AppFooter } from '../components/layout/app-footer';
 import { Providers } from '../components/providers';
+import { getLocale } from '../lib/i18n/server';
+import { localizedMetadata } from '../components/ui/localized-metadata';
 
 const sora = localFont({
   src: './fonts/sora-latin.woff2',
@@ -40,7 +42,7 @@ const ibmMono = localFont({
   variable: '--font-mono-ibm',
 });
 
-export const metadata: Metadata = {
+const BASE_METADATA: Metadata = {
   title: {
     default: 'Aros Studio Tokenomics (AST) — Institutional Portal',
     template: '%s · AST',
@@ -56,11 +58,16 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export function generateMetadata(): Promise<Metadata> {
+  return localizedMetadata(BASE_METADATA);
+}
+
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const locale = await getLocale();
   return (
-    <html lang="en" className={`${sora.variable} ${ibmMono.variable} ${inter.variable} ${georgian.variable}`} suppressHydrationWarning>
+    <html lang={locale} className={`${sora.variable} ${ibmMono.variable} ${inter.variable} ${georgian.variable}`} suppressHydrationWarning>
       <body>
-        <Providers>
+        <Providers locale={locale}>
           <div className="shell">
             <AppHeader />
             <main className="shell-main">{children}</main>

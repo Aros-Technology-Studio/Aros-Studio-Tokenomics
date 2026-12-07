@@ -373,6 +373,10 @@ const ka: Messages = {
   'footer.tagline': 'Aros Studio Tokenomics (AST)',
   'footer.sot': 'NodeChain არის SoT',
   'lang.label': 'ენა',
+  'home.h1': 'ინსტიტუციური შეფასება, რომელიც აღირიცხება დადასტურებული სამუშაოს შემდეგ',
+  'system.h1': 'რა არის AST — და რაზე ამბობს უარს',
+  'explore.h1': 'მოძებნეთ პროცესი — რეგისტრაციის გარეშე',
+  'nc.h1': 'NodeChain ჟურნალი',
 
   'home.lead.before':
     'AST აფიქსირებს შეფასებას, რომელიც დაწესებულებამ უკვე დაადასტურა. ციფრული ერთეულები ჩნდება მხოლოდ Proof of Transaction-ის შემდეგ. ',
@@ -416,7 +420,7 @@ const ka: Messages = {
   'explore.eyebrow': 'საჯარო ძიება',
   'explore.lead':
     'შეიყვანეთ AST processId. ნებისმიერს შეუძლია წაიკითხოს შემოკლებული სტატუსი. გასაღების გარეშე. ჩაწერის გარეშე. NodeChain რჩება SoT Core hand-off-ის შემდეგ.',
-  'explore.label': 'Process ID',
+  'explore.label': 'პროცესის ID',
   'explore.search': 'ძიება',
   'explore.searching': 'მიმდინარეობს…',
   'explore.err.empty': 'შეიყვანეთ processId',
@@ -481,7 +485,7 @@ const ka: Messages = {
   'nc.jump.label': 'Height (კვანძის ნომერი)',
   'nc.jump.btn': 'კვანძის გახსნა',
   'nc.proc.h': 'პროცესის ისტორია',
-  'nc.proc.label': 'Process ID',
+  'nc.proc.label': 'პროცესის ID',
   'nc.proc.btn': 'ჯაჭვის ჩვენება',
   'nc.proc.records': 'პროცესის კვანძები',
   'nc.proc.empty': 'ამ processId-ზე კვანძები არ არის.',

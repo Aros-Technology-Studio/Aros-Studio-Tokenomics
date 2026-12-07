@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
+import { useI18n } from '../../lib/i18n/context';
+import { LangSwitch } from './lang-switch';
 
 /**
  * Single shared navigation — transparent, fixed to the top of every page.
@@ -32,6 +34,7 @@ const CABINET_PREFIXES = [
 
 export function AppHeader() {
   const pathname = usePathname();
+  const { tx } = useI18n();
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
   const inCabinet = CABINET_PREFIXES.some(
@@ -54,15 +57,16 @@ export function AppHeader() {
   if (pathname === '/nodechain' || pathname.startsWith('/nodechain/')) {
     return (
       <header className="site-nav site-nav--nc">
-        <Link href="/nodechain" className="site-nav__brand" aria-label="NodeChain — public journal">
+        <Link href="/nodechain" className="site-nav__brand" aria-label={tx('NodeChain — public journal')}>
           <img src="/brand/nodechain-wordmark-white.png" alt="NodeChain" width={160} height={40} />
         </Link>
         <nav className="site-nav__links site-nav__links--nc" aria-label="NodeChain">
-          <Link href="/nodechain">Journal</Link>
+          <Link href="/nodechain">{tx('Journal')}</Link>
           <Link href="/">Aros Studio Tokenomics</Link>
         </nav>
         <div className="site-nav__actions">
-          <Link href="/login" className="site-nav__enter">Institution portal</Link>
+          <LangSwitch />
+          <Link href="/login" className="site-nav__enter">{tx('Institution portal')}</Link>
         </div>
       </header>
     );
@@ -74,38 +78,39 @@ export function AppHeader() {
       data-open={open ? 'true' : 'false'}
       data-cabinet={inCabinet ? 'true' : 'false'}
     >
-      <Link href="/" className="site-nav__brand" aria-label="Aros Studio Tokenomics — home">
+      <Link href="/" className="site-nav__brand" aria-label={tx('Aros Studio Tokenomics — home')}>
         <img src="/brand/aros-infinity-white.png" alt="Aros Studio" width={128} height={80} />
       </Link>
 
-      <nav className="site-nav__links" aria-label="Main">
+      <nav className="site-nav__links" aria-label={tx('Main')}>
         {NAV_ITEMS.map((item) => {
           const active = pathname === item.href || pathname.startsWith(item.href + '/');
           if (item.href === '/technologic') {
             return (
               <a key={item.href} href={item.href} data-active="false">
-                {item.label}
+                {tx(item.label)}
               </a>
             );
           }
           return (
             <Link key={item.href} href={item.href} data-active={active ? 'true' : 'false'}>
-              {item.label}
+              {tx(item.label)}
             </Link>
           );
         })}
       </nav>
 
       <div className="site-nav__actions">
+        <LangSwitch />
         {!inCabinet && pathname !== '/login' && (
           <Link href="/login" className="site-nav__enter">
-            Enter the portal
+            {tx('Enter the portal')}
           </Link>
         )}
         <button
           type="button"
           className="site-nav__burger"
-          aria-label="Toggle menu"
+          aria-label={tx('Toggle menu')}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
         >

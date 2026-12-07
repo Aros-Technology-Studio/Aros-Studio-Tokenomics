@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { useI18n } from '../../../lib/i18n/context';
+import { T } from '../../../components/ui/t';
 import { loadSession, portalFetch } from '../../../lib/auth';
 import {
   VALUATION_CURRENCIES,
@@ -46,6 +48,7 @@ type Enrich = { enrichmentId: string; provider: string; signals: Record<string, 
 
 export default function TokenizationWizardPage() {
   const router = useRouter();
+  const { tx } = useI18n();
   const [step, setStep] = useState(0);
 
   const [types, setTypes] = useState<AssetTypeSummary[]>(
@@ -300,14 +303,14 @@ export default function TokenizationWizardPage() {
   const typeLabel = types.find((t) => t.id === assetType)?.label ?? def?.label ?? '';
   return (
     <div className="tk">
-      <p className="tk__back"><Link href="/dashboard">← Cabinet</Link></p>
-      <h1 className="tk__title">New tokenization</h1>
+      <p className="tk__back"><Link href="/dashboard"><T>← Cabinet</T></Link></p>
+      <h1 className="tk__title"><T>New tokenization</T></h1>
 
-      <ol className="tk__steps" aria-label="Progress">
+      <ol className="tk__steps" aria-label={tx('Progress')}>
         {STEPS.map((s, i) => (
           <li key={s} className={i === step ? 'is-on' : i < step ? 'is-done' : ''}>
             <span>{i < step ? '✓' : i + 1}</span>
-            {s}
+            {tx(s)}
           </li>
         ))}
       </ol>
@@ -322,8 +325,8 @@ export default function TokenizationWizardPage() {
                 className={`tk__type${assetType === t.id ? ' is-on' : ''}`}
                 onClick={() => void pickType(t.id)}
               >
-                <b>{t.label}</b>
-                <small>{t.description}</small>
+                <b>{tx(t.label)}</b>
+                <small>{tx(t.description)}</small>
               </button>
             ))}
           </div>
@@ -337,17 +340,17 @@ export default function TokenizationWizardPage() {
                 <label key={sl.id} className={`tk__slot${f.length ? ' is-filled' : ''}`}>
                   <input type="file" multiple accept={sl.acceptHint} onChange={(e) => void setSlot(sl.id, e.target.files)} />
                   <span className="tk__slot-name">
-                    {sl.label}
-                    <em>{sl.required ? 'Required' : 'Optional'}</em>
+                    {tx(sl.label)}
+                    <em>{tx(sl.required ? 'Required' : 'Optional')}</em>
                   </span>
                   <span className="tk__slot-file">
-                    {f.length ? `✓ ${f.map((x) => x.name).join(', ')}` : 'Choose file'}
+                    {f.length ? `✓ ${f.map((x) => x.name).join(', ')}` : tx('Choose file')}
                   </span>
                 </label>
               );
             })}
             <p className="tk__hint mono-s">
-              {hashing ? 'Fingerprinting…' : pkgHash ? `Package fingerprint ${pkgHash.slice(0, 16)}…` : ''}
+              {hashing ? tx('Fingerprinting…') : pkgHash ? `${tx('Package fingerprint')} ${pkgHash.slice(0, 16)}…` : ''}
             </p>
           </div>
         )}
@@ -356,26 +359,26 @@ export default function TokenizationWizardPage() {
           <div className="tk__form">
             <div className="tk__seg" role="tablist">
               <button type="button" className={sigMode === 'institutional_attestation' ? 'is-on' : ''} onClick={() => { setSigMode('institutional_attestation'); setSigVerify(null); }}>
-                Attestation
+                {tx('Attestation')}
               </button>
               <button type="button" className={sigMode === 'x509_detached' ? 'is-on' : ''} onClick={() => { setSigMode('x509_detached'); setSigVerify(null); }}>
-                Certificate
+                {tx('Certificate')}
               </button>
             </div>
-            <label>Signer<input value={signer} onChange={(e) => setSigner(e.target.value)} autoComplete="off" /></label>
+            <label>{tx('Signer')}<input value={signer} onChange={(e) => setSigner(e.target.value)} autoComplete="off" /></label>
             {sigMode === 'institutional_attestation' ? (
-              <label>Attestation<input value={attestation} onChange={(e) => { setAttestation(e.target.value); setSigVerify(null); }} autoComplete="off" /></label>
+              <label>{tx('Attestation')}<input value={attestation} onChange={(e) => { setAttestation(e.target.value); setSigVerify(null); }} autoComplete="off" /></label>
             ) : (
               <>
-                <label>Signer certificate (PEM)<textarea rows={4} value={certPem} onChange={(e) => { setCertPem(e.target.value); setSigVerify(null); }} spellCheck={false} /></label>
-                <label>Signature (base64)<textarea rows={3} value={sigB64} onChange={(e) => { setSigB64(e.target.value); setSigVerify(null); }} spellCheck={false} /></label>
+                <label>{tx('Signer certificate (PEM)')}<textarea rows={4} value={certPem} onChange={(e) => { setCertPem(e.target.value); setSigVerify(null); }} spellCheck={false} /></label>
+                <label>{tx('Signature (base64)')}<textarea rows={3} value={sigB64} onChange={(e) => { setSigB64(e.target.value); setSigVerify(null); }} spellCheck={false} /></label>
               </>
             )}
             <div className="tk__row">
               <button type="button" className="primary" disabled={sigBusy || !sigReady} onClick={() => void verifySignature()}>
-                {sigBusy ? 'Verifying…' : 'Verify signature'}
+                {tx(sigBusy ? 'Verifying…' : 'Verify signature')}
               </button>
-              {sigVerify?.verified && <span className="tk__ok">✓ Verified</span>}
+              {sigVerify?.verified && <span className="tk__ok">{tx('✓ Verified')}</span>}
             </div>
           </div>
         )}
@@ -383,41 +386,41 @@ export default function TokenizationWizardPage() {
         {step === 3 && (
           <div className="tk__form">
             <div className="tk__grid2">
-              <label>Amount on the document<input inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="0.00" /></label>
-              <label>Currency
+              <label>{tx('Amount on the document')}<input inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="0.00" /></label>
+              <label>{tx('Currency')}
                 <select value={currency} onChange={(e) => setCurrency(e.target.value as ValuationCurrencyCode)}>
-                  {VALUATION_CURRENCIES.map((c) => <option key={c.code} value={c.code}>{c.label}</option>)}
+                  {VALUATION_CURRENCIES.map((c) => <option key={c.code} value={c.code}>{tx(c.label)}</option>)}
                 </select>
               </label>
             </div>
-            <label>Holder ID<input value={holderId} onChange={(e) => setHolderId(e.target.value)} autoComplete="off" /></label>
-            <label>Asset ID <em>optional</em><input value={assetId} onChange={(e) => setAssetId(e.target.value)} autoComplete="off" /></label>
-            <label>Holder wallet <em>optional</em><input value={wallet} onChange={(e) => setWallet(e.target.value)} placeholder="0x…" autoComplete="off" spellCheck={false} /></label>
+            <label>{tx('Holder ID')}<input value={holderId} onChange={(e) => setHolderId(e.target.value)} autoComplete="off" /></label>
+            <label>{tx('Asset ID')} <em>{tx('optional')}</em><input value={assetId} onChange={(e) => setAssetId(e.target.value)} autoComplete="off" /></label>
+            <label>{tx('Holder wallet')} <em>{tx('optional')}</em><input value={wallet} onChange={(e) => setWallet(e.target.value)} placeholder="0x…" autoComplete="off" spellCheck={false} /></label>
           </div>
         )}
 
         {step === 4 && (
           <div className="tk__review">
             <dl>
-              <div><dt>Asset</dt><dd>{typeLabel}</dd></div>
-              <div><dt>Documents</dt><dd>{allFiles.length}</dd></div>
-              <div><dt>Signature</dt><dd>✓ Verified</dd></div>
-              <div><dt>Amount</dt><dd>{cleanAmount} {currency}</dd></div>
-              <div><dt>Holder</dt><dd>{holderId}</dd></div>
-              {assetId && <div><dt>Asset ID</dt><dd>{assetId}</dd></div>}
+              <div><dt>{tx('Asset')}</dt><dd>{tx(typeLabel)}</dd></div>
+              <div><dt>{tx('Documents')}</dt><dd>{allFiles.length}</dd></div>
+              <div><dt>{tx('Signature')}</dt><dd>{tx('✓ Verified')}</dd></div>
+              <div><dt>{tx('Amount')}</dt><dd>{cleanAmount} {currency}</dd></div>
+              <div><dt>{tx('Holder')}</dt><dd>{holderId}</dd></div>
+              {assetId && <div><dt>{tx('Asset ID')}</dt><dd>{assetId}</dd></div>}
             </dl>
             <div className="tk__row">
-              <span>Registry check</span>
+              <span>{tx('Registry check')}</span>
               {enrich ? (
-                <span className="tk__ok">✓ Done</span>
+                <span className="tk__ok">{tx('✓ Done')}</span>
               ) : enrichSkipped ? (
-                <span className="tk__muted">Skipped</span>
+                <span className="tk__muted">{tx('Skipped')}</span>
               ) : (
                 <>
                   <button type="button" className="secondary" disabled={enrichBusy} onClick={() => void runCheck()}>
-                    {enrichBusy ? 'Checking…' : 'Run check'}
+                    {tx(enrichBusy ? 'Checking…' : 'Run check')}
                   </button>
-                  <button type="button" className="ghost" onClick={() => setEnrichSkipped(true)}>Skip</button>
+                  <button type="button" className="ghost" onClick={() => setEnrichSkipped(true)}>{tx('Skip')}</button>
                 </>
               )}
             </div>
@@ -428,12 +431,12 @@ export default function TokenizationWizardPage() {
       </section>
 
       <div className="tk__nav">
-        <button type="button" className="secondary" disabled={step === 0 || busy} onClick={() => setStep(step - 1)}>Back</button>
+        <button type="button" className="secondary" disabled={step === 0 || busy} onClick={() => setStep(step - 1)}>{tx('Back')}</button>
         {step < 4 ? (
-          <button type="button" className="primary" disabled={!stepOk[step]} onClick={() => setStep(step + 1)}>Continue</button>
+          <button type="button" className="primary" disabled={!stepOk[step]} onClick={() => setStep(step + 1)}>{tx('Continue')}</button>
         ) : (
           <button type="button" className="primary" disabled={busy || !stepOk.every(Boolean)} onClick={() => void submit()}>
-            {busy ? 'Submitting…' : 'Submit'}
+            {tx(busy ? 'Submitting…' : 'Submit')}
           </button>
         )}
       </div>

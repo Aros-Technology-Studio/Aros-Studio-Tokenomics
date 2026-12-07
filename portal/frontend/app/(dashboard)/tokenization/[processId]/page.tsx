@@ -20,7 +20,7 @@ const POLL_MS = 3000;
 const POLL_MAX = 60;
 
 function ProcessStatusPageInner() {
-  const { tx } = useI18n();
+  const { tx, locale } = useI18n();
   const params = useParams();
   const search = useSearchParams();
   const processId = decodeURIComponent(String(params.processId ?? ''));
@@ -277,9 +277,9 @@ function ProcessStatusPageInner() {
   return (
     <div className="card">
       <p className="muted" style={{ marginTop: 0 }}>
-        <Link href="/dashboard">← Cabinet</Link>
+        <Link href="/dashboard"><T>← Cabinet</T></Link>
         {' · '}
-        <Link href="/tokenization">New process</Link>
+        <Link href="/tokenization"><T>New process</T></Link>
       </p>
 
       {wantCert && (
@@ -315,7 +315,7 @@ function ProcessStatusPageInner() {
             disabled={refreshing}
             onClick={() => void load({ quiet: true })}
           >
-            {refreshing ? 'Updating…' : 'Refresh now'}
+            {tx(refreshing ? 'Updating…' : 'Refresh now')}
           </button>
         </div>
       </div>
@@ -348,7 +348,7 @@ function ProcessStatusPageInner() {
               )}
               {lastRefreshAt && (
                 <span className="muted" style={{ fontSize: '0.8rem' }}>
-                  <T>Last update</T> {new Date(lastRefreshAt).toLocaleTimeString()}
+                  <T>Last update</T> {new Date(lastRefreshAt).toLocaleTimeString(locale === 'ka' ? 'ka-GE' : undefined)}
                 </span>
               )}
             </div>
@@ -359,12 +359,12 @@ function ProcessStatusPageInner() {
               {progress?.currentTitle ? (
                 <>
                   {' '}
-                  · Now: <strong>{progress.currentTitle}</strong>
+                  · <T>Now:</T> <strong>{tx(progress.currentTitle)}</strong>
                 </>
               ) : null}
             </p>
 
-            <div className="progress-track" aria-label={`Progress ${percent}%`}>
+            <div className="progress-track" aria-label={`${tx('Progress')} ${percent}%`}>
               <div className="progress-fill" style={{ width: `${percent}%` }} />
             </div>
             <p className="muted" style={{ margin: '0.4rem 0 0', fontSize: '0.85rem' }}>
@@ -372,7 +372,7 @@ function ProcessStatusPageInner() {
               {mintAmountLive != null ? (
                 <>
                   {' '}
-                  · Mint <strong className="mono">{String(mintAmountLive)}</strong> ARO
+                  · <T>Mint</T> <strong className="mono">{String(mintAmountLive)}</strong> ARO
                 </>
               ) : null}
             </p>
@@ -407,7 +407,7 @@ function ProcessStatusPageInner() {
                   disabled={retryBusy}
                   onClick={() => void retryHandoff()}
                 >
-                  {retryBusy ? 'Retrying…' : 'Retry / continue on Core'}
+                  {tx(retryBusy ? 'Retrying…' : 'Retry / continue on Core')}
                 </button>
               </div>
             </div>
@@ -426,7 +426,7 @@ function ProcessStatusPageInner() {
                   disabled={retryBusy}
                   onClick={() => void retryHandoff()}
                 >
-                  {retryBusy ? 'Continuing…' : 'Continue on Core (PoT → mint)'}
+                  {tx(retryBusy ? 'Continuing…' : 'Continue on Core (PoT → mint)')}
                 </button>
               </div>
             </div>
@@ -442,7 +442,7 @@ function ProcessStatusPageInner() {
                   disabled={retryBusy}
                   onClick={() => void retryHandoff()}
                 >
-                  {retryBusy ? 'Continuing…' : 'Continue mint on Core'}
+                  {tx(retryBusy ? 'Continuing…' : 'Continue mint on Core')}
                 </button>
               </div>
             </div>
@@ -456,7 +456,7 @@ function ProcessStatusPageInner() {
                   : <span className="mono">{String(mintAmountLive)}</span> ARO
                 </>
               ) : null}
-              . Certificate below reflects this state after refresh.
+              . <T>Certificate below reflects this state after refresh.</T>
             </div>
           )}
 
@@ -485,11 +485,13 @@ function ProcessStatusPageInner() {
                 disabled={retryBusy}
                 onClick={() => void retryHandoff()}
               >
-                {retryBusy
-                  ? 'Working…'
-                  : !submitted
-                    ? 'Retry Core hand-off'
-                    : 'Continue on Core (PoT → mint)'}
+                {tx(
+                  retryBusy
+                    ? 'Working…'
+                    : !submitted
+                      ? 'Retry Core hand-off'
+                      : 'Continue on Core (PoT → mint)',
+                )}
               </button>
             )}
             <Link href={`/nodechain?processId=${encodeURIComponent(processId)}`}>
@@ -507,7 +509,7 @@ function ProcessStatusPageInner() {
             <div>
               <p className="eyebrow"><T>Exit document</T></p>
               <h2 style={{ margin: '0.2rem 0' }}>
-                {String(cert.title ?? 'Digitization certificate')}
+                {tx(String(cert.title ?? 'Digitization certificate'))}
               </h2>
               <p className="muted" style={{ margin: 0 }}>
                 <T>Technical certificate with QR for public verification (print / Save as PDF).</T>
@@ -516,7 +518,7 @@ function ProcessStatusPageInner() {
             {qrDataUrl && (
               <div className="cert-qr-inline">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={qrDataUrl} alt="Certificate verification QR" width={112} height={112} />
+                <img src={qrDataUrl} alt={tx('Certificate verification QR')} width={112} height={112} />
                 <span className="muted" style={{ fontSize: '0.72rem' }}>
                   <T>Scan to verify</T>
                 </span>
@@ -537,7 +539,7 @@ function ProcessStatusPageInner() {
                   ? String(mintAmountLive)
                   : cert.mintAmountAro != null
                     ? String(cert.mintAmountAro)
-                    : 'pending…'}
+                    : tx('pending…')}
               </div>
             </div>
           </div>

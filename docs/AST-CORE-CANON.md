@@ -453,6 +453,11 @@ below do not alter any invariant, formula, or hard prohibition above.
   headline, eyebrow and lead as the full-screen simulator. Presentation only:
   no change to admission, PoT, attestation, idempotency, OCR, auth,
   invariants, formulas or prohibitions.
+- **2026-12-06** — `portal/` full Georgian version specified
+  (`docs/portal/PORTAL-GEORGIAN.md`): all portal pages get a faithful Georgian
+  translation and the EN / ქარ switch returns. Presentation and content only:
+  no change to admission, PoT, attestation, idempotency, OCR, auth,
+  invariants, formulas or prohibitions.
 
 ---
 

@@ -22,6 +22,13 @@ const nextConfig: NextConfig = {
       // public/resources.html); beforeFiles so they win over the app routes.
       // Resources is the Blog: index and articles are generated static pages.
       beforeFiles: [
+        // Georgian twin of the home page, chosen by the `ast.locale=ka` cookie
+        // (spec: docs/portal/PORTAL-GEORGIAN.md).
+        {
+          source: '/',
+          has: [{ type: 'cookie', key: 'ast.locale', value: 'ka' }],
+          destination: '/home.ka.html',
+        },
         { source: '/', destination: '/home.html' },
         { source: '/technologic', destination: '/technologic.html' },
         { source: '/resources', destination: '/resources.html' },

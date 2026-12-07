@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { apiBase } from '../../lib/auth';
+import { useI18n } from '../../lib/i18n/context';
 import {
   formatWhen,
   labelForType,
@@ -42,6 +43,62 @@ export type JournalRecord = {
 };
 
 export type Meta = { stale?: boolean; asOf?: string };
+
+/** UTC timestamp in the active language ("Sun, 06 Dec 2026 …" in English). */
+export function utcString(locale: string, d: Date | string): string {
+  const date = typeof d === 'string' ? new Date(d) : d;
+  if (locale !== 'ka') return date.toUTCString();
+  return `${date.toLocaleString('ka-GE', { timeZone: 'UTC', dateStyle: 'medium', timeStyle: 'medium' })} UTC`;
+}
+
+const REL_UNIT_KA: Record<string, string> = { s: 'წმ', m: 'წთ', h: 'სთ', d: 'დღე' };
+
+/**
+ * Georgian wording for the English journal helpers in lib/journal-labels.ts.
+ * Event titles, descriptions and writer roles go through the dictionary; the
+ * payload summaries and relative times are rebuilt from their English shape.
+ */
+export function useJournalText() {
+  const { locale, tx } = useI18n();
+  const ka = locale === 'ka';
+  return {
+    locale,
+    tx,
+    label(recordType?: string) {
+      const l = labelForType(recordType);
+      return { title: tx(l.title), description: tx(l.description) };
+    },
+    summary(recordType: string | undefined, payload: Record<string, unknown> | undefined): string | null {
+      const s = summarizePayload(recordType, payload);
+      if (!s || !ka) return s;
+      return s
+        .replace(/^(.+ ARO) · holder (.+)$/, '$1 · მფლობელი $2')
+        .replace(/^Verified \(verified = 1\)$/, 'დადასტურებულია (verified = 1)')
+        .replace(/^Not verified \(verified = 0\)$/, 'არ არის დადასტურებული (verified = 0)')
+        .replace(/^Stage: /, 'ეტაპი: ')
+        .replace(/^Step: /, 'ნაბიჯი: ')
+        .replace(/^Fee: (.+ ARO)$/, 'საკომისიო: $1');
+    },
+    writer(role?: string, writerId?: string): string {
+      if (!ka) return roleLabel(role, writerId);
+      const r = role ? tx(roleLabel(role)) : '';
+      if (writerId && r) return `${r} · ${writerId}`;
+      return writerId || r || '—';
+    },
+    when(iso?: string) {
+      const w = formatWhen(iso);
+      if (!ka || !iso) return w;
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return w;
+      const rel = w.relative.match(/^(\d+)([smhd]) ago$/);
+      return {
+        date: d.toLocaleDateString('ka-GE', { year: 'numeric', month: 'short', day: 'numeric' }),
+        time: w.time,
+        relative: rel ? `${rel[1]} ${REL_UNIT_KA[rel[2]]} წინ` : w.relative,
+      };
+    },
+  };
+}
 
 export async function ncGet<T>(path: string): Promise<{ ok: boolean; status: number; body: T & Meta & { message?: string } }> {
   try {
@@ -87,24 +144,28 @@ export function usePoll<T>(path: string | null, ms = 10000) {
 }
 
 export function StaleNote({ meta }: { meta?: Meta | null }) {
+  const { locale, tx } = useI18n();
   if (!meta?.stale) return null;
-  const when = meta.asOf ? new Date(meta.asOf).toUTCString() : 'an earlier moment';
+  const when = meta.asOf ? utcString(locale, meta.asOf) : tx('an earlier moment');
   return (
     <p className="nc-stale" role="status">
-      Showing the last confirmed state as of {when}. The live source is not reachable right now.
+      {locale === 'ka'
+        ? `ნაჩვენებია ბოლო დადასტურებული მდგომარეობა (${when}). ცოცხალი წყარო ამჟამად მიუწვდომელია.`
+        : `Showing the last confirmed state as of ${when}. The live source is not reachable right now.`}
     </p>
   );
 }
 
 export function NodeRow({ n }: { n: ChainNode }) {
-  const label = labelForType(n.type);
-  const when = formatWhen(n.timestamp);
+  const j = useJournalText();
+  const label = j.label(n.type);
+  const when = j.when(n.timestamp);
   return (
     <Link href={`/nodechain/height/${n.height}`} className="nc-row">
       <span className="nc-row__h">#{n.height}</span>
       <span className="nc-row__t">
         <b>{label.title}</b>
-        <small>{summarizePayload(n.type, n.payload) ?? label.description}</small>
+        <small>{j.summary(n.type, n.payload) ?? label.description}</small>
       </span>
       <span className="nc-row__p">{n.processId ?? '—'}</span>
       <span className="nc-row__w" title={n.timestamp}>
@@ -116,8 +177,10 @@ export function NodeRow({ n }: { n: ChainNode }) {
 
 export function RecordView({ r }: { r: JournalRecord }) {
   const [tech, setTech] = useState(false);
-  const label = labelForType(r.recordType);
-  const when = formatWhen(r.timestampUtc);
+  const j = useJournalText();
+  const { tx } = j;
+  const label = j.label(r.recordType);
+  const when = j.when(r.timestampUtc);
   const json = JSON.stringify(r, null, 2);
   const href =
     typeof window !== 'undefined' && r.height != null
@@ -126,36 +189,36 @@ export function RecordView({ r }: { r: JournalRecord }) {
   return (
     <article className="nc-card">
       <header>
-        <p className="nc-eyebrow">Node #{r.height}</p>
+        <p className="nc-eyebrow">{tx('Node')} #{r.height}</p>
         <h1>{label.title}</h1>
-        <p className="nc-sub">{summarizePayload(r.recordType, r.payload) ?? label.description}</p>
+        <p className="nc-sub">{j.summary(r.recordType, r.payload) ?? label.description}</p>
       </header>
       <dl className="nc-dl">
-        <div><dt>Time (UTC)</dt><dd>{r.timestampUtc ?? '—'} <small>({when.relative})</small></dd></div>
+        <div><dt>{tx('Time (UTC)')}</dt><dd>{r.timestampUtc ?? '—'} <small>({when.relative})</small></dd></div>
         <div>
-          <dt>Process</dt>
+          <dt>{tx('Process')}</dt>
           <dd>
             {r.processId ? (
               <Link href={`/nodechain/process/${encodeURIComponent(r.processId)}`}>{r.processId}</Link>
             ) : '—'}
           </dd>
         </div>
-        <div><dt>Written by</dt><dd>{roleLabel(r.writerRole, r.writerId)}</dd></div>
-        <div><dt>Record id</dt><dd className="mono">{r.recordId ?? '—'}</dd></div>
+        <div><dt>{tx('Written by')}</dt><dd>{j.writer(r.writerRole, r.writerId)}</dd></div>
+        <div><dt>{tx('Record id')}</dt><dd className="mono">{r.recordId ?? '—'}</dd></div>
       </dl>
       <div className="nc-actions">
         {r.height != null && r.height > 0 && (
-          <Link className="nc-btn" href={`/nodechain/height/${r.height - 1}`}>← Previous node</Link>
+          <Link className="nc-btn" href={`/nodechain/height/${r.height - 1}`}>{tx('← Previous node')}</Link>
         )}
         {r.height != null && (
-          <Link className="nc-btn" href={`/nodechain/height/${r.height + 1}`}>Next node →</Link>
+          <Link className="nc-btn" href={`/nodechain/height/${r.height + 1}`}>{tx('Next node →')}</Link>
         )}
         <button type="button" className="nc-btn" onClick={() => setTech((v) => !v)}>
-          {tech ? 'Hide technical details' : 'Technical details'}
+          {tx(tech ? 'Hide technical details' : 'Technical details')}
         </button>
         {href && (
           <button type="button" className="nc-btn" onClick={() => void navigator.clipboard?.writeText(href)}>
-            Copy link
+            {tx('Copy link')}
           </button>
         )}
         <a
@@ -163,23 +226,23 @@ export function RecordView({ r }: { r: JournalRecord }) {
           download={`nodechain-${r.height ?? 'node'}.json`}
           href={`data:application/json;charset=utf-8,${encodeURIComponent(json)}`}
         >
-          Download JSON
+          {tx('Download JSON')}
         </a>
       </div>
       {tech && (
         <dl className="nc-dl nc-dl--tech">
-          <div><dt>Previous hash</dt><dd className="mono">{r.prevHash ?? '—'}</dd></div>
-          <div><dt>Content hash</dt><dd className="mono">{r.contentHash ?? '—'}</dd></div>
-          <div><dt>Envelope hash</dt><dd className="mono">{r.envelopeHash ?? '—'}</dd></div>
+          <div><dt>{tx('Previous hash')}</dt><dd className="mono">{r.prevHash ?? '—'}</dd></div>
+          <div><dt>{tx('Content hash')}</dt><dd className="mono">{r.contentHash ?? '—'}</dd></div>
+          <div><dt>{tx('Envelope hash')}</dt><dd className="mono">{r.envelopeHash ?? '—'}</dd></div>
           <div>
-            <dt>Signatures</dt>
+            <dt>{tx('Signatures')}</dt>
             <dd className="mono">
               {r.signatures?.length
                 ? r.signatures.map((s) => `${s.signerId ?? '?'} (${s.algorithm ?? '?'})`).join(', ')
                 : '—'}
             </dd>
           </div>
-          <div><dt>Payload</dt><dd><pre className="nc-pre">{JSON.stringify(r.payload ?? {}, null, 2)}</pre></dd></div>
+          <div><dt>{tx('Payload')}</dt><dd><pre className="nc-pre">{JSON.stringify(r.payload ?? {}, null, 2)}</pre></dd></div>
         </dl>
       )}
     </article>

@@ -1,0 +1,496 @@
+<!doctype html>
+<!-- Portal home (payer-style landing), owner-approved 2026-12-05. Served at "/" via next.config.ts rewrite. Copy is the live portal copy. -->
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aros Studio Tokenomics</title>
+<meta name="description" content="ნებისმიერი ინსტიტუციური აქტივი ნებისმიერ იურისდიქციაში. ინსტიტუციური აქტივების სასიცოცხლო ციკლის ლოგიკა — AST და AFC.">
+<link rel="icon" href="/favicon.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000; --ink:#F4F4F6; --muted:#A3A3AD; --dim:#6B6B75; --line:rgba(255,255,255,.08); --tile:#0B0B0D;
+  --g1:#FFC3B5; --g2:#F39BB8; --g3:#C79BF2; --g4:#8F98FF;
+  --grad:linear-gradient(100deg,var(--g1) 0%,var(--g2) 30%,var(--g3) 62%,var(--g4) 100%);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans Georgian",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.08em 0 .16em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.tight{font-family:"Inter Tight",Inter,"Noto Sans Georgian",sans-serif;letter-spacing:-.035em}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px 44px;
+  background:linear-gradient(#000 0%,rgba(0,0,0,.6) 60%,transparent)}
+.nav img{height:clamp(46px,3.6vw,64px);display:block}
+.nav__links{display:flex;gap:26px;font-size:14.5px;color:#D6D6DC}
+.nav__links a{transition:color .2s}.nav__links a:hover{color:#fff}
+.pill{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 18px;border-radius:999px;background:#fff;color:#000;font-size:15px;font-weight:500;
+  transition:transform .3s var(--ease),box-shadow .3s}
+.pill:hover{transform:translateY(-1px);box-shadow:0 8px 30px -8px rgba(199,155,242,.7)}
+.pill--ghost{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid rgba(255,255,255,.16)}
+
+.nav__act{display:flex;align-items:center;gap:10px}
+.lang{display:inline-flex;align-items:center;height:38px;padding:3px;gap:2px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)}
+.lang button{appearance:none;border:0;background:transparent;color:#D6D6DC;font:500 13px/1 Inter,"Noto Sans Georgian",system-ui,sans-serif;height:30px;padding:0 11px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.lang button:hover{color:#fff}
+.lang button.on{background:#fff;color:#000}
+
+/* ---------- the scroll story: one card travels through the scenes and flips to a new face ---------- */
+.story{position:relative;height:760vh}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.glow{position:absolute;left:50%;top:50%;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(199,155,242,.36),rgba(243,155,184,.15) 45%,transparent 72%);filter:blur(30px);will-change:transform}
+.hero{position:absolute;left:0;right:0;top:104px;padding:0 16px;display:flex;flex-direction:column;align-items:center;gap:30px}
+.hero-title{text-align:center;font-size:clamp(48px,8.4vw,132px);line-height:1.02;font-weight:700;will-change:transform,opacity,filter}
+.hero-title span{display:block;padding:.06em .04em .16em}
+.hero-title span+span{margin-top:-.2em}
+.hero-title .l2{background:linear-gradient(180deg,#B89AA6 0%,#4B3C55 75%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-cta{display:flex;gap:10px;justify-content:center;will-change:opacity}
+
+.card-wrap{position:absolute;left:50%;top:50%;perspective:1600px;will-change:transform}
+.card3d{position:relative;width:400px;height:330px;margin:-165px 0 0 -200px;transform-style:preserve-3d;will-change:transform}
+.face{position:absolute;inset:0;border-radius:30px;transform:translateZ(9px);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:26px 28px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.1),0 50px 100px -30px rgba(0,0,0,.95);
+  display:flex;flex-direction:column;justify-content:space-between}
+.face.back{transform:rotateY(180deg) translateZ(9px)}
+.slab{position:absolute;inset:0;border-radius:30px;background:#16151B;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.face::after{content:"";position:absolute;inset:-40%;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.16) 50%,transparent 60%);
+  transform:translateX(var(--sheen,0%));mix-blend-mode:screen}
+.f-dark{background:radial-gradient(120% 120% at 0% 0%,rgba(70,66,84,.92) 0%,rgba(22,21,27,.96) 45%,#09090B 100%);color:var(--ink)}
+.f-grad{background:linear-gradient(120deg,var(--g1) 0%,var(--g2) 32%,var(--g3) 64%,var(--g4) 100%);color:#16111D}
+.f-blue{background:linear-gradient(150deg,#16162A 0%,#2B2D63 45%,#7C83E8 100%);color:var(--ink)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1}
+.lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
+.ttl{font-size:26px;line-height:1.08;font-weight:600;letter-spacing:-.02em;position:relative;z-index:1}
+.sub{font-size:13px;opacity:.72;margin-top:6px;line-height:1.45;position:relative;z-index:1}
+.stand{position:absolute;left:50%;top:50%;width:250px;margin:-150px 0 0 -125px;height:150px;transform-origin:50% 100%;pointer-events:none;will-change:transform,opacity}
+.stand img{position:absolute;left:0;bottom:0;width:100%}
+.stand-shadow{position:absolute;left:50%;top:50%;width:230px;height:60px;margin:-30px 0 0 -115px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(0,0,0,.75),rgba(0,0,0,0));transform:translateZ(10px);will-change:opacity}
+.lights{display:flex;gap:7px;align-items:center;position:relative;z-index:1}
+.lights i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.18)}
+.lights i.on{background:var(--c);box-shadow:0 0 12px var(--c)}
+.f-grad .lights i{background:rgba(20,16,29,.18)}.f-grad .lights i.on{background:#16111D;box-shadow:none}
+/* AST / AFC faces: the brand mark fills the block and stands out of it in 3D */
+.bigmk{position:absolute;left:50%;top:50%;width:104%;transform:translate(-50%,-50%);z-index:1}
+.card3d .bigmk{visibility:hidden}
+.pop{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
+.pop.pb{transform:rotateY(180deg)}
+.pop i{position:absolute;left:-4%;right:-4%;top:0;bottom:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  -webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;background:var(--col)}
+.bfan .bigmk{width:96%}
+.rid{font-family:ui-monospace,Menlo,monospace;font-size:11px;opacity:.6;position:relative;z-index:1}
+.inf{height:64px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.5))}
+.mk{height:22px}.f-grad .mk{filter:invert(1) brightness(.12)}
+.chain{display:flex;align-items:center;position:relative;z-index:1;margin:4px 0}
+.chain i{flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.15),rgba(255,255,255,.5),rgba(255,255,255,.15))}
+.chain b{width:30px;height:30px;border-radius:50%;background:var(--c);box-shadow:0 0 0 5px rgba(0,0,0,.35),0 0 24px var(--c);display:grid;place-items:center;font-size:11px;color:#14101A;font-weight:700;flex:none}
+.chain-l{display:flex;justify-content:space-between;font-size:11.5px;opacity:.8;position:relative;z-index:1}
+.chain-l span{width:62px;text-align:center}.chain-l span:first-child{text-align:left;width:auto}.chain-l span:last-child{text-align:right;width:auto}
+.techno{font-size:46px;font-weight:800;letter-spacing:-.04em;line-height:1;position:relative;z-index:1}
+.techno em{font-style:normal;font-weight:400;text-transform:none}
+.tn{text-transform:none;letter-spacing:.02em}
+.marks{display:flex;gap:16px;align-items:center}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative;z-index:1}
+.cols>div{border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font-size:13px;font-weight:600}
+.cols>div small{display:block;font-weight:400;opacity:.6;font-size:11px;margin-bottom:8px}
+.cols .bar{height:5px;border-radius:5px;margin-top:10px;background:rgba(255,255,255,.12);overflow:hidden}
+.cols .bar u{display:block;height:100%;background:#FF9A6B;width:92%}.cols>div:last-child .bar u{background:var(--grad);width:12%}
+
+/* scene texts */
+.scene{position:absolute;top:50%;width:min(440px,34vw);opacity:0;will-change:transform,opacity,filter}
+.scene .eye{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.scene h2{font-size:clamp(40px,4.6vw,68px);line-height:1.06;font-weight:700;margin-bottom:18px}
+.scene p{font-size:17px;line-height:1.5;color:#CFCFD6}
+.scene p strong{color:#fff;font-weight:600}
+.scene .pill{margin-top:26px}
+.scene--l{left:max(48px,calc(50% - 560px))}
+.scene--r{right:max(48px,calc(50% - 560px));text-align:right}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:30px}
+.tile{height:64px;border-radius:14px;background:linear-gradient(180deg,#121215,#0A0A0C);border:1px solid rgba(255,255,255,.07);display:grid;place-items:center;font-size:13px;color:#DADAE0;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.techno-h em{font-style:normal;font-weight:400}
+
+/* ---------- after the story ---------- */
+section.block{position:relative;padding:140px 24px;text-align:center}
+.h2c{font-size:clamp(36px,4.4vw,60px);font-weight:700;line-height:1.12}
+.lead{max-width:560px;margin:18px auto 0;font-size:17px;line-height:1.55;color:#C8C8D0}
+.reveal{opacity:0;transform:translateY(40px);filter:blur(10px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease),filter 1.1s var(--ease)}
+.reveal.in{opacity:1;transform:none;filter:none}
+
+/* fan of cards */
+.fan{position:relative;height:420px;margin:60px auto 0;max-width:900px}
+.fcard{position:absolute;left:50%;bottom:0;width:270px;height:370px;margin-left:-135px;border-radius:24px;padding:24px;text-align:left;transform-origin:50% 120%;
+  background:linear-gradient(160deg,#26262B 0%,#111114 45%,#08080A 100%);border:1px solid rgba(255,255,255,.1);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 40px 80px -30px #000;transition:transform 1.2s var(--ease),border-color .3s;display:flex;flex-direction:column;justify-content:space-between}
+.fcard:hover{border-color:rgba(199,155,242,.6)}
+.fcard img{height:22px;align-self:flex-start}
+.fcard h3{font-size:23px;line-height:1.08;font-weight:600;letter-spacing:-.02em;margin-bottom:10px}
+.fcard p{font-size:13.5px;line-height:1.5;color:var(--muted)}
+.fcard .go{margin-top:16px;font-size:13px;color:#fff}
+.fcard .orb{width:54px;height:54px;border-radius:50%;background:var(--grad);filter:blur(.3px);box-shadow:0 0 40px rgba(199,155,242,.5)}
+.fan .fcard{transform:rotate(0) translateY(40px)}
+.fan.in .fcard:nth-child(1){transform:rotate(-14deg) translateX(-210px) translateY(18px)}
+.fan.in .fcard:nth-child(2){transform:rotate(0) translateY(-8px);z-index:2}
+.fan.in .fcard:nth-child(3){transform:rotate(14deg) translateX(210px) translateY(18px)}
+
+/* orbit: sticky; rings and labels spread outwards while you scroll (like the reference) */
+.orbit-story{position:relative;height:250vh}
+.orbit-stage{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding-top:96px}
+.orbit-head{text-align:center;padding:0 20px;will-change:transform,opacity,filter;position:relative;z-index:3}
+.orbit{position:absolute;left:50%;top:56%;width:min(640px,86vw);aspect-ratio:1;transform:translate(-50%,-50%)}
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.1);left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--k,1));will-change:transform}
+.ring.r1{width:44%;height:44%;box-shadow:0 0 80px rgba(143,152,255,.18) inset}.ring.r2{width:62%;height:62%}.ring.r3{width:94%;height:94%}
+.core{position:absolute;left:50%;top:50%;width:min(232px,36vw);height:min(232px,36vw);margin:calc(min(232px,36vw) / -2);border-radius:50%;background:#0A0A0C;border:1px solid rgba(255,255,255,.12);display:grid;place-items:center;
+  box-shadow:0 0 60px rgba(199,155,242,.25)}
+.core img{width:70%}
+
+
+/* blog cards (from Resources · Blog) */
+.blog{padding:40px 24px 60px;max-width:1080px;margin:-70vh auto 0;position:relative;z-index:2}
+.blog .eye{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center;margin-bottom:26px}
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.post{border-radius:22px;padding:26px;background:linear-gradient(180deg,#141416,#0D0D0F);border:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;gap:14px;
+  transition:border-color .3s,transform .5s var(--ease)}
+.post{position:relative;isolation:isolate}
+.post::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.08) 0%,rgba(255,255,255,.05) 40%,rgba(243,155,184,.75) 78%,rgba(143,152,255,1) 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.post::after{content:"";position:absolute;left:8%;right:8%;bottom:-1px;height:60%;border-radius:0 0 22px 22px;pointer-events:none;z-index:-1;
+  background:radial-gradient(70% 90% at 50% 100%,rgba(199,155,242,.28),rgba(143,152,255,.1) 55%,transparent 80%)}
+.post:hover::before{background:linear-gradient(180deg,rgba(255,255,255,.12) 0%,rgba(243,155,184,.4) 55%,rgba(143,152,255,.95) 100%)}
+.post:hover{border-color:rgba(199,155,242,.45);transform:translateY(-4px)}
+.post .who{display:flex;align-items:center;gap:12px}
+.post .av{width:40px;height:40px;border-radius:50%;background:#000;border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;flex:none}
+.post .av img{width:28px}
+.post .who b{display:block;font-size:15px;font-weight:500}.post .who small{display:block;font-size:13px;color:var(--muted)}
+.post h3{font-size:19px;line-height:1.3;font-weight:600;letter-spacing:-.01em}
+.post p{font-size:15px;line-height:1.55;color:#BDBDC6}
+.post .go{margin-top:auto;font-size:13px;color:var(--muted)}
+.bgrid .post{opacity:0;transform:translateY(40px);filter:blur(8px);transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease),border-color .3s}
+.bgrid.in .post{opacity:1;transform:none;filter:none}
+.bgrid.in .post:nth-child(2){transition-delay:.12s}.bgrid.in .post:nth-child(3){transition-delay:.24s}
+
+/* closing: fan of record blocks + Aros Studio */
+.outro{position:relative;text-align:center;padding:60px 24px 130px;overflow:hidden}
+.outro::after{content:"";position:absolute;left:50%;bottom:-300px;width:1000px;height:560px;margin-left:-500px;border-radius:50%;background:radial-gradient(closest-side,rgba(243,155,184,.32),rgba(143,152,255,.16) 50%,transparent);filter:blur(24px);pointer-events:none}
+.bfan{position:relative;height:330px;max-width:900px;margin:0 auto;-webkit-mask:linear-gradient(#000 55%,transparent 98%);mask:linear-gradient(#000 55%,transparent 98%)}
+.bfan .face{position:absolute;left:50%;top:40px;width:300px;height:248px;margin-left:-150px;transform:none;text-align:left;padding:22px;
+  transition:transform 1.3s var(--ease),opacity 1s var(--ease);opacity:0}
+.bfan .face .ttl{font-size:20px}.bfan .face .techno{font-size:34px}.bfan .face .sub{font-size:12px}
+.bfan .face:nth-child(1){transform:translateY(80px) rotate(0)}
+.bfan .face:nth-child(2){transform:translateY(80px);z-index:2}
+.bfan .face:nth-child(3){transform:translateY(80px) rotate(0)}
+.bfan.in .face{opacity:1}
+.bfan.in .face:nth-child(1){transform:translate(-230px,40px) rotate(-20deg)}
+.bfan.in .face:nth-child(2){transform:translateY(0)}
+.bfan.in .face:nth-child(3){transform:translate(230px,40px) rotate(20deg)}
+.outro h2{font-size:clamp(46px,6vw,88px);font-weight:700;line-height:1.05;margin-top:-30px;position:relative;z-index:1}
+.outro .lead{position:relative;z-index:1}
+.outro .pill{margin-top:26px;position:relative;z-index:1}
+@media (max-width:860px){.bgrid{grid-template-columns:1fr}.bfan{height:280px}.bfan .face{width:230px;height:190px;margin-left:-115px}
+  .bfan.in .face:nth-child(1){transform:translate(-110px,40px) rotate(-18deg)}.bfan.in .face:nth-child(3){transform:translate(110px,40px) rotate(18deg)}
+  .bfan .face .lights,.bfan .face .sub{display:none}}
+.sat{position:absolute;left:50%;top:50%;will-change:transform}
+.sat i{display:block;transform:translate(-50%,-50%);font-style:normal;white-space:nowrap;font-size:12.5px;padding:8px 12px;border-radius:999px;background:rgba(14,14,17,.9);border:1px solid rgba(255,255,255,.12);box-shadow:0 0 22px var(--c)}
+.sat i::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:8px;vertical-align:1px}
+.orbit-glow{position:absolute;left:50%;bottom:-20%;width:120%;height:60%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(143,152,255,.25),transparent);filter:blur(30px);pointer-events:none}
+
+/* final */
+.final-unused{padding:160px 24px 120px;text-align:center;position:relative;overflow:hidden}
+.final::after{content:"";position:absolute;left:50%;bottom:-260px;width:900px;height:520px;margin-left:-450px;border-radius:50%;background:radial-gradient(closest-side,rgba(243,155,184,.35),rgba(143,152,255,.18) 50%,transparent);filter:blur(20px);pointer-events:none}
+.final h2{font-size:clamp(40px,5.2vw,76px);font-weight:700;line-height:1}
+.final .pill{margin-top:28px;position:relative;z-index:1}
+
+footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding:48px 44px 30px}
+.foot img{height:44px}
+.foot nav{display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-size:14px;color:#C9C9D0}
+.foot nav a:hover{color:#fff}
+.copy{padding:0 44px 18px;font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-top:18px;margin:0 44px;padding-left:0}
+.marquee{white-space:nowrap;font-size:clamp(80px,13vw,200px);font-weight:700;letter-spacing:-.04em;color:#161618;line-height:1.05;padding-bottom:10px}
+.marquee div{display:inline-block;animation:mq 30s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+@media (max-width:860px){
+  .nav{padding:12px 18px}.nav img{height:42px}.nav__links{display:none}
+  .scene{width:auto;left:20px!important;right:20px!important;top:auto;bottom:28px;text-align:left}
+  .scene h2{font-size:38px;line-height:1.08;margin-bottom:10px}.scene p{font-size:15px}
+  .tiles,.panel{display:none}
+  .scene .pill{display:none}
+  .fan{height:360px}.fcard{width:220px;height:310px;margin-left:-110px}
+  .fan.in .fcard:nth-child(1){transform:rotate(-12deg) translateX(-110px) translateY(18px)}
+  .fan.in .fcard:nth-child(3){transform:rotate(12deg) translateX(110px) translateY(18px)}
+  .foot{padding:36px 20px 24px}.copy{margin:0 20px}
+}
+
+/* Georgian typography: no negative tracking, taller lines */
+.tight,.ttl,.techno,.fcard h3,.post h3{letter-spacing:0}
+.lbl,.scene .eye,.blog .eye{letter-spacing:.04em}
+.hero-title{font-size:clamp(32px,5vw,80px);line-height:1.15}
+.h2c{font-size:clamp(28px,3.4vw,50px);line-height:1.25}
+.scene h2{font-size:clamp(28px,3vw,42px);line-height:1.2}
+.chain-l{font-size:10px}.chain-l span{width:72px;line-height:1.25}
+.sub,.scene p,.lead,.post p{line-height:1.6}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a href="/" aria-label="Aros Studio Tokenomics — მთავარი"><img src="/brand/aros-infinity-white.png" alt="Aros Studio"></a>
+  <nav class="nav__links" aria-label="მთავარი ნავიგაცია">
+    <a href="/technologic">TECHNOlogic</a><a href="/investment">ინვესტიცია</a><a href="/company">კომპანია</a><a href="/resources">რესურსები</a><a href="/contact">კონტაქტი</a>
+  </nav>
+  <div class="nav__act"><div class="lang" role="group" aria-label="ენა"><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="ka" class="on" aria-pressed="true" lang="ka">ქარ</button></div><a class="pill" href="/login">პორტალში შესვლა</a></div>
+</header>
+
+<main id="top">
+<div class="story" id="story">
+  <div class="stage">
+    <div class="glow" id="glow"></div>
+
+    <div class="hero"><h1 class="hero-title tight" id="heroTitle"><span class="grad">ნებისმიერი ინსტიტუციური აქტივი</span><span class="l2">ნებისმიერ იურისდიქციაში</span></h1>
+    <div class="hero-cta" id="heroCta"><a class="pill" href="/login">პორტალში შესვლა</a><a class="pill pill--ghost" href="/technologic">როგორ მუშაობს</a></div></div>
+
+    <div class="scene scene--l" data-scene="1">
+      <h2 class="tight grad">ერთი კარიბჭე. ყველა ტოკენი — ერთი და იგივე ხუთი ნაბიჯი.</h2>
+      <p><strong>Proof of Transaction</strong>-ის დადებითი ვერდიქტის გარეშე ღირებულება არ არსებობს. არ არსებობს წინასწარი მინტი და უფასო ემისია — ყოველი AST ტოკენი NodeChain-ზე თავის ადგილს ერთი და იგივე დადასტურებული გზით იმსახურებს.</p>
+      <div class="tiles"><div class="tile">პროცესი</div><div class="tile">დადასტურება · PoT</div><div class="tile">მინტი</div><div class="tile">საკომისიო</div><div class="tile">რეზერვი</div><div class="tile" style="opacity:.5">NodeChain</div></div>
+    </div>
+    <div class="scene scene--r" data-scene="2">
+      <div class="eye">Aros Studio</div>
+      <h2 class="tight techno-h"><span class="grad">TECHNO</span><em>logic</em></h2>
+      <p>ინსტიტუციური აქტივების სასიცოცხლო ციკლის ლოგიკა — ორი ძრავა ერთი მეთოდის ქვეშ.</p>
+    </div>
+    <div class="scene scene--l" data-scene="3">
+      <div class="eye"><span class="tn">TECHNOlogic</span> · AST</div>
+      <h2 class="tight grad">Aros Studio Tokenomics</h2>
+      <p>პროცესული ტოკენ-ეკონომიკა: ღირებულება ფიქსირდება დადასტურებული სამუშაოს შემდეგ. NodeChain არის ჭეშმარიტების წყარო.</p>
+      <a class="pill pill--ghost" href="/technologic/ast">შესახებ · რესურსები →</a>
+    </div>
+    <div class="scene scene--r" data-scene="4">
+      <div class="eye"><span class="tn">TECHNOlogic</span> · AFC</div>
+      <h2 class="tight grad">Aros Financial Core</h2>
+      <p>Aros API Contract-ის შესრულების პროცესი დამოუკიდებელ, ლიცენზირებულ მხარეებს შორის. ის კოორდინაციას უწევს — სახსრებს არასდროს ინახავს.</p>
+      <a class="pill pill--ghost" href="/technologic/afc">შესახებ · რესურსები →</a>
+    </div>
+    <div class="scene scene--l" data-scene="5">
+      <div class="eye"><span class="tn">TECHNOlogic</span> · სიმულატორი</div>
+      <h2 class="tight grad">ანგარიშსწორების სიმულატორი</h2>
+      <p>იგივე პროცესი დღეს და AFC / AST-ით, გვერდიგვერდ.</p>
+      <a class="pill" href="/simulator">სიმულატორის გახსნა →</a>
+    </div>
+
+    <div class="card-wrap" id="cardWrap">
+      <div class="card3d" id="card"><div class="slab" style="transform:translateZ(-8px)"></div><div class="slab" style="transform:translateZ(-6px)"></div><div class="slab" style="transform:translateZ(-4px)"></div><div class="slab" style="transform:translateZ(-2px)"></div><div class="slab" style="transform:translateZ(0px)"></div><div class="slab" style="transform:translateZ(2px)"></div><div class="slab" style="transform:translateZ(4px)"></div><div class="slab" style="transform:translateZ(6px)"></div><div class="slab" style="transform:translateZ(8px)"></div><div class="face front"></div><div class="face back"></div><div class="stand-shadow" id="standShadow"></div><div class="stand" id="stand"><img src="/brand/aros-infinity-white.png" alt="Aros Studio"></div></div>
+    </div>
+  </div>
+</div>
+
+<template data-face="0" data-cls="f-dark">
+  <div></div>
+  <div class="row" style="align-items:flex-end"><div class="ttl">ინსტიტუციური აქტივების<br>სასიცოცხლო ციკლის ლოგიკა.</div><div class="lights"><i style="--c:#8fb6ff" class="on"></i><i style="--c:#a9a6ff" class="on"></i><i style="--c:#c69bff" class="on"></i><i style="--c:#a6d8ff" class="on"></i><i style="--c:#8affc8" class="on"></i></div></div>
+</template>
+<template data-face="1" data-cls="f-dark">
+  <div class="row"><span class="lbl">Proof of Transaction</span><img class="mk" src="/brand/ast-mark-white.png" alt="AST"></div>
+  <div><div class="chain"><b style="--c:#8fb6ff">1</b><i></i><b style="--c:#a9a6ff">2</b><i></i><b style="--c:#c69bff">3</b><i></i><b style="--c:#a6d8ff">4</b><i></i><b style="--c:#8affc8">5</b></div>
+  <div class="chain-l" style="margin-top:10px"><span>პროცესი</span><span>დადასტურება · PoT</span><span>მინტი</span><span>საკომისიო</span><span>რეზერვი</span></div></div>
+  <div class="row"><div class="sub" style="margin:0;max-width:220px"><strong>Proof of Transaction</strong>-ის დადებითი ვერდიქტის გარეშე ღირებულება არ არსებობს.</div><div class="lights"><i style="--c:#8fb6ff" class="on"></i><i style="--c:#a9a6ff" class="on"></i><i style="--c:#c69bff" class="on"></i><i style="--c:#a6d8ff" class="on"></i><i style="--c:#8affc8" class="on"></i></div></div>
+</template>
+<template data-face="2" data-cls="f-grad">
+  <div class="row"><span class="lbl">Aros Studio</span><div class="lights"><i style="--c:#8fb6ff" class="on"></i><i style="--c:#a9a6ff" class="on"></i><i style="--c:#c69bff" class="on"></i><i style="--c:#a6d8ff" class="on"></i><i style="--c:#8affc8" class="on"></i></div></div>
+  <div class="techno">TECHNO<em>logic</em></div>
+  <div class="row"><div class="marks"><img class="mk" src="/brand/ast-mark-white.png" alt="AST"><img class="mk" src="/brand/afc-mark-white.png" alt="AFC"></div><span class="lbl">AST · AFC · სიმულატორი</span></div>
+</template>
+<template data-face="3" data-cls="f-grad">
+  <div class="row"><img class="mk" src="/brand/ast-mark-white.png" alt="AST"><span class="lbl tn">TECHNOlogic</span></div>
+  <div><div class="ttl">Aros Studio Tokenomics</div><div class="sub">ღირებულება ფიქსირდება დადასტურებული სამუშაოს შემდეგ.</div></div>
+  <div class="row"><div class="lights"><i style="--c:#8fb6ff" class="on"></i><i style="--c:#a9a6ff" class="on"></i><i style="--c:#c69bff" class="on"></i><i style="--c:#a6d8ff"></i><i style="--c:#8affc8"></i></div><img class="mk" src="/brand/nodechain-wordmark-white.png" alt="NodeChain" style="height:15px;filter:invert(1) brightness(.12)"></div>
+</template>
+<template data-face="4" data-cls="f-blue">
+  <div class="row"><img class="mk" src="/brand/afc-mark-white.png" alt="AFC"><span class="lbl tn">TECHNOlogic</span></div>
+  <div><div class="ttl">Aros Financial Core</div><div class="sub">ის კოორდინაციას უწევს — სახსრებს არასდროს ინახავს.</div></div>
+  <div class="row"><div class="lights"><i style="--c:#8fb6ff" class="on"></i><i style="--c:#a9a6ff" class="on"></i><i style="--c:#c69bff" class="on"></i><i style="--c:#a6d8ff" class="on"></i><i style="--c:#8affc8" class="on"></i></div><span class="lbl">Aros API Contract</span></div>
+</template>
+<template data-face="5" data-cls="f-dark">
+  <div class="row"><span class="lbl">ანგარიშსწორების სიმულატორი</span><img class="inf" style="height:30px" src="/brand/aros-infinity-white.png" alt=""></div>
+  <div class="ttl" style="font-size:22px">იგივე პროცესი,<br>გვერდიგვერდ.</div>
+  <div class="cols"><div><small>დღეს</small><div class="bar"><u></u></div></div><div><small>AFC / AST-ით</small><div class="bar"><u></u></div></div></div>
+</template>
+
+<section class="orbit-story" id="orbitStory">
+ <div class="orbit-stage">
+  <div class="orbit-head" id="orbitHead">
+    <h2 class="h2c tight">ინსტიტუციური აქტივების <span class="grad">სასიცოცხლო ციკლის ლოგიკა.</span></h2>
+    <p class="lead">AST აღრიცხავს <strong>უკვე დადასტურებულ ინსტიტუციურ ღირებულებას</strong> ცოცხალი ტოკენის სახით — და <strong>NodeChain</strong> მის ყოველ სვლას იმახსოვრებს.</p>
+  </div>
+  <div class="orbit">
+    <div class="orbit-glow"></div>
+    <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+    <div class="sat" data-a="20" data-r=".31" data-v="6" style="--c:#8fb6ff"><i>პროცესი</i></div>
+    <div class="sat" data-a="200" data-r=".31" data-v="6" style="--c:#c69bff"><i>მინტი</i></div>
+    <div class="sat" data-a="110" data-r=".47" data-v="-4" style="--c:#a9a6ff"><i>დადასტურება · PoT</i></div>
+    <div class="sat" data-a="235" data-r=".47" data-v="-4" style="--c:#a6d8ff"><i>საკომისიო</i></div>
+    <div class="sat" data-a="340" data-r=".47" data-v="-4" style="--c:#8affc8"><i>რეზერვი</i></div>
+    <div class="core" id="core"><img src="/brand/nodechain-wordmark-white.png" alt="NodeChain"></div>
+  </div>
+ </div>
+</section>
+
+<section class="blog">
+  <div class="eye reveal">რესურსები · ბლოგი</div>
+  <div class="bgrid" id="bgrid">
+    <a class="post" href="/resources/blog/the-seam"><div class="who"><div class="av"><img src="/brand/aros-infinity-white.png" alt=""></div><div><b>Aros Studio</b><small>26 სექტემბერი 2026 · AFC · ანგარიშსწორება</small></div></div>
+      <h3>მიჯნა: რატომ ჩერდება ღირებულება კვლავ ფინანსურ სისტემებს შორის</h3><p>თითოეული ფინანსური ქსელის შიგნით ფული სწრაფად მოძრაობს. ქსელებს შორის ის კვლავ ხელით გადაადგილდება. სწორედ ამ საზღვარზე — მიჯნაზე — მუშაობს AFC.</p><span class="go">ბლოგი · წაკითხვა →</span></a>
+    <a class="post" href="/resources/blog/payment-for-confirmed-work"><div class="who"><div class="av"><img src="/brand/aros-infinity-white.png" alt=""></div><div><b>Aros Studio</b><small>26 სექტემბერი 2026 · AST · Proof of Transaction</small></div></div>
+      <h3>გადახდა დადასტურებული სამუშაოსთვის: რა არის Proof of Transaction — და რა არ არის</h3><p>Proof of Work ანაზღაურებს გამოთვლას. Proof of Stake ანაზღაურებს ფლობას. Proof of Transaction ანაზღაურებს მხოლოდ დადასტურებულ სამუშაოს — და ეს ტოკენთან დაკავშირებულ ყველაფერს ცვლის.</p><span class="go">ბლოგი · წაკითხვა →</span></a>
+    <a class="post" href="/resources/blog/boundaries-by-design"><div class="who"><div class="av"><img src="/brand/aros-infinity-white.png" alt=""></div><div><b>Aros Studio</b><small>26 სექტემბერი 2026 · AFC · შესაბამისობა · მმართველობა</small></div></div>
+      <h3>შვიდი რამ, რასაც AFC არასდროს გააკეთებს</h3><p>ნდობა ფინანსური ინფრასტრუქტურის მიმართ მის შესაძლებლობებზე არანაკლებ მის ზღვრებზეა დამოკიდებული. ეს არის საზღვრები, რომლებიც AFC-ში განზრახ ჩავდეთ.</p><span class="go">ბლოგი · წაკითხვა →</span></a>
+  </div>
+</section>
+
+<section class="outro">
+  <div class="bfan" id="bfan"></div>
+  <h2 class="tight reveal">Aros Studio</h2>
+  <p class="lead reveal">ნებისმიერი ინსტიტუციური აქტივი ნებისმიერ იურისდიქციაში.</p>
+  <a class="pill reveal" href="/login">პორტალში შესვლა</a>
+</section>
+</main>
+
+<footer>
+  <div class="foot">
+    <img src="/brand/aros-infinity-white.png" alt="Aros Studio">
+    <nav aria-label="ქვედა ნავიგაცია"><a href="/technologic">TECHNOlogic</a><a href="/investment">ინვესტიცია</a><a href="/company">კომპანია</a><a href="/resources">რესურსები</a><a href="/contact">კონტაქტი</a></nav>
+  </div>
+  <div class="copy">© <span id="yr"></span> Aros Studio Tokenomics</div>
+  <div class="marquee" aria-hidden="true"><div>Aros Studio — Aros Studio — Aros Studio — Aros Studio — Aros Studio — Aros Studio — Aros Studio — Aros Studio — </div></div>
+</footer>
+
+<script>
+(function(){
+  [].slice.call(document.querySelectorAll('.lang button')).forEach(function(b){
+    b.addEventListener('click', function(){
+      try { document.cookie = 'ast.locale=' + b.getAttribute('data-l') + '; path=/; max-age=31536000; samesite=lax'; } catch (e) {}
+      location.reload();
+    });
+  });
+})();
+</script>
+<script>
+(function(){
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var story = document.getElementById('story'), card = document.getElementById('card'), wrap = document.getElementById('cardWrap'),
+      glow = document.getElementById('glow'), title = document.getElementById('heroTitle'), cta = document.getElementById('heroCta'),
+      faces = [card.querySelector('.front'), card.querySelector('.back')],
+      tpl = [].slice.call(document.querySelectorAll('template[data-face]')),
+      scenes = [].slice.call(document.querySelectorAll('.scene')),
+      stand = document.getElementById('stand'), standShadow = document.getElementById('standShadow');
+
+  // Where the card stands in each scene (x, y as viewport fractions; rx tilt; s scale) and the progress window of each scene.
+  // Scene 0 is the hero; 1 gate; 2 TECHNOlogic; 3 AST; 4 AFC; 5 Simulator. Text sits on the side opposite the card.
+  var S = [
+    {from:0,   to:.06, x:0,    y:.30, rx:58, s:1.25},
+    {from:.12, to:.24, x:.2,   y:0,   rx:0,  s:1},
+    {from:.30, to:.40, x:-.2,  y:0,   rx:0,  s:1},
+    {from:.46, to:.56, x:.2,   y:0,   rx:0,  s:1},
+    {from:.62, to:.72, x:-.2,  y:0,   rx:0,  s:1},
+    {from:.78, to:.90, x:.2,   y:0,   rx:0,  s:1}
+  ];
+  var ease = function(t){ return t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2; };
+  function pose(p){
+    if (p >= .96){ var t = ease(Math.min(1,(p-.96)/.04)), L = S[5]; return {x:L.x, y:-t*.9, rx:-t*10, s:1, ry:5*180}; }
+    for (var i=0;i<S.length;i++){
+      var c = S[i];
+      if (p <= c.to) {
+        if (i===0 || p >= c.from) return {x:c.x, y:c.y, rx:c.rx, s:c.s, ry:i*180};
+        var a = S[i-1], t = ease((p-a.to)/(c.from-a.to));
+        return {x:a.x+(c.x-a.x)*t, y:a.y+(c.y-a.y)*t - Math.sin(t*Math.PI)*.04, rx:a.rx+(c.rx-a.rx)*t, s:(a.s+(c.s-a.s)*t)*(1-Math.sin(t*Math.PI)*.08), ry:((i-1)+t)*180};
+      }
+    }
+    var L = S[S.length-1]; return {x:L.x, y:L.y, rx:0, s:1, ry:5*180};
+  }
+  function win(p,i){ var c = S[i], fade = .05; if (p < c.from-fade || p > c.to+fade) return 0;
+    if (p < c.from) return ease((p-(c.from-fade))/fade); if (p > c.to) return 1-ease((p-c.to)/fade); return 1; }
+  function sceneStyle(el,o,dir){
+    el.style.opacity = o;
+    el.style.transform = 'translateY(-50%) translateX(' + ((1-o)*-40*dir).toFixed(1) + 'px)';
+    el.style.filter = 'blur(' + ((1-o)*10).toFixed(1) + 'px)';
+    el.style.pointerEvents = o>.5 ? 'auto' : 'none';
+  }
+  // the face for scene i lives on the front (even) or back (odd) side; fill it just before it turns towards the viewer
+  var loaded = [-1,-1];
+  var pops = [card.querySelector('.pf'), card.querySelector('.pb')];
+  function extrude(el, t){
+    if (!t.dataset.pop){ el.innerHTML = ''; return; }
+    var h = '', N = 12, m = 'url(' + t.dataset.pop + ')';
+    // side walls: stacked silhouettes in the depth colour, then the white face on top
+    for (var k = 0; k < N; k++){ var z = 10 + k*2.2, mix = k/(N-1);
+      h += '<i style="--m:' + m + ';--col:color-mix(in srgb,' + t.dataset.depth + ' ' + Math.round(100-mix*45) + '%,#ffffff);transform:translateZ(' + z.toFixed(1) + 'px)"></i>'; }
+    h += '<i style="--m:' + m + ';--col:#fff;transform:translateZ(' + (10 + N*2.2).toFixed(1) + 'px)"></i>';
+    el.innerHTML = h;
+  }
+  function load(i){ var f = faces[i%2]; if (loaded[i%2] === i) return; var t = tpl[i];
+    f.className = 'face ' + (i%2 ? 'back ' : 'front ') + t.dataset.cls; f.innerHTML = t.innerHTML; loaded[i%2] = i; }
+  load(0); load(1);
+  var mobile = false, cur = pose(0);
+  function measure(){ mobile = innerWidth < 860; }
+  function progress(){ var r = story.getBoundingClientRect(), total = story.offsetHeight - innerHeight; return Math.max(0, Math.min(1, -r.top / total)); }
+  function frame(){
+    var p = progress(), tg = pose(p), k = reduce ? 1 : .1;
+    for (var key in tg) cur[key] += (tg[key]-cur[key])*k;
+    // keep the two upcoming faces loaded: the side facing away gets the next scene
+    var near = Math.round(cur.ry/180); load(Math.max(0,Math.min(5,near))); var nx = tg.ry/180 > cur.ry/180 ? near+1 : near-1; if (nx>=0 && nx<=5 && nx%2 !== near%2) load(nx);
+    var X = mobile ? 0 : cur.x*innerWidth;
+    var Y = cur.y*innerHeight - (mobile && p>.08 && p<.95 ? innerHeight*.2 : 0);
+    var sc = (mobile ? Math.min(1,cur.s) : cur.s) * (mobile ? Math.min(.78, (innerWidth-32)/400) : Math.min(1.1, innerHeight/820));
+    wrap.style.transform = 'translate3d(' + X.toFixed(1) + 'px,' + Y.toFixed(1) + 'px,0)';
+    card.style.transform = 'rotateX(' + cur.rx.toFixed(2) + 'deg) rotateY(' + cur.ry.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
+    var lift = Math.max(0, Math.min(1, (cur.rx - 40) / 18));
+    stand.style.opacity = lift.toFixed(3); standShadow.style.opacity = lift.toFixed(3);
+    stand.style.transform = 'translateZ(10px) rotateX(' + (-cur.rx).toFixed(2) + 'deg) scale(' + (.55 + .45*lift).toFixed(3) + ')';
+    card.style.setProperty('--sheen', (((cur.ry % 180) / 180) * 160 - 80 + cur.x*60).toFixed(1) + '%');
+    glow.style.transform = 'translate3d(' + (X*.8).toFixed(1) + 'px,' + (Y*.6).toFixed(1) + 'px,0)';
+    var h = Math.min(1, p/.08);
+    title.style.opacity = 1-h; title.style.transform = 'translateY(' + (-h*80) + 'px) scale(' + (1-h*.06) + ')'; title.style.filter = 'blur(' + (h*8) + 'px)';
+    cta.style.opacity = 1 - Math.min(1, p/.04); cta.style.pointerEvents = p < .03 ? 'auto' : 'none';
+    scenes.forEach(function(el){ var i = +el.dataset.scene; sceneStyle(el, win(p,i), el.classList.contains('scene--r') ? -1 : 1); });
+    requestAnimationFrame(frame);
+  }
+  measure(); addEventListener('resize', measure); requestAnimationFrame(frame);
+
+
+  // orbit: labels travel on their rings; while the section is scrolled, rings grow and labels spread out to the sides
+  var orb = document.querySelector('.orbit'), sats = [].slice.call(document.querySelectorAll('.sat')),
+      rings = [].slice.call(document.querySelectorAll('.ring')), core = document.getElementById('core'),
+      oStory = document.getElementById('orbitStory'), oHead = document.getElementById('orbitHead'), bgridEl = document.getElementById('bgrid'), spread = 0;
+  (function spinOrbit(t){
+    var R = orb.offsetWidth, r0 = oStory.getBoundingClientRect(), tot = oStory.offsetHeight - innerHeight;
+    var A = -r0.top, end = bgridEl.getBoundingClientRect().top - r0.top - innerHeight*.42;
+    var goal = ease(Math.max(0, Math.min(1, (A - end*.18) / (end*.82))));
+    spread += (goal - spread) * (reduce ? 1 : .1);
+    rings.forEach(function(el, i){ el.style.setProperty('--k', (1 + spread * (1.6 + i * .9)).toFixed(3)); el.style.opacity = (1 - spread * .6).toFixed(3); });
+    sats.forEach(function(el){ var a = (+el.dataset.a + (reduce?0:t/1000*el.dataset.v)) * Math.PI/180, r = R*el.dataset.r*(1 + spread*2.4);
+      el.style.transform = 'translate(' + (Math.cos(a)*r).toFixed(1) + 'px,' + (Math.sin(a)*r).toFixed(1) + 'px)'; el.style.opacity = (1 - spread*.85).toFixed(3); });
+    core.style.transform = 'scale(' + (1 + spread*.5).toFixed(3) + ')';
+    oHead.style.opacity = (1 - spread).toFixed(3); oHead.style.transform = 'translateY(' + (-spread*60).toFixed(1) + 'px)'; oHead.style.filter = 'blur(' + (spread*8).toFixed(1) + 'px)';
+    requestAnimationFrame(spinOrbit); })(0);
+
+  // closing fan: three record blocks with the faces used above (AST · brand · AFC)
+  var bfan = document.getElementById('bfan');
+  [3, 0, 4].forEach(function(i){ var t = tpl[i], d = document.createElement('div'); d.className = 'face ' + t.dataset.cls; d.innerHTML = t.innerHTML; bfan.appendChild(d); });
+  var mid = bfan.children[1]; mid.insertAdjacentHTML('afterbegin', '<img src="' + document.querySelector('.stand img').src + '" alt="" style="position:absolute;left:50%;top:26px;width:150px;margin-left:-75px">');
+
+  // reveal-on-scroll for the sections after the story
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); }, {threshold:.25});
+  [].slice.call(document.querySelectorAll('.reveal')).concat([document.getElementById('bgrid'), bfan]).forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>

@@ -28,7 +28,8 @@ interface Stats {
 
 export default function DashboardPage() {
   const router = useRouter();
-  const { t, tx } = useI18n();
+  const { t, tx, locale } = useI18n();
+  const dateLocale = locale === 'ka' ? 'ka-GE' : undefined;
   const [rows, setRows] = useState<ProcessRow[]>([]);
   const [stats, setStats] = useState<Stats | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -150,7 +151,7 @@ export default function DashboardPage() {
           <div className="label"><T>Last submit</T></div>
           <div className="value" style={{ fontSize: '0.95rem', fontWeight: 600 }}>
             {stats?.lastSubmittedAt
-              ? new Date(stats.lastSubmittedAt).toLocaleString()
+              ? new Date(stats.lastSubmittedAt).toLocaleString(dateLocale)
               : '—'}
           </div>
           <div className="hint"><T>Newest process on edge</T></div>
@@ -231,7 +232,7 @@ export default function DashboardPage() {
                       <td className="muted">{r.processType?.replace(/_/g, ' ')}</td>
                       <td className="mono">{r.valuation}</td>
                       <td>{r.holderId}</td>
-                      <td className="muted">{new Date(r.updatedAt).toLocaleString()}</td>
+                      <td className="muted">{new Date(r.updatedAt).toLocaleString(dateLocale)}</td>
                     </tr>
                   ))}
                 </tbody>

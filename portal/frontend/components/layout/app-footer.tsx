@@ -1,11 +1,13 @@
 'use client';
 
 import Link from 'next/link';
+import { useI18n } from '../../lib/i18n/context';
 
 /**
  * Shared dark footer — visible on every page, sits above the global backdrop.
  */
 export function AppFooter() {
+  const { tx } = useI18n();
   const year = new Date().getFullYear();
   return (
     <footer className="footer">
@@ -21,10 +23,10 @@ export function AppFooter() {
       </span>
       <span style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
         <a href="/technologic">TECHNOlogic</a>
-        <Link href="/investment">Investment</Link>
-        <Link href="/company">Company</Link>
-        <Link href="/resources">Resources</Link>
-        <Link href="/contact">Contact</Link>
+        <Link href="/investment">{tx('Investment')}</Link>
+        <Link href="/company">{tx('Company')}</Link>
+        <Link href="/resources">{tx('Resources')}</Link>
+        <Link href="/contact">{tx('Contact')}</Link>
       </span>
     </footer>
   );
