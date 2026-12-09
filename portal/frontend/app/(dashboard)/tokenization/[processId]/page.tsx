@@ -269,6 +269,8 @@ function ProcessStatusPageInner() {
         potDone,
         mintAmount: mintAmountLive != null ? String(mintAmountLive) : null,
         submitted,
+        tx,
+        lang: locale,
       }),
     );
     w.document.close();

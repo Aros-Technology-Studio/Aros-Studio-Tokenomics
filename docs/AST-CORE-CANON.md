@@ -458,6 +458,16 @@ below do not alter any invariant, formula, or hard prohibition above.
   translation and the EN / ქარ switch returns. Presentation and content only:
   no change to admission, PoT, attestation, idempotency, OCR, auth,
   invariants, formulas or prohibitions.
+- **2026-12-08** — `portal/frontend` Georgian follow-up: the printable
+  digitization certificate takes the UI language, and the simulator's currency
+  list shows Georgian currency names from the browser's locale data. Presentation
+  only: no change to admission, PoT, attestation, idempotency, OCR, auth,
+  invariants, formulas or prohibitions.
+- **2026-12-09** — `portal/` sign-in register: the edge records every sign-in
+  attempt (no secrets) in an append-only security register, readable by the
+  signed-in institution only; the NodeChain mark on the home page links to the
+  public journal. Edge/presentation only: no change to admission, PoT,
+  attestation, idempotency, OCR, mint, invariants, formulas or prohibitions.
 
 ---
 

@@ -2383,11 +2383,18 @@
     return out;
   }
 
+  var CUR_NAMES = null;
+  try { CUR_NAMES = new Intl.DisplayNames(['ka'], { type: 'currency' }); } catch (e) {}
   var ATTRS = ['title', 'placeholder', 'aria-label'];
   function fixText(node) {
     var p = node.parentNode;
     if (!p || p.nodeName === 'SCRIPT' || p.nodeName === 'STYLE') return;
     var v = node.nodeValue, t = tr(v);
+    if (p.nodeName === 'OPTION') {
+      // currency list: keep the code, use the platform's Georgian currency names
+      var cm = /^([A-Z]{3}) — (.+)$/.exec(v);
+      if (cm && CUR_NAMES) { var cn; try { cn = CUR_NAMES.of(cm[1]); } catch (e) {} if (cn && cn !== cm[1]) t = cm[1] + ' — ' + cn; }
+    }
     if (t !== v) node.nodeValue = t;
   }
   function fixEl(el) {

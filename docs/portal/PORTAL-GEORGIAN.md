@@ -38,3 +38,12 @@ switch is restored on every page once its content is translated.
 ## Review log
 
 Native-speaker review of financial and legal terms: pending.
+
+## Follow-up (2026-12-08)
+
+- The printable certificate (`lib/certificate-print.ts`) translates its fixed
+  labels through the UI translator; text supplied by the server stays as sent
+  unless a Georgian entry exists.
+- The simulator currency list keeps ISO codes and uses the browser's Georgian
+  currency names (`Intl.DisplayNames`); browsers without Georgian locale data
+  show English names.

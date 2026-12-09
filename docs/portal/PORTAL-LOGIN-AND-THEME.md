@@ -70,3 +70,26 @@ The `/simulator` page keeps the simulator in its frame. Its heading matches the
 full-screen simulator (`/embed/settlement-simulator.html`): eyebrow
 "Aros Technologic · AFC & AST", gradient headline "Settlement Simulator", short
 lead, with the same fade-in. The embed file itself is unchanged.
+
+## Sign-in register (2026-12-09)
+
+Every sign-in attempt is recorded by the portal edge: time, mode (`password`,
+`mtls`, `oidc`), result (`ok` or the failure code), the institution id that was
+tried, client IP (first `X-Forwarded-For` entry) and user agent. The secret
+(token / password) is never stored or logged.
+
+- Storage: append-only JSON Lines at `AST_LOGIN_AUDIT_FILE` (default
+  `data/login-audit.jsonl`), plus the last 500 entries kept in memory. The file
+  is not a source of truth for tokenization state; it is a security register only.
+- Read access: `GET /v1/auth/logins` with `X-Session-Id` returns the last 50
+  entries for the signed-in institution only. The Setting page of the cabinet
+  shows them as "Sign-in history".
+- Pilot access: the pilot account is configured on the server through
+  `AST_INSTITUTION_SECRETS_JSON` (or the secrets file); no credentials are
+  hard-coded in the repository. With `AST_ALLOW_DEMO=0` the account exists only
+  if configured there.
+
+## Home page: NodeChain mark
+
+The NodeChain mark in the orbit section of the home page (`/` and its Georgian
+twin) is a link to the public journal at `/nodechain`.

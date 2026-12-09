@@ -149,6 +149,7 @@ section.block{position:relative;padding:140px 24px;text-align:center}
 .core{position:absolute;left:50%;top:50%;width:min(232px,36vw);height:min(232px,36vw);margin:calc(min(232px,36vw) / -2);border-radius:50%;background:#0A0A0C;border:1px solid rgba(255,255,255,.12);display:grid;place-items:center;
   box-shadow:0 0 60px rgba(199,155,242,.25)}
 .core img{width:70%}
+a.core{cursor:pointer;text-decoration:none;transition:box-shadow .3s,border-color .3s}a.core:hover{border-color:rgba(255,255,255,.3);box-shadow:0 0 90px rgba(199,155,242,.45)}
 
 
 /* blog cards (from Resources · Blog) */
@@ -330,7 +331,7 @@ footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
     <div class="sat" data-a="110" data-r=".47" data-v="-4" style="--c:#a9a6ff"><i>proof · PoT</i></div>
     <div class="sat" data-a="235" data-r=".47" data-v="-4" style="--c:#a6d8ff"><i>commission</i></div>
     <div class="sat" data-a="340" data-r=".47" data-v="-4" style="--c:#8affc8"><i>reserve</i></div>
-    <div class="core" id="core"><img src="/brand/nodechain-wordmark-white.png" alt="NodeChain"></div>
+    <a class="core" id="core" href="/nodechain"><img src="/brand/nodechain-wordmark-white.png" alt="NodeChain"></a>
   </div>
  </div>
 </section>
