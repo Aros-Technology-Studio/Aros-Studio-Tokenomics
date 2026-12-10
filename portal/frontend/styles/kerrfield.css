@@ -1,0 +1,213 @@
+/**
+ * Kerrfield look for the whole portal (owner direction 2026-12-03).
+ * Tokens follow the template's UI kit (MhUI): void black, warm ink, violet
+ * accent, Instrument Sans display type and DM Mono uppercase labels.
+ * Loaded after the older theme files, so it wins without touching them.
+ * Presentation only — page copy and structure are unchanged.
+ */
+:root,
+:root:where(*) {
+  color-scheme: dark;
+  --mh-void: #030304;
+  --mh-void-2: #08080a;
+  --mh-panel: #0c0c0f;
+  --mh-panel-2: #121216;
+  --mh-ink: #ece8e1;
+  --mh-ink-2: rgba(236, 232, 225, 0.64);
+  --mh-ink-3: rgba(236, 232, 225, 0.4);
+  --mh-ink-4: rgba(236, 232, 225, 0.22);
+  --mh-line: rgba(236, 232, 225, 0.1);
+  --mh-line-2: rgba(236, 232, 225, 0.18);
+  --mh-acc: #b9a9ff;
+  --mh-acc-soft: rgba(185, 169, 255, 0.14);
+  --mh-warm: #ffc9a3;
+  --mh-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --mh-ease-h: cubic-bezier(0.2, 0.8, 0.1, 1);
+  --mh-display: var(--font-instrument), 'Instrument Sans', var(--font-georgian), 'Inter', system-ui, sans-serif;
+  --mh-mono: var(--font-dm-mono), 'DM Mono', var(--font-georgian), ui-monospace, 'SFMono-Regular', monospace;
+  --mh-pad: 44px;
+
+  /* older theme variables, re-pointed so existing components follow */
+  --sk-bg: var(--mh-void);
+  --sk-surface: var(--mh-panel);
+  --sk-raised: var(--mh-panel-2);
+  --sk-ink: var(--mh-ink);
+  --sk-ink-2: var(--mh-ink-2);
+  --sk-ink-3: var(--mh-ink-3);
+  --sk-line: var(--mh-line);
+  --sk-btn-bg: var(--mh-ink);
+  --sk-btn-ink: #07070a;
+  --sk-ring: linear-gradient(var(--mh-line-2), var(--mh-line-2));
+  --accent: var(--mh-acc);
+  --accent-2: var(--mh-acc);
+  --border-strong: var(--mh-line-2);
+  --shadow: none;
+  --shadow-soft: none;
+}
+@media (max-width: 1199px) { :root { --mh-pad: 32px; } }
+@media (max-width: 809px) { :root { --mh-pad: 24px; } }
+@media (prefers-color-scheme: light) {
+  :root { color-scheme: dark; }
+  .site-nav__brand img,
+  .footer-logo,
+  .tl-card__mark { filter: none !important; }
+}
+
+html,
+body {
+  background: var(--mh-void) !important;
+  color: var(--mh-ink);
+  font-family: var(--mh-display);
+}
+body ::selection { background: var(--mh-acc); color: var(--mh-void); }
+.shell { position: relative; z-index: 1; }
+.global-bg, .global-background { display: none !important; }
+
+/* ---- type ---- */
+h1, h2, h3, h4, .page__title, .sk h1, .sk h2 {
+  color: var(--mh-ink);
+  font-family: var(--mh-display);
+  font-weight: 500;
+  text-transform: none;
+}
+h1, .page__title { font-size: clamp(40px, 5vw, 72px); line-height: 0.95; letter-spacing: -0.048em; }
+h2 { font-size: clamp(34px, 3.9vw, 56px); line-height: 0.98; letter-spacing: -0.045em; }
+h3 { font-size: clamp(22px, 2vw, 28px); line-height: 1.12; letter-spacing: -0.025em; }
+p, li { font-family: var(--mh-display); }
+.page__eyebrow, .eyebrow, .kicker {
+  font-family: var(--mh-mono) !important;
+  font-weight: 400;
+  font-size: 11px !important;
+  line-height: 1.35;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase;
+  color: var(--mh-ink-2) !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.page__eyebrow::before, .eyebrow::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  background: var(--mh-ink);
+  display: inline-block;
+}
+.page__lead, .sk p, .lead { color: var(--mh-ink-2); }
+
+/* ---- nav: brand left, mono links centre, pill on the right ---- */
+.site-nav {
+  background: transparent !important;
+  border-bottom: 1px solid transparent !important;
+  display: flex !important;
+  align-items: center;
+  gap: 24px;
+  padding-left: var(--mh-pad) !important;
+  padding-right: var(--mh-pad) !important;
+  transition: background-color 0.5s var(--mh-ease), border-color 0.5s;
+}
+.site-nav.solid {
+  background: rgba(3, 3, 4, 0.72) !important;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border-bottom-color: var(--mh-line) !important;
+}
+.site-nav__brand { order: -1; display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
+.site-nav__brand img { height: 24px !important; width: auto !important; }
+.site-nav__brand::after {
+  content: 'Aros Studio';
+  color: var(--mh-ink);
+  font: 500 19px/1 var(--mh-display);
+  letter-spacing: -0.03em;
+}
+.site-nav__slot { display: none !important; }
+.site-nav__links { margin: 0 auto; gap: 34px !important; align-items: center; }
+.site-nav__links a {
+  font: 400 11px/1.3 var(--mh-mono) !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase;
+  color: var(--mh-ink) !important;
+  opacity: 0.62 !important;
+  transition: opacity 0.35s var(--mh-ease-h);
+}
+.site-nav__links a:hover,
+.site-nav__links a[data-active='true'] { opacity: 1 !important; }
+.site-nav__cta { order: 10; }
+.site-nav[data-cabinet='true'] .site-nav__cta,
+.site-nav[data-login='true'] .site-nav__cta { display: none; }
+.lang-switch { background: transparent !important; border-color: var(--mh-line-2) !important; }
+.lang-switch button { font-family: var(--mh-mono) !important; letter-spacing: 0.08em; }
+.lang-switch button[aria-pressed='true'] { background: var(--mh-ink) !important; color: #07070a !important; }
+@media (max-width: 809px) { .site-nav__cta { display: none; } }
+
+/* ---- buttons: older classes take the kit's look ---- */
+.sk-btn--dark, .btn-primary, .btn, button.primary {
+  background: var(--mh-ink) !important;
+  color: #07070a !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  font: 500 15px/1 var(--mh-display) !important;
+  letter-spacing: -0.01em;
+  transition: transform 0.5s var(--mh-ease-h), box-shadow 0.5s var(--mh-ease-h) !important;
+}
+.sk-btn--dark:hover, .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 16px 40px -18px rgba(185, 169, 255, 0.45) !important; }
+.sk-btn--dark::after, .btn-primary::after { content: ''; display: inline-block; width: 7px; height: 7px; margin-left: 12px; border-radius: 50%; background: #07070a; vertical-align: middle; }
+.sk-btn--light, .btn-ghost, button.secondary, button.ghost {
+  background: transparent !important;
+  color: var(--mh-ink) !important;
+  border: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--mh-line-2) !important;
+  border-radius: 999px !important;
+  font: 500 15px/1 var(--mh-display) !important;
+}
+.sk-btn--light:hover, .btn-ghost:hover { box-shadow: inset 0 0 0 1px var(--mh-ink), 0 16px 40px -22px rgba(185, 169, 255, 0.5) !important; }
+
+/* ---- surfaces: kit panels ---- */
+.glass, .card, .sk-card, .sk-frame {
+  background: var(--mh-panel) !important;
+  border: 1px solid var(--mh-line) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  transition: transform 0.7s var(--mh-ease), border-color 0.5s, background-color 0.5s !important;
+}
+.glass::before, .card::before, .sk-card::before { display: none !important; }
+a.glass:hover, a.card:hover, .sk-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--mh-line-2) !important;
+  background-color: var(--mh-panel-2) !important;
+}
+.sk-frame__panel { background: transparent !important; }
+
+/* ---- footer ---- */
+.footer {
+  border-top: 1px solid var(--mh-line) !important;
+  background: var(--mh-void) !important;
+  color: var(--mh-ink-3);
+  font: 400 11px/1.35 var(--mh-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 40px var(--mh-pad) !important;
+}
+.footer a { color: var(--mh-ink-2); text-decoration: none; transition: color 0.3s; }
+.footer a:hover { color: var(--mh-ink); }
+
+/* ---- forms (login, requests) ---- */
+input, select, textarea {
+  background: var(--mh-void-2) !important;
+  color: var(--mh-ink) !important;
+  border: 1px solid var(--mh-line-2) !important;
+  border-radius: 10px !important;
+  font-family: var(--mh-display);
+}
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 1px solid var(--mh-acc); outline-offset: 2px; }
+
+/* ---- home: the hero is its own full-screen stage ---- */
+.mh-home { background: var(--mh-void); }
+.mh-home > section { position: relative; }
+
+/* ---- mobile nav: brand left, burger right; the header pill gives way ---- */
+@media (max-width: 900px) {
+  .site-nav .site-nav__cta { display: none; }
+  .site-nav .site-nav__brand { margin-right: auto; }
+  .site-nav .site-nav__burger { left: auto; right: calc(var(--mh-pad) - 6px); }
+}

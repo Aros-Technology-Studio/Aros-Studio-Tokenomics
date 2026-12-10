@@ -1,0 +1,463 @@
+<!doctype html>
+<!-- Portal Blog page in the new portal style. Generated from content-packs/blog; presentation only. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where there is no road today · Aros Studio Tokenomics</title><meta name="description" content="Inside their own networks, the largest settlement systems work well. Between them, money still moves the old way. This post looks at where those gaps are, using figures the institutions themselves have published.">
+<link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&family=Noto+Sans+Georgian:wght@400;600;700&display=swap" rel="stylesheet">
+<script>(function(){try{if(/(?:^|;\s*)ast\.locale=ka(?:;|$)/.test(document.cookie))document.documentElement.classList.add('ka')}catch(e){}})();</script>
+<style>:root{
+  --bg:#000; --ink:#F4F4F6; --muted:#A3A3AD; --dim:#6B6B75; --line:rgba(255,255,255,.08); --tile:#0B0B0D;
+  --g1:#FFC3B5; --g2:#F39BB8; --g3:#C79BF2; --g4:#8F98FF;
+  --grad:linear-gradient(100deg,var(--g1) 0%,var(--g2) 30%,var(--g3) 62%,var(--g4) 100%);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.08em 0 .16em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.tight{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.035em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px 44px;
+  background:linear-gradient(#000 0%,rgba(0,0,0,.6) 60%,transparent)}
+.nav img{height:34px;display:block}
+.nav__links{display:flex;gap:26px;font-size:14.5px;color:#D6D6DC}
+.nav__links a{transition:color .2s;text-underline-offset:4px}.nav__links a:hover{color:#fff}
+.nav__links a[aria-current]{color:#fff;text-decoration:underline}
+.pill{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 18px;border-radius:999px;background:#fff;color:#000;font-size:15px;font-weight:500;border:0;cursor:pointer;font-family:inherit;
+  transition:transform .3s var(--ease),box-shadow .3s}
+.pill:hover{transform:translateY(-1px);box-shadow:0 8px 30px -8px rgba(199,155,242,.7)}
+.pill--ghost{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid rgba(255,255,255,.16)}
+
+.eye{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.h2c{font-size:clamp(36px,4.4vw,60px);font-weight:700;line-height:1.08}
+.lead{font-size:17px;line-height:1.55;color:#C8C8D0}
+.lead strong{color:#fff;font-weight:600}
+.reveal{opacity:0;transform:translateY(40px);filter:blur(10px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease),filter 1.1s var(--ease)}
+.reveal.in{opacity:1;transform:none;filter:none}
+.d1{transition-delay:.1s!important}.d2{transition-delay:.2s!important}.d3{transition-delay:.3s!important}
+
+/* record-block faces (same as the home page) */
+.face{position:relative;border-radius:30px;overflow:hidden;padding:26px 28px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.1),0 50px 100px -30px rgba(0,0,0,.95);
+  display:flex;flex-direction:column;justify-content:space-between}
+.f-dark{background:radial-gradient(120% 120% at 0% 0%,rgba(70,66,84,.92) 0%,rgba(22,21,27,.96) 45%,#09090B 100%);color:var(--ink)}
+.f-grad{background:linear-gradient(120deg,var(--g1) 0%,var(--g2) 32%,var(--g3) 64%,var(--g4) 100%);color:#16111D}
+.f-blue{background:linear-gradient(150deg,#16162A 0%,#2B2D63 45%,#7C83E8 100%);color:var(--ink)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1}
+.lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
+.ttl{font-size:26px;line-height:1.08;font-weight:600;letter-spacing:-.02em;position:relative;z-index:1}
+.sub{font-size:13px;opacity:.72;margin-top:6px;line-height:1.45;position:relative;z-index:1}
+.lights{display:flex;gap:7px;align-items:center;position:relative;z-index:1}
+.lights i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.18)}
+.lights i.on{background:var(--c);box-shadow:0 0 12px var(--c)}
+.f-grad .lights i{background:rgba(20,16,29,.18)}.f-grad .lights i.on{background:#16111D;box-shadow:none}
+.mk{height:22px}.f-grad .mk{filter:invert(1) brightness(.12)}
+.techno{font-size:46px;font-weight:800;letter-spacing:-.04em;line-height:1;position:relative;z-index:1}
+.techno em{font-style:italic;font-weight:400}
+
+/* gradient-outline card (blog cards on the home page) */
+.glowcard{position:relative;isolation:isolate;border-radius:22px;background:linear-gradient(180deg,#141416,#0D0D0F);border:1px solid rgba(255,255,255,.06);
+  transition:border-color .3s,transform .5s var(--ease)}
+.glowcard::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.08) 0%,rgba(255,255,255,.05) 40%,rgba(243,155,184,.75) 78%,rgba(143,152,255,1) 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.glowcard::after{content:"";position:absolute;left:8%;right:8%;bottom:-1px;height:60%;border-radius:0 0 22px 22px;pointer-events:none;z-index:-1;
+  background:radial-gradient(70% 90% at 50% 100%,rgba(199,155,242,.28),rgba(143,152,255,.1) 55%,transparent 80%)}
+a.glowcard:hover{border-color:rgba(199,155,242,.45);transform:translateY(-4px)}
+
+/* closing band */
+.outro{position:relative;text-align:center;padding:150px 24px 140px;overflow:hidden}
+.outro::after{content:"";position:absolute;left:50%;bottom:-300px;width:1000px;height:560px;margin-left:-500px;border-radius:50%;background:radial-gradient(closest-side,rgba(243,155,184,.32),rgba(143,152,255,.16) 50%,transparent);filter:blur(24px);pointer-events:none}
+.outro h2{font-size:clamp(46px,6vw,88px);font-weight:700;line-height:1.05;position:relative;z-index:1}
+.outro .lead{position:relative;z-index:1;max-width:560px;margin:18px auto 0}
+.outro .ctas{display:flex;gap:10px;justify-content:center;margin-top:28px;position:relative;z-index:1;flex-wrap:wrap}
+
+footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding:48px 44px 30px}
+.foot img{height:44px}
+.foot nav{display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-size:14px;color:#C9C9D0}
+.foot nav a:hover{color:#fff}
+.copy{font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding:18px 0;margin:0 44px}
+.marquee{white-space:nowrap;font-size:clamp(80px,13vw,200px);font-weight:700;letter-spacing:-.04em;color:#161618;line-height:1.05;padding-bottom:10px}
+.marquee div{display:inline-block;animation:mq 30s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (max-width:860px){
+  .nav{padding:14px 18px}.nav__links{display:none}
+  .foot{padding:36px 20px 24px}.copy{margin:0 20px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none;filter:none}}
+
+.hero{padding-top:190px;padding-bottom:10px;text-align:left}
+.hero h1{font-size:clamp(64px,10vw,140px);font-weight:700;line-height:1.02;margin:14px 0 20px}
+.hero .lead{max-width:680px}
+.block{padding-top:60px}
+.cards{margin-top:30px!important}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:10px}
+.pcard{display:flex;flex-direction:column;padding:0;min-height:270px}
+.phead{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;padding:28px 26px 24px;min-height:270px;cursor:pointer;width:100%}
+.phead:focus-visible{outline:2px solid var(--g3);outline-offset:-2px;border-radius:22px}
+.pcard:hover{border-color:rgba(199,155,242,.4)}
+.rtag{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.pcard h3{font-family:"Inter Tight",Inter,sans-serif;font-size:23px;line-height:1.15;font-weight:600;letter-spacing:-.025em;color:#fff}
+.pcard p{font-size:15px;line-height:1.55;color:#B4B4BC}
+.go{margin-top:auto;padding-top:14px;font-size:14.5px;font-weight:500;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.go i{display:inline-block;width:8px;height:8px;margin-left:8px;border-right:2px solid #C79BF2;border-bottom:2px solid #C79BF2;transform:translateY(-3px) rotate(-45deg)}
+/* the card opens into a glass reading panel; the page stays in place behind it */
+.pmodal{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:clamp(10px,3vh,32px) clamp(10px,3vw,32px);visibility:hidden;pointer-events:none}
+.pmodal.show{visibility:visible;pointer-events:auto}
+.pback{position:absolute;inset:0;background:rgba(6,6,10,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .5s}
+.pmodal.show .pback{opacity:1}
+.ppanel{position:relative;width:min(960px,100%);max-height:100%;display:flex;flex-direction:column;border-radius:26px;overflow:hidden;
+ border:1px solid rgba(255,255,255,.17);
+ background:radial-gradient(70% 36% at 10% 0%,rgba(199,155,242,.20),transparent 70%),radial-gradient(60% 40% at 96% 100%,rgba(255,150,100,.12),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.04)),rgba(16,16,22,.66);
+ -webkit-backdrop-filter:blur(30px) saturate(160%);backdrop-filter:blur(30px) saturate(160%);
+ box-shadow:0 60px 140px -40px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.14);transform-origin:0 0;will-change:transform}
+.pbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 14px 24px;border-bottom:1px solid rgba(255,255,255,.1);min-height:30px}
+.ltoggle{display:flex;gap:4px;padding:3px;border-radius:999px;background:rgba(255,255,255,.07)}
+.ltoggle button{all:unset;cursor:pointer;padding:6px 14px;border-radius:999px;font-size:13px;color:#C8C8D0}
+.ltoggle button.on{background:#fff;color:#0B0B0D;font-weight:600}
+.ltoggle button:focus-visible{outline:2px solid var(--g3)}
+.pclosebtn{all:unset;cursor:pointer;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#fff;font-size:20px;line-height:1}
+.pclosebtn:hover{background:rgba(255,255,255,.16)}.pclosebtn:focus-visible{outline:2px solid var(--g3)}
+.pscroll{overflow:auto;overscroll-behavior:contain;padding:34px clamp(22px,5vw,58px) 54px;max-width:none}
+.pscroll>.pc{max-width:780px;margin:0 auto}
+.lang{display:none}.lang.on{display:block}
+[lang="ka"],[lang="ka"] *{font-family:"Noto Sans Georgian",Inter,sans-serif}
+.ptitle{font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(30px,4.4vw,48px);line-height:1.08;font-weight:700;letter-spacing:-.03em;color:#fff;margin:0 0 14px}
+.lang-ka .ptitle{font-size:clamp(26px,3.8vw,40px);line-height:1.2;letter-spacing:0}
+.pmeta{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 20px}
+.psum{font-size:19px;line-height:1.55;color:#C8C8D0;margin:0 0 30px}
+.prose table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.5;margin:1.2em 0 1.6em;display:block;overflow-x:auto}
+.prose th,.prose td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.1)}
+.prose th{color:#fff;font-weight:600;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+.prose img{display:block;width:100%;height:auto;border-radius:16px;margin:1.2em 0}
+.lang-ka .prose{font-size:16.5px;line-height:1.8}.lang-ka .prose h2{font-size:25px;line-height:1.3;letter-spacing:0}.lang-ka .prose h3{font-size:19px;line-height:1.35}
+body.pm-open{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.pback{transition:none}}
+.vgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:30px}
+.vgrid.one{grid-template-columns:1fr}
+.vid{margin:0}
+.vid__frame{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#0B0B0D;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 40px 80px -30px rgba(0,0,0,.9)}
+.vid__frame iframe,.vid__frame video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.vid figcaption{margin-top:12px;font-size:15px;color:#C8C8D0;line-height:1.45}
+.vid figcaption b{display:block;color:#fff;font-weight:600;font-size:17px;margin-bottom:2px}
+.art{max-width:760px;padding-top:170px}
+.art .back{font-size:14px;color:var(--muted)}.art .back:hover{color:#fff}
+.art h1{font-size:clamp(36px,5.4vw,64px);font-weight:700;line-height:1.06;margin:16px 0 18px;color:#fff}
+.art .meta{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.art .sum{font-size:19px;line-height:1.55;color:#C8C8D0;margin:18px 0 34px}
+.prose{font-size:17.5px;line-height:1.72;color:#D2D2D9}
+.prose p{margin:0 0 1.15em}.prose strong{color:#fff;font-weight:600}.prose a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.prose h2{font-family:"Inter Tight",Inter,sans-serif;font-size:28px;line-height:1.15;letter-spacing:-.025em;font-weight:600;color:#fff;margin:1.7em 0 .5em}
+.prose h3{font-size:21px;font-weight:600;color:#fff;margin:1.5em 0 .4em}
+.prose ul,.prose ol{margin:0 0 1.15em 1.3em}.prose li{margin:.3em 0}
+.prose blockquote{margin:1.4em 0;padding:4px 0 4px 20px;border-left:2px solid var(--g3);color:#fff;font-size:1.06em}
+.prose code{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px;font-size:.92em}
+.prose img{max-width:100%;border-radius:16px}
+.art .vid{margin:2em 0}
+.endnav{display:flex;flex-wrap:wrap;gap:10px;margin-top:44px;padding-top:26px;border-top:1px solid var(--line)}
+@media (max-width:900px){.cards{grid-template-columns:1fr 1fr}.vgrid{grid-template-columns:1fr}}
+@media (max-width:620px){.cards{grid-template-columns:1fr}.hero{padding-top:130px}.art{padding-top:120px}.block{padding-top:44px}}
+.lang.inl.lang-ka{display:none}.lang.inl.lang-en{display:inline}html.ka .lang.inl.lang-en{display:none}html.ka .lang.inl.lang-ka{display:inline}
+.nav__actions{display:flex;align-items:center;gap:12px}
+.lsw{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16)}
+.lsw button{all:unset;cursor:pointer;padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;color:#C8C8D0}
+.lsw button[aria-pressed="true"]{background:#fff;color:#0B0B0D}
+.lsw button:focus-visible{outline:2px solid var(--g3)}
+</style></head><body>
+<header class="nav">
+  <a href="/" aria-label="Aros Studio Tokenomics — home"><img src="/brand/aros-infinity-white.png" alt="Aros Studio"></a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="/technologic">TECHNOlogic</a><a href="/investment"><span class="lang lang-en inl">Investment</span><span class="lang lang-ka inl" lang="ka">ინვესტიცია</span></a><a href="/company"><span class="lang lang-en inl">Company</span><span class="lang lang-ka inl" lang="ka">კომპანია</span></a><a href="/resources" aria-current="page"><span class="lang lang-en inl">Resources</span><span class="lang lang-ka inl" lang="ka">რესურსები</span></a><a href="/contact"><span class="lang lang-en inl">Contact</span><span class="lang lang-ka inl" lang="ka">კონტაქტი</span></a>
+  </nav>
+  <div class="nav__actions"><div class="lsw" role="group" aria-label="Language"><button type="button" data-loc="en" aria-pressed="true">EN</button><button type="button" data-loc="ka" lang="ka" aria-pressed="false">ქარ</button></div><a class="pill" href="/login"><span class="lang lang-en inl">Enter the portal</span><span class="lang lang-ka inl" lang="ka">პორტალში შესვლა</span></a></div>
+</header>
+
+<main><article class="wrap art"><a class="back reveal" href="/resources/blog">← <span class="lang lang-en inl">Blog</span><span class="lang lang-ka inl" lang="ka">ბლოგი</span></a><div style="margin:18px 0 8px"><div class="ltoggle" role="group" aria-label="Language"><button type="button" data-lang="en" class="on">English</button><button type="button" data-lang="ka">ქართული</button></div></div>
+<div class="artbody"><div class="lang lang-en on"><h2 class="ptitle">Where there is no road today</h2><div class="pmeta">6 December 2026 · Ketevan Arevadze</div><div class="prose"><p>Inside their own networks, the largest settlement systems work well. Between them, money still moves the old way. This post looks at where those gaps are, using figures the institutions themselves have published.</p>
+<h2>Islands and the sea between them</h2>
+<p>Every large financial system is an island. Inside it, settlement is fast and both legs of a trade move together. J.P. Morgan clients pay each other instantly on Kinexys. CLS settles both sides of an FX trade at once for its members. Broadridge runs repo between participants on its own ledger.</p>
+<p>When a transaction has to leave the island, it reaches open sea. There is no shared settlement there and no automatic coordination. There are correspondent banks, manual instructions, phone calls, cut-off times and one to three business days of waiting. For hours, one side has paid and the other has not yet received.</p>
+<p>Trillions of dollars cross that sea every day. They do so because there is no other way across.</p>
+<h2>How big the gap is</h2>
+<p>Three published figures give the scale.</p>
+<table>
+<thead>
+<tr>
+<th>Figure</th>
+<th>What it measures</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$2.2 trillion a day</td>
+<td>FX trades exposed to settlement risk in April 2022, about a third of deliverable turnover. One side pays and may not receive the other currency.</td>
+<td><a href="https://www.bis.org/publ/qtrpdf/r_qt2212i.htm">BIS Quarterly Review, Dec 2022</a></td>
+</tr>
+<tr>
+<td>At least $500 billion a day</td>
+<td>Same-day FX that settles bilaterally, without payment-versus-payment protection, outside CLSSettlement</td>
+<td><a href="https://www.cls-group.com/insights/innovation/report-reimagining-same-day-fx-exploring-the-case-for-additional-settlement-cycles-shapingfx-series">CLS, ShapingFX, Mar 2025</a></td>
+</tr>
+<tr>
+<td>1 in 10</td>
+<td>Cross-border payments that fail on the first attempt; only 2% of financial institutions report near-100% straight-through processing</td>
+<td><a href="https://risk.lexisnexis.com/global/en/about-us/press-room/press-release/20261007-tifp-study">LexisNexis Risk Solutions, 2026</a></td>
+</tr>
+</tbody>
+</table>
+<p>The BIS figure is almost fifty years after the 1974 failure of Bankhaus Herstatt, which gave this risk its name. It has grown with the market rather than shrunk.</p>
+<h2>Where the edges show</h2>
+<p>The systems below all work, and several are large. The point is not that they fail. Each one ends somewhere, and the transaction has to keep going past that line.</p>
+<table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>What works inside</th>
+<th>Where the edge is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://cryptobriefing.com/jpmorgan-kinexys-blockchain-eight-currencies/">Kinexys by J.P. Morgan</a></td>
+<td>More than $4 trillion processed since launch, over $7 billion a day, 8 currencies</td>
+<td>Paying a client of a bank outside the network: correspondent banking or a dedicated bilateral link</td>
+</tr>
+<tr>
+<td><a href="https://bankofcanada.ca/wp-content/uploads/2024/10/cls-presentation.pdf">CLS</a></td>
+<td>Payment-versus-payment for 18 currencies, over $7 trillion a day in 2024</td>
+<td>Same-day trades, and currencies outside the 18</td>
+</tr>
+<tr>
+<td><a href="https://s203.q4cdn.com/209299927/files/doc_news/Broadridges-Distributed-Ledger-Repo-Processes-8-0-Trillion-in-July-2026.pdf">Broadridge DLR</a></td>
+<td>$365 billion of repo a day on average, July 2026</td>
+<td>The cash leg often sits in a different system from the collateral leg</td>
+</tr>
+<tr>
+<td><a href="https://www.citigroup.com/global/news/press-release/2025/citi-integrates-citi-token-services-with-24-7-usd-clearing-real-time-cross-border-payments-liquidity-management">Citi Token Services</a></td>
+<td>Linked to 24/7 USD Clearing, used by over 250 banks in more than 40 markets</td>
+<td>Past Citi's network, the last leg runs on the receiving bank's own processing</td>
+</tr>
+<tr>
+<td><a href="https://www.gov.uk/government/publications/update-on-the-digital-gilt-instrument-digit-pilot-issuance/update-on-the-digital-gilt-instrument-digit-pilot-issuance">HSBC Orion</a></td>
+<td>Over $3.5 billion of digital bonds; chosen for the UK digital gilt pilot, first issue due by Q1 2027</td>
+<td>A buyer whose cash sits in another system; the pilot adds a link to LSEG's depository for this</td>
+</tr>
+<tr>
+<td><a href="https://e27.co/partior-adds-deutsche-bank-as-strategic-investor-in-us80m-fundraise-20241127/">Partior</a></td>
+<td>Live in USD, EUR and SGD; Deutsche Bank joined as EUR and USD settlement bank</td>
+<td>Ten more currencies are planned, not live; banks that are not members</td>
+</tr>
+<tr>
+<td><a href="https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/11/20261102-5/">HKMA EnsembleTX</a></td>
+<td>Pilot since November 2025; 24/7 settlement in tokenised central bank money since November 2026</td>
+<td>Legs that leave Hong Kong</td>
+</tr>
+</tbody>
+</table>
+<p>The pattern repeats. Inside, settlement is coordinated. At the boundary, coordination falls back to people and messages.</p>
+<h2>One redemption, six hops</h2>
+<p>On 6 May 2026, Ondo Finance, Kinexys by J.P. Morgan, Mastercard and Ripple completed what they called the first near-real-time cross-border, cross-bank redemption of a tokenized US Treasury fund. It was a real achievement. It also shows how much work one crossing takes.</p>
+<ol>
+<li>Ripple redeemed part of its OUSG holding on the XRP Ledger.</li>
+<li>Ondo processed the redemption and created a fiat payout instruction.</li>
+<li>Mastercard's Multi-Token Network routed the instruction.</li>
+<li>Kinexys received it and debited Ondo's Blockchain Deposit Account.</li>
+<li>J.P. Morgan's correspondent banking network carried the funds across the border.</li>
+<li>US dollars arrived in Ripple's bank account in Singapore.</li>
+</ol>
+<p>The blockchain leg took under five seconds. The cash leg still ran through correspondent banking, and the route needed four separate companies agreeing to this one pilot (<a href="https://www.coindesk.com/markets/2026/05/07/ripple-jpmorgan-settle-first-cross-border-tokenized-treasury-redemption-on-xrp-ledger">CoinDesk</a>, <a href="https://cryptoslate.com/jpmorgan-mastercard-and-ripple-complete-cross-border-tokenized-treasury-settlement/">CryptoSlate</a>).</p>
+<p>The pilot proves a road can be built. It also shows that today each road is assembled by hand, from pieces, for one occasion.</p>
+<h2>Bridges are being built, one pair at a time</h2>
+<p>The industry sees the gap and is working on it. Three recent examples:</p>
+<ul>
+<li>On 16 November 2026, DBS and Kinexys launched 24/7 transfers of tokenized US dollar deposits between Singapore and the US, with Partior coordinating settlement. Ant International is the first client (<a href="https://coinedition.com/jpmorgan-and-dbs-launch-24-7-cross-border-tokenized-dollar-transfers/">Coin Edition</a>).</li>
+<li>On 2 November 2026, the HKMA moved EnsembleTX to 24/7 interbank settlement in tokenised central bank money (<a href="https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/11/20261102-5/">HKMA</a>).</li>
+<li>The UK digital gilt pilot will link HSBC Orion to LSEG's digital securities depository, so the bond can settle across two platforms (<a href="https://www.gov.uk/government/publications/update-on-the-digital-gilt-instrument-digit-pilot-issuance/update-on-the-digital-gilt-instrument-digit-pilot-issuance">GOV.UK</a>).</li>
+</ul>
+<p>Each of these connects two systems. The DBS–Kinexys link took a year from announcement to launch. A world of thousands of banks and dozens of ledgers would take decades to join this way, pair by pair.</p>
+<h2>What AFC does</h2>
+<p>Aros Financial Core (AFC) is built for the stretch of water between the islands. AFC is a process. It runs when an institution calls the Aros API contract to settle a transaction that crosses a system boundary.</p>
+<p>AFC does not hold, move or convert money. The licensed institutions on each side, which we call anchors, hold the funds and execute each leg on their own books. AFC coordinates the conditions. It checks that both legs are ready, lets them complete together and returns one confirmation of finality. If one leg cannot complete, neither is released.</p>
+<p>Every transaction arrives already screened. The institution that starts it runs KYC, AML and sanctions checks before the call. AFC does not replace those checks.</p>
+<p>The edges described above are the kinds of transactions AFC is designed for:</p>
+<ul>
+<li>a payment from one bank's tokenized network to a client of a bank outside it;</li>
+<li>same-day FX, or FX in currencies outside existing payment-versus-payment coverage;</li>
+<li>a repo or bond trade where cash and securities sit in different systems;</li>
+<li>a tokenized fund redemption paid out to an ordinary bank account.</li>
+</ul>
+<p>For the institution, the integration is made once, with AFC, instead of one bilateral bridge at a time. The platforms named in this post are examples of where those edges sit. They are not AFC partners.</p>
+<p>Institutions interested in a pilot can contact us through <a href="https://portal.arosfinancialcore.com">portal.arosfinancialcore.com</a>.</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.bis.org/publ/qtrpdf/r_qt2212i.htm">BIS Quarterly Review: FX settlement risk, an unsettled issue</a>, December 2022</li>
+<li><a href="https://www.cls-group.com/insights/innovation/report-reimagining-same-day-fx-exploring-the-case-for-additional-settlement-cycles-shapingfx-series">CLS: Reimagining same-day FX, ShapingFX series</a>, March 2025</li>
+<li><a href="https://bankofcanada.ca/wp-content/uploads/2024/10/cls-presentation.pdf">CLS presentation to the Bank of Canada</a>, October 2024</li>
+<li><a href="https://risk.lexisnexis.com/global/en/about-us/press-room/press-release/20261007-tifp-study">LexisNexis Risk Solutions: True Impact of Failed Payments 2026</a></li>
+<li><a href="https://cryptobriefing.com/jpmorgan-kinexys-blockchain-eight-currencies/">Kinexys expands to eight currencies, $4 trillion processed</a>, Crypto Briefing</li>
+<li><a href="https://s203.q4cdn.com/209299927/files/doc_news/Broadridges-Distributed-Ledger-Repo-Processes-8-0-Trillion-in-July-2026.pdf">Broadridge DLR processes $8.0 trillion in July 2026</a></li>
+<li><a href="https://www.citigroup.com/global/news/press-release/2025/citi-integrates-citi-token-services-with-24-7-usd-clearing-real-time-cross-border-payments-liquidity-management">Citi integrates Citi Token Services with 24/7 USD Clearing</a>, September 2025</li>
+<li><a href="https://www.gov.uk/government/publications/update-on-the-digital-gilt-instrument-digit-pilot-issuance/update-on-the-digital-gilt-instrument-digit-pilot-issuance">HM Treasury: update on the DIGIT pilot issuance</a>, July 2026</li>
+<li><a href="https://e27.co/partior-adds-deutsche-bank-as-strategic-investor-in-us80m-fundraise-20241127/">Partior adds Deutsche Bank as strategic investor</a>, e27</li>
+<li><a href="https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/11/20261102-5/">HKMA: Project Ensemble moves to 24/7 settlement in tokenised central bank money</a>, November 2026</li>
+<li><a href="https://www.coindesk.com/markets/2026/05/07/ripple-jpmorgan-settle-first-cross-border-tokenized-treasury-redemption-on-xrp-ledger">Ripple, JPMorgan settle first cross-border tokenized Treasury redemption</a>, CoinDesk, May 2026</li>
+<li><a href="https://cryptoslate.com/jpmorgan-mastercard-and-ripple-complete-cross-border-tokenized-treasury-settlement/">JPMorgan, Mastercard and Ripple complete cross-border tokenized Treasury settlement</a>, CryptoSlate</li>
+<li><a href="https://coinedition.com/jpmorgan-and-dbs-launch-24-7-cross-border-tokenized-dollar-transfers/">JPMorgan and DBS launch 24/7 cross-border tokenized dollar transfers</a>, Coin Edition, November 2026</li>
+</ul></div></div><div class="lang lang-ka" lang="ka"><h2 class="ptitle">სად არ არის გზა დღეს</h2><div class="pmeta">2026 წლის 6 დეკემბერი · Ketevan Arevadze</div><div class="prose"><p>საკუთარი ქსელების შიგნით უდიდესი საანგარიშსწორებო სისტემები კარგად მუშაობს. მათ შორის კი ფული ისევ ძველებურად მოძრაობს. ეს პოსტი განიხილავს, სად არის ეს ხარვეზები, იმ ციფრების გამოყენებით, რომლებიც თავად ინსტიტუციებმა გამოაქვეყნეს.</p>
+<h2>კუნძულები და მათ შორის ზღვა</h2>
+<p>ყოველი დიდი ფინანსური სისტემა კუნძულია. მის შიგნით ანგარიშსწორება სწრაფია და გარიგების ორივე ნაწილი ერთად მოძრაობს. J.P. Morgan-ის კლიენტები ერთმანეთს Kinexys-ზე მყისიერად უხდიან. CLS თავის წევრებს FX გარიგების ორივე მხარეს ერთდროულად უანგარიშსწორებს. Broadridge რეპოს მონაწილეებს შორის საკუთარ რეესტრზე ახორციელებს.</p>
+<p>როდესაც ტრანზაქციამ კუნძული უნდა დატოვოს, ის ღია ზღვაში ხვდება. იქ არ არსებობს საერთო ანგარიშსწორება და არც ავტომატური კოორდინაცია. არსებობს კორესპონდენტი ბანკები, ხელით მიცემული ინსტრუქციები, სატელეფონო ზარები, დახურვის დროები და ერთიდან სამ სამუშაო დღემდე ლოდინი. საათობით ერთმა მხარემ უკვე გადაიხადა, მეორემ კი ჯერ არ მიიღო.</p>
+<p>ამ ზღვას ყოველდღე ტრილიონობით დოლარი კვეთს. ამას აკეთებენ იმიტომ, რომ გადასასვლელად სხვა გზა არ არსებობს.</p>
+<h2>რა მასშტაბისაა ხარვეზი</h2>
+<p>სამი გამოქვეყნებული ციფრი მასშტაბს აჩვენებს.</p>
+<table>
+<thead>
+<tr>
+<th>მაჩვენებელი</th>
+<th>რას ზომავს</th>
+<th>წყარო</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$2.2 ტრილიონი დღეში</td>
+<td>FX გარიგებები, რომლებიც 2022 წლის აპრილში ანგარიშსწორების რისკის ქვეშ იყო, მიწოდებადი ბრუნვის დაახლოებით ერთი მესამედი. ერთი მხარე იხდის და შეიძლება მეორე ვალუტა ვერ მიიღოს.</td>
+<td><a href="https://www.bis.org/publ/qtrpdf/r_qt2212i.htm">BIS Quarterly Review, 2022 წლის დეკ.</a></td>
+</tr>
+<tr>
+<td>მინიმუმ $500 მილიარდი დღეში</td>
+<td>იმავე დღის FX, რომელიც ორმხრივად ანგარიშსწორდება, გადახდა-გადახდის-სანაცვლოდ დაცვის გარეშე, CLSSettlement-ის გარეთ</td>
+<td><a href="https://www.cls-group.com/insights/innovation/report-reimagining-same-day-fx-exploring-the-case-for-additional-settlement-cycles-shapingfx-series">CLS, ShapingFX, 2025 წლის მარ.</a></td>
+</tr>
+<tr>
+<td>10-დან 1</td>
+<td>ტრანსსასაზღვრო გადახდები, რომლებიც პირველივე მცდელობისას ვერ სრულდება; ფინანსური ინსტიტუციების მხოლოდ 2% აცხადებს თითქმის 100%-იან სრულად ავტომატურ (straight-through) დამუშავებას</td>
+<td><a href="https://risk.lexisnexis.com/global/en/about-us/press-room/press-release/20261007-tifp-study">LexisNexis Risk Solutions, 2026</a></td>
+</tr>
+</tbody>
+</table>
+<p>BIS-ის ეს ციფრი თითქმის ორმოცდაათი წლის შემდეგაა Bankhaus Herstatt-ის 1974 წლის კრახიდან, რამაც ამ რისკს სახელი დაარქვა. ის ბაზართან ერთად გაიზარდა და არ შემცირებულა.</p>
+<h2>სადაც ნაპირები ჩანს</h2>
+<p>ქვემოთ ჩამოთვლილი ყველა სისტემა მუშაობს და რამდენიმე მათგანი დიდია. აზრი ის არ არის, რომ ისინი ვერ ფუნქციონირებენ. თითოეული სადღაც მთავრდება და ტრანზაქციამ ამ ხაზს მიღმა უნდა გააგრძელოს გზა.</p>
+<table>
+<thead>
+<tr>
+<th>პლატფორმა</th>
+<th>რა მუშაობს შიგნით</th>
+<th>სად არის ნაპირი</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://cryptobriefing.com/jpmorgan-kinexys-blockchain-eight-currencies/">Kinexys by J.P. Morgan</a></td>
+<td>გაშვების შემდეგ დამუშავებულია $4 ტრილიონზე მეტი, დღეში $7 მილიარდზე მეტი, 8 ვალუტა</td>
+<td>ქსელს გარეთ მყოფი ბანკის კლიენტისთვის გადახდა: კორესპონდენტული საბანკო მომსახურება ან გამოყოფილი ორმხრივი კავშირი</td>
+</tr>
+<tr>
+<td><a href="https://bankofcanada.ca/wp-content/uploads/2024/10/cls-presentation.pdf">CLS</a></td>
+<td>გადახდა-გადახდის-სანაცვლოდ 18 ვალუტისთვის, 2024 წელს დღეში $7 ტრილიონზე მეტი</td>
+<td>იმავე დღის გარიგებები და 18 ვალუტის გარეთ მყოფი ვალუტები</td>
+</tr>
+<tr>
+<td><a href="https://s203.q4cdn.com/209299927/files/doc_news/Broadridges-Distributed-Ledger-Repo-Processes-8-0-Trillion-in-July-2026.pdf">Broadridge DLR</a></td>
+<td>საშუალოდ $365 მილიარდის რეპო დღეში, 2026 წლის ივლისი</td>
+<td>ფულადი ნაწილი ხშირად გირაოს ნაწილისგან განსხვავებულ სისტემაშია</td>
+</tr>
+<tr>
+<td><a href="https://www.citigroup.com/global/news/press-release/2025/citi-integrates-citi-token-services-with-24-7-usd-clearing-real-time-cross-border-payments-liquidity-management">Citi Token Services</a></td>
+<td>დაკავშირებულია 24/7 USD Clearing-თან, რომელსაც 40-ზე მეტ ბაზარზე 250-ზე მეტი ბანკი იყენებს</td>
+<td>Citi-ის ქსელს მიღმა ბოლო ნაწილი მიმღები ბანკის საკუთარ დამუშავებაზე გადის</td>
+</tr>
+<tr>
+<td><a href="https://www.gov.uk/government/publications/update-on-the-digital-gilt-instrument-digit-pilot-issuance/update-on-the-digital-gilt-instrument-digit-pilot-issuance">HSBC Orion</a></td>
+<td>$3.5 მილიარდზე მეტი ციფრული ობლიგაცია; არჩეულია დიდი ბრიტანეთის ციფრული გილტის პილოტისთვის, პირველი გამოშვება 2027 წლის 1-ლი კვარტლისთვის</td>
+<td>მყიდველი, რომლის ფულიც სხვა სისტემაშია; პილოტი ამისთვის LSEG-ის დეპოზიტართან კავშირს ამატებს</td>
+</tr>
+<tr>
+<td><a href="https://e27.co/partior-adds-deutsche-bank-as-strategic-investor-in-us80m-fundraise-20241127/">Partior</a></td>
+<td>მუშაობს USD, EUR და SGD-ში; Deutsche Bank შემოუერთდა EUR-ისა და USD-ის ანგარიშსწორების ბანკად</td>
+<td>კიდევ ათი ვალუტა დაგეგმილია და არ მუშაობს; ბანკები, რომლებიც წევრები არ არიან</td>
+</tr>
+<tr>
+<td><a href="https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/11/20261102-5/">HKMA EnsembleTX</a></td>
+<td>პილოტი 2025 წლის ნოემბრიდან; 24/7 ანგარიშსწორება ცენტრალური ბანკის ტოკენიზებულ ფულში 2026 წლის ნოემბრიდან</td>
+<td>ჰონკონგიდან გასული ნაწილები</td>
+</tr>
+</tbody>
+</table>
+<p>კანონზომიერება მეორდება. შიგნით ანგარიშსწორება კოორდინირებულია. საზღვარზე კოორდინაცია ისევ ადამიანებსა და შეტყობინებებზე გადადის.</p>
+<h2>ერთი გამოსყიდვა, ექვსი გადასვლა</h2>
+<p>2026 წლის 6 მაისს Ondo Finance-მა, J.P. Morgan-ის Kinexys-მა, Mastercard-მა და Ripple-მა დაასრულეს ის, რასაც ისინი ტოკენიზებული აშშ-ის სახაზინო ფონდის პირველ თითქმის რეალურ დროში ტრანსსასაზღვრო, ბანკთაშორის გამოსყიდვას უწოდებდნენ. ეს რეალური მიღწევა იყო. ის ასევე აჩვენებს, რამდენ მუშაობას მოითხოვს ერთი გადაკვეთა.</p>
+<ol>
+<li>Ripple-მა XRP Ledger-ზე თავისი OUSG-ის ნაწილი გამოისყიდა.</li>
+<li>Ondo-მ გამოსყიდვა დაამუშავა და ფიატური გადახდის ინსტრუქცია შექმნა.</li>
+<li>Mastercard-ის Multi-Token Network-მა ინსტრუქცია გადაამისამართა.</li>
+<li>Kinexys-მა ის მიიღო და Ondo-ს Blockchain Deposit Account-დან თანხა ჩამოწერა.</li>
+<li>J.P. Morgan-ის კორესპონდენტულმა საბანკო ქსელმა სახსრები საზღვარზე გადაიტანა.</li>
+<li>აშშ დოლარი Ripple-ის სინგაპურში არსებულ საბანკო ანგარიშზე შევიდა.</li>
+</ol>
+<p>ბლოკჩეინის ნაწილმა ხუთ წამზე ნაკლები დრო მოითხოვა. ფულადი ნაწილი მაინც კორესპონდენტული საბანკო მომსახურებით გავიდა, ხოლო მარშრუტისთვის ამ ერთ პილოტზე ოთხი ცალკეული კომპანიის შეთანხმება იყო საჭირო (<a href="https://www.coindesk.com/markets/2026/05/07/ripple-jpmorgan-settle-first-cross-border-tokenized-treasury-redemption-on-xrp-ledger">CoinDesk</a>, <a href="https://cryptoslate.com/jpmorgan-mastercard-and-ripple-complete-cross-border-tokenized-treasury-settlement/">CryptoSlate</a>).</p>
+<p>პილოტი ადასტურებს, რომ გზის აშენება შესაძლებელია. ის ასევე აჩვენებს, რომ დღეს თითოეული გზა ხელით, ნაწილებისგან, ერთი შემთხვევისთვის არის აწყობილი.</p>
+<h2>ხიდები შენდება, თითო წყვილი ერთდროულად</h2>
+<p>ინდუსტრია ხარვეზს ხედავს და მასზე მუშაობს. სამი ბოლოდროინდელი მაგალითი:</p>
+<ul>
+<li>2026 წლის 16 ნოემბერს DBS-მა და Kinexys-მა გაუშვეს ტოკენიზებული აშშ დოლარის დეპოზიტების 24/7 გადარიცხვები სინგაპურსა და აშშ-ს შორის, ანგარიშსწორებას კი Partior კოორდინაციას უწევს. პირველი კლიენტი Ant International-ია (<a href="https://coinedition.com/jpmorgan-and-dbs-launch-24-7-cross-border-tokenized-dollar-transfers/">Coin Edition</a>).</li>
+<li>2026 წლის 2 ნოემბერს HKMA-მ EnsembleTX ცენტრალური ბანკის ტოკენიზებულ ფულში 24/7 ბანკთაშორის ანგარიშსწორებაზე გადაიყვანა (<a href="https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/11/20261102-5/">HKMA</a>).</li>
+<li>დიდი ბრიტანეთის ციფრული გილტის პილოტი HSBC Orion-ს LSEG-ის ციფრული ფასიანი ქაღალდების დეპოზიტართან დააკავშირებს, რათა ობლიგაციის ანგარიშსწორება ორ პლატფორმაზე შეიძლებოდეს (<a href="https://www.gov.uk/government/publications/update-on-the-digital-gilt-instrument-digit-pilot-issuance/update-on-the-digital-gilt-instrument-digit-pilot-issuance">GOV.UK</a>).</li>
+</ul>
+<p>თითოეული ეს კავშირი ორ სისტემას აერთიანებს. DBS–Kinexys-ის კავშირს გამოცხადებიდან გაშვებამდე ერთი წელი დასჭირდა. ათასობით ბანკისა და ათეულობით რეესტრის სამყაროს ასე, წყვილ-წყვილად დაკავშირებას ათწლეულები დასჭირდებოდა.</p>
+<h2>რას აკეთებს AFC</h2>
+<p>Aros Financial Core (AFC) აგებულია კუნძულებს შორის წყლის მონაკვეთისთვის. AFC არის პროცესი. ის ირთვება, როდესაც ინსტიტუცია Aros API კონტრაქტს იძახებს იმ ტრანზაქციის დასარეგულირებლად, რომელიც სისტემის საზღვარს კვეთს.</p>
+<p>AFC არ ინახავს, არ გადაიტანს და არ აკონვერტირებს ფულს. თითოეული მხარის ლიცენზირებული ინსტიტუციები, რომლებსაც ჩვენ ანკერებს ვუწოდებთ, ინახავენ სახსრებს და ყოველ ნაწილს საკუთარ ბუღალტრულ აღრიცხვაში ასრულებენ. AFC კოორდინაციას უწევს პირობებს. ის ამოწმებს, რომ ორივე ნაწილი მზადაა, საშუალებას აძლევს მათ ერთად დასრულდნენ და აბრუნებს საბოლოობის ერთ დადასტურებას. თუ ერთი ნაწილის დასრულება შეუძლებელია, არც ერთი არ გათავისუფლდება.</p>
+<p>ყველა ტრანზაქცია უკვე გადამოწმებული მოდის. ინსტიტუცია, რომელიც მას იწყებს, გამოძახებამდე ახორციელებს KYC, AML და სანქციების შემოწმებებს. AFC ამ შემოწმებებს არ ცვლის.</p>
+<p>ზემოთ აღწერილი ნაპირები იმ ტიპის ტრანზაქციებია, რომლებისთვისაც AFC შექმნილია:</p>
+<ul>
+<li>გადახდა ერთი ბანკის ტოკენიზებული ქსელიდან მის გარეთ მყოფი ბანკის კლიენტისთვის;</li>
+<li>იმავე დღის FX ან FX იმ ვალუტებში, რომლებიც არსებული გადახდა-გადახდის-სანაცვლოდ დაფარვის გარეთაა;</li>
+<li>რეპოს ან ობლიგაციის გარიგება, სადაც ფული და ფასიანი ქაღალდები სხვადასხვა სისტემაშია;</li>
+<li>ტოკენიზებული ფონდის გამოსყიდვა, რომელიც ჩვეულებრივ საბანკო ანგარიშზე გადაირიცხება.</li>
+</ul>
+<p>ინსტიტუციისთვის ინტეგრაცია ერთხელ კეთდება, AFC-თან, ერთდროულად ერთი ორმხრივი ხიდის ნაცვლად. ამ პოსტში დასახელებული პლატფორმები იმის მაგალითებია, თუ სად მდებარეობს ეს ნაპირები. ისინი AFC-ის პარტნიორები არ არიან.</p>
+<p>პილოტით დაინტერესებულ ინსტიტუციებს შეუძლიათ დაგვიკავშირდნენ მისამართზე <a href="https://portal.arosfinancialcore.com">portal.arosfinancialcore.com</a>.</p>
+<h2>წყაროები</h2>
+<ul>
+<li><a href="https://www.bis.org/publ/qtrpdf/r_qt2212i.htm">BIS Quarterly Review: FX settlement risk, an unsettled issue</a>, 2022 წლის დეკემბერი</li>
+<li><a href="https://www.cls-group.com/insights/innovation/report-reimagining-same-day-fx-exploring-the-case-for-additional-settlement-cycles-shapingfx-series">CLS: Reimagining same-day FX, ShapingFX series</a>, 2025 წლის მარტი</li>
+<li><a href="https://bankofcanada.ca/wp-content/uploads/2024/10/cls-presentation.pdf">CLS presentation to the Bank of Canada</a>, 2024 წლის ოქტომბერი</li>
+<li><a href="https://risk.lexisnexis.com/global/en/about-us/press-room/press-release/20261007-tifp-study">LexisNexis Risk Solutions: True Impact of Failed Payments 2026</a></li>
+<li><a href="https://cryptobriefing.com/jpmorgan-kinexys-blockchain-eight-currencies/">Kinexys expands to eight currencies, $4 trillion processed</a>, Crypto Briefing</li>
+<li><a href="https://s203.q4cdn.com/209299927/files/doc_news/Broadridges-Distributed-Ledger-Repo-Processes-8-0-Trillion-in-July-2026.pdf">Broadridge DLR processes $8.0 trillion in July 2026</a></li>
+<li><a href="https://www.citigroup.com/global/news/press-release/2025/citi-integrates-citi-token-services-with-24-7-usd-clearing-real-time-cross-border-payments-liquidity-management">Citi integrates Citi Token Services with 24/7 USD Clearing</a>, 2025 წლის სექტემბერი</li>
+<li><a href="https://www.gov.uk/government/publications/update-on-the-digital-gilt-instrument-digit-pilot-issuance/update-on-the-digital-gilt-instrument-digit-pilot-issuance">HM Treasury: update on the DIGIT pilot issuance</a>, 2026 წლის ივლისი</li>
+<li><a href="https://e27.co/partior-adds-deutsche-bank-as-strategic-investor-in-us80m-fundraise-20241127/">Partior adds Deutsche Bank as strategic investor</a>, e27</li>
+<li><a href="https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/11/20261102-5/">HKMA: Project Ensemble moves to 24/7 settlement in tokenised central bank money</a>, 2026 წლის ნოემბერი</li>
+<li><a href="https://www.coindesk.com/markets/2026/05/07/ripple-jpmorgan-settle-first-cross-border-tokenized-treasury-redemption-on-xrp-ledger">Ripple, JPMorgan settle first cross-border tokenized Treasury redemption</a>, CoinDesk, 2026 წლის მაისი</li>
+<li><a href="https://cryptoslate.com/jpmorgan-mastercard-and-ripple-complete-cross-border-tokenized-treasury-settlement/">JPMorgan, Mastercard and Ripple complete cross-border tokenized Treasury settlement</a>, CryptoSlate</li>
+<li><a href="https://coinedition.com/jpmorgan-and-dbs-launch-24-7-cross-border-tokenized-dollar-transfers/">JPMorgan and DBS launch 24/7 cross-border tokenized dollar transfers</a>, Coin Edition, 2026 წლის ნოემბერი</li>
+</ul></div></div></div><div class="endnav"><a class="pill pill--ghost" href="/resources/blog">← <span class="lang lang-en inl">All posts</span><span class="lang lang-ka inl" lang="ka">ყველა პოსტი</span></a><a class="pill pill--ghost" href="/resources/blog/national-payment-rails"><span class="lang lang-en inl">Next: National payment rails are multiplying. The li… →</span><span class="lang lang-ka inl" lang="ka">შემდეგი: ეროვნული გადახდის სისტემები მრავლდება. მათ შო… →</span></a></div></article><section class="outro"><h2 class="tight"><span class="grad"><span class="lang lang-en inl">Get in touch</span><span class="lang lang-ka inl" lang="ka">დაგვიკავშირდით</span></span></h2><p class="lead"><span class="lang lang-en inl">Write to us at <a href="mailto:info@arosstudio.com"><strong>info@arosstudio.com</strong></a>. Tell us who you are, your jurisdiction, and what you want to achieve.</span><span class="lang lang-ka inl" lang="ka">მოგვწერეთ მისამართზე <a href="mailto:info@arosstudio.com"><strong>info@arosstudio.com</strong></a>. გვითხარით, ვინ ხართ, რომელი იურისდიქცია გაქვთ და რისი მიღწევა გსურთ.</span></p><div class="ctas"><a class="pill" href="mailto:info@arosstudio.com"><span class="lang lang-en inl">Email Aros Studio</span><span class="lang lang-ka inl" lang="ka">მისწერეთ Aros Studio-ს</span></a><a class="pill pill--ghost" href="/contact"><span class="lang lang-en inl">Contact</span><span class="lang lang-ka inl" lang="ka">კონტაქტი</span></a></div></section></main>
+<footer>
+  <div class="foot">
+    <a href="/" aria-label="Home"><img src="/brand/aros-infinity-white.png" alt="Aros Studio"></a>
+    <nav aria-label="Footer"><a href="/technologic">TECHNOlogic</a><a href="/investment"><span class="lang lang-en inl">Investment</span><span class="lang lang-ka inl" lang="ka">ინვესტიცია</span></a><a href="/company"><span class="lang lang-en inl">Company</span><span class="lang lang-ka inl" lang="ka">კომპანია</span></a><a href="/resources"><span class="lang lang-en inl">Resources</span><span class="lang lang-ka inl" lang="ka">რესურსები</span></a><a href="/contact"><span class="lang lang-en inl">Contact</span><span class="lang lang-ka inl" lang="ka">კონტაქტი</span></a></nav>
+  </div>
+  <div class="copy">© <span id="yr"></span> Aros Studio Tokenomics</div>
+  <div class="marquee" aria-hidden="true"><div>Aros Studio — Aros Studio — Aros Studio — Aros Studio — Aros Studio — Aros Studio — Aros Studio — Aros Studio — </div></div>
+</footer>
+
+<script>document.getElementById('yr').textContent=new Date().getFullYear();
+(function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.reveal,[data-reveal]').forEach(function(el){io.observe(el)})})();
+</script><script>document.addEventListener('click',function(e){var b=e.target.closest('button[data-lang]');if(!b)return;var l=b.dataset.lang;document.querySelectorAll('.lang').forEach(function(x){x.classList.toggle('on',x.classList.contains('lang-'+l))});document.querySelectorAll('.ltoggle button').forEach(function(x){x.classList.toggle('on',x.dataset.lang===l)})})</script><script>(function(){var d=document,KA=d.documentElement.classList.contains('ka'),cur=KA?'ka':'en';
+ d.querySelectorAll('.lsw button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.loc===cur?'true':'false');b.addEventListener('click',function(){if(b.dataset.loc===cur)return;try{d.cookie='ast.locale='+b.dataset.loc+'; path=/; max-age=31536000; samesite=lax'}catch(e){}location.reload()})});
+ if(KA){
+  var q=function(s){return d.querySelector(s)};
+  var a=q('a[aria-label="Aros Studio Tokenomics — home"]');if(a)a.setAttribute('aria-label','Aros Studio Tokenomics — მთავარი გვერდი');
+  var h=q('footer a[aria-label="Home"]');if(h)h.setAttribute('aria-label','მთავარი გვერდი');
+  var g=q('.lsw');if(g)g.setAttribute('aria-label','ენა');
+  var t=q('.artbody .lang-ka .ptitle');if(t)d.title=t.textContent+' · Aros Studio Tokenomics';var m=q('meta[name=description]');if(m)m.setAttribute('content','საკუთარი ქსელების შიგნით უდიდესი საანგარიშსწორებო სისტემები კარგად მუშაობს. მათ შორის კი ფული ისევ ძველებურად მოძრაობს. ეს პოსტი განიხილავს, სად არის ეს ხარვეზები, იმ ციფრების გამოყენებით, რომლებიც თავად ინსტიტუციებმა გამოაქვეყნეს.');d.querySelectorAll('.artbody .lang').forEach(function(x){x.classList.toggle('on',x.classList.contains('lang-ka'))});d.querySelectorAll('.ltoggle button').forEach(function(x){x.classList.toggle('on',x.dataset.lang==='ka')});var lt=q('.ltoggle');if(lt)lt.setAttribute('aria-label','ენა');
+ }
+})();</script></body></html>

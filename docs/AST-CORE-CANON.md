@@ -385,6 +385,101 @@ below do not alter any invariant, formula, or hard prohibition above.
   rollback (§4.3), ArosCoin as an internal process and payment unit that is
   not sold (§VII, I8), and AFC per the 2026-09-22 ruling above.
 
+- **2026-12-05** — `portal/frontend` home page: the owner-approved landing
+  (`public/home.html`) is served at `/` through a `beforeFiles` rewrite in
+  `next.config.ts` (`docs/portal/HOME-LANDING.md`). It reuses existing public
+  copy and links to the existing sections. Presentation only: no change to
+  admission, PoT, attestation, idempotency, OCR, auth, invariants, formulas
+  or prohibitions; the portal stays edge-only and never mints.
+
+- **2026-12-05** — `portal/frontend` build and home copy: `app/layout.tsx`
+  loads its fonts from self-hosted files in `app/fonts/` (`next/font/local`),
+  so the production build no longer fetches Google Fonts. The home page
+  header logo is larger, the navigation reads TECHNOlogic · Investment ·
+  Company · Resources · Contact, and "TECHNOlogic" keeps its spelling in
+  uppercase labels. Presentation only: no change to admission, PoT,
+  attestation, idempotency, OCR, auth, invariants, formulas or prohibitions.
+
+- **2026-12-05** — `portal/frontend` Settlement Simulator: the embed
+  (`public/embed/settlement-simulator.html`) takes the owner's gradient
+  visual style to match the new home (`docs/portal/SETTLEMENT-SIMULATOR.md`
+  §14). Presentation only: scenarios, steps, texts and timing are unchanged;
+  no change to admission, PoT, attestation, idempotency, OCR, auth,
+  invariants, formulas or prohibitions.
+
+- **2026-12-05** — `portal/frontend` Resources page: `/resources` is served
+  as the Blog, a static page in the new portal style (`public/resources.html`,
+  articles in `public/blog-pages/`) through `beforeFiles` rewrites in
+  `next.config.ts` (`docs/portal/HOME-LANDING.md`). It reuses the existing
+  blog copy; the documentation cards, key terms and FAQ are no longer shown
+  on it. Presentation only: no change to admission, PoT, attestation,
+  idempotency, OCR, auth, invariants, formulas or prohibitions.
+
+- **2026-12-06** — `portal/frontend` presentation experiments committed as
+  work in progress: two candidate looks for the Next.js pages (`lib/look.ts`,
+  `lib/horizon/core.ts`, `components/{landing,sluice,horizon}/`,
+  `components/ui/pack-page.tsx`, `styles/*.css`, `docs/portal/simulator-source/v5/`),
+  chosen by a `portal-look` cookie until the owner picks one. The live home
+  and Resources/Blog remain the static pages served through `beforeFiles`
+  rewrites, so these files do not change what is deployed. Presentation
+  only: no change to admission, PoT, attestation, idempotency, OCR, auth,
+  invariants, formulas or prohibitions.
+
+- **2026-12-06** — `portal/frontend` sign-in page and portal theme
+  (`app/(auth)/login/page.tsx`, `lib/i18n/messages.ts`, `styles/design.css`,
+  `app/layout.tsx`): the sign-in page becomes a plain Login + Password form
+  (masked password, no prefilled values, no stack health banners, no
+  institution list), and the whole Next.js portal is pinned to the dark AST
+  design theme. Specified in `docs/portal/PORTAL-LOGIN-AND-THEME.md`.
+  Presentation only: the request to `POST /v1/auth/login` and the session
+  handling are unchanged. No change to admission, PoT, attestation,
+  idempotency, OCR, auth behaviour, invariants, formulas or prohibitions.
+
+- **2026-12-06** — `portal/` rebuild specified: the NodeChain journal becomes
+  a separate, always-public, read-only surface and the institutional cabinet
+  is rebuilt for asset tokenization (`docs/portal/NODECHAIN-PUBLIC-JOURNAL.md`,
+  `docs/portal/PORTAL-TOKENIZATION.md`). Edge only: no change to admission,
+  PoT, attestation, idempotency, OCR, invariants, formulas or prohibitions;
+  the portal still never mints and NodeChain remains the sole source of truth.
+
+- **2026-12-06** — `portal/frontend` navigation cleanup: the old Next.js pages
+  TECHNOlogic (with AST/AFC subpages), Institutions, Investment and Contact are
+  removed; `/technologic` is an intentionally empty page, other removed routes
+  show an Error page, and the TECHNOlogic menu item opens the TECHNOlogic scene
+  of the home page. Presentation only: no change to admission, PoT,
+  attestation, idempotency, OCR, auth, invariants, formulas or prohibitions.
+- **2026-12-06** — `portal/frontend` `/simulator` page heading: the framed
+  simulator keeps its frame; its page heading now uses the same gradient
+  headline, eyebrow and lead as the full-screen simulator. Presentation only:
+  no change to admission, PoT, attestation, idempotency, OCR, auth,
+  invariants, formulas or prohibitions.
+- **2026-12-06** — `portal/` full Georgian version specified
+  (`docs/portal/PORTAL-GEORGIAN.md`): all portal pages get a faithful Georgian
+  translation and the EN / ქარ switch returns. Presentation and content only:
+  no change to admission, PoT, attestation, idempotency, OCR, auth,
+  invariants, formulas or prohibitions.
+- **2026-12-08** — `portal/frontend` Georgian follow-up: the printable
+  digitization certificate takes the UI language, and the simulator's currency
+  list shows Georgian currency names from the browser's locale data. Presentation
+  only: no change to admission, PoT, attestation, idempotency, OCR, auth,
+  invariants, formulas or prohibitions.
+- **2026-12-09** — `portal/` sign-in register: the edge records every sign-in
+  attempt (no secrets) in an append-only security register, readable by the
+  signed-in institution only; the NodeChain mark on the home page links to the
+  public journal. Edge/presentation only: no change to admission, PoT,
+  attestation, idempotency, OCR, mint, invariants, formulas or prohibitions.
+- **2026-12-09** — `portal/` cabinet frame: NodeChain pages keep the cabinet's left
+  menu for a signed-in institution and the header offers a way back to the cabinet; the
+  cabinet content is centred between the left menu and a new right rail of links;
+  colour and entrance motion added (reduced-motion respected). Edge/presentation only:
+  no change to admission, PoT, attestation, idempotency, OCR, mint, invariants,
+  formulas or prohibitions.
+- **2026-12-10** — `portal/` TECHNOlogic page: `/technologic` becomes the science and
+  technology laboratory page (animated colour backdrop, English and Georgian twins), and
+  the same backdrop fades in behind the home page's TECHNOlogic scene. Static presentation
+  only: no change to admission, PoT, attestation, idempotency, OCR, mint, invariants,
+  formulas or prohibitions.
+
 ---
 
 **End of canon.**

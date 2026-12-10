@@ -35,4 +35,29 @@ describe('NodechainPublicService', () => {
     assert.equal(r.body.hasGenesis, true);
     assert.equal(called, true);
   });
+
+  it('serves the last confirmed answer, marked stale, when core fails', async () => {
+    let up = true;
+    const core = {
+      enabled: true,
+      getNodechainTip: async () => {
+        if (!up) throw new Error('down');
+        return { statusCode: 200, body: { height: 7 } };
+      },
+    } as unknown as CoreApiClient;
+    const svc = new NodechainPublicService(core);
+    assert.equal((await svc.tip()).body.stale, undefined);
+    up = false;
+    const r = await svc.tip();
+    assert.equal(r.statusCode, 200);
+    assert.equal(r.body.height, 7);
+    assert.equal(r.body.stale, true);
+    assert.ok(r.body.asOf);
+  });
+
+  it('still reports unavailable when nothing was ever confirmed', async () => {
+    const core = { enabled: true, getNodechainTip: async () => { throw new Error('down'); } } as unknown as CoreApiClient;
+    const r = await new NodechainPublicService(core).tip();
+    assert.equal(r.statusCode, 503);
+  });
 });

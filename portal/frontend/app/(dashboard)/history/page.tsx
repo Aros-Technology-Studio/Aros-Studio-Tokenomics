@@ -7,9 +7,11 @@ import { loadSession, portalFetch } from '../../../lib/auth';
 import { StatusBadge } from '../../../components/ui/status-badge';
 import type { ProcessRow } from '../../../types/process';
 import { T } from '../../../components/ui/t';
+import { useI18n } from '../../../lib/i18n/context';
 
 export default function HistoryPage() {
   const router = useRouter();
+  const { locale } = useI18n();
   const [rows, setRows] = useState<ProcessRow[]>([]);
   const [error, setError] = useState<string | null>(null);
 
@@ -30,7 +32,7 @@ export default function HistoryPage() {
 
   return (
     <div className="card">
-      <h1>History</h1>
+      <h1><T>History</T></h1>
       <p className="lead">
         <T>Institution-scoped edge submission history. For Core / NodeChain truth, open process status (source: core when hand-off succeeded).</T>
       </p>
@@ -51,7 +53,7 @@ export default function HistoryPage() {
             <tbody>
               {rows.map((r) => (
                 <tr key={r.processId}>
-                  <td className="muted">{new Date(r.createdAt).toLocaleString()}</td>
+                  <td className="muted">{new Date(r.createdAt).toLocaleString(locale === 'ka' ? 'ka-GE' : undefined)}</td>
                   <td>
                     <Link href={`/tokenization/${encodeURIComponent(r.processId)}`}>
                       <code>{r.processId}</code>

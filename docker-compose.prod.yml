@@ -78,6 +78,10 @@ services:
       # I2 optional Redis sessions (not SoT)
       REDIS_URL: ${REDIS_URL:-}
       AST_LOG_JSON: ${AST_LOG_JSON:-1}
+      # sign-in register (security log, not SoT) persists on the volume
+      AST_LOGIN_AUDIT_FILE: /data/login-audit.jsonl
+    volumes:
+      - ast_portal_edge_data:/data
     ports:
       - "127.0.0.1:${PORTAL_EDGE_PUBLISH_PORT:-3100}:3100"
     depends_on:
@@ -105,3 +109,4 @@ services:
 volumes:
   ast_journal_prod:
   ast_pg_prod:
+  ast_portal_edge_data:

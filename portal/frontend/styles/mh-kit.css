@@ -1,0 +1,61 @@
+/**
+ * Kerrfield UI kit (template MhUI GLOBAL_CSS + MhOverrides classes), as plain CSS.
+ * Buttons, links, cards, rows, tabs, line-fall headings, fades and scroll reveals.
+ */
+.mh, .mh * { box-sizing: border-box; }
+
+.mh-btn{position:relative;white-space:nowrap;display:inline-flex;align-items:center;gap:12px;height:46px;padding:0 20px 0 22px;background:var(--mh-ink);color:#07070a;border:0;border-radius:999px;font:500 15px/1 var(--mh-display);letter-spacing:-.01em;text-decoration:none;overflow:hidden;cursor:pointer;transition:transform .5s var(--mh-ease-h),background .4s,box-shadow .5s var(--mh-ease-h)}
+.mh-btn::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120px 60px at var(--bx,50%) 120%,rgba(185,169,255,.6),transparent 70%);opacity:0;transition:opacity .45s}
+.mh-btn:hover{transform:translateY(-1px);box-shadow:0 16px 40px -18px rgba(185,169,255,.45)}
+.mh-btn:hover::before{opacity:1}
+.mh-btn:active{transform:translateY(0) scale(.97);transition-duration:.12s}
+.mh-btn>*{position:relative}
+.mh-btn .mh-dot{width:7px;height:7px;border-radius:50%;background:#07070a}
+.mh-btn .mh-dot--pulse::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(7,7,10,.4);animation:mh-pulse 2.4s cubic-bezier(.2,.7,.1,1) infinite}
+.mh-btn--sm{height:38px;font-size:14px;padding:0 16px 0 18px}
+.mh-btn--line{background:transparent;color:var(--mh-ink);box-shadow:inset 0 0 0 1px var(--mh-line-2)}
+.mh-btn--line:hover{box-shadow:inset 0 0 0 1px var(--mh-ink),0 16px 40px -22px rgba(185,169,255,.5)}
+.mh-btn--line .mh-dot{background:var(--mh-acc)}
+.mh-ghost{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 4px;color:var(--mh-ink);font:400 15px/1 var(--mh-display);letter-spacing:-.01em;text-decoration:none;opacity:.78;transition:opacity .3s,gap .45s var(--mh-ease-h);cursor:pointer;background:none;border:0}
+.mh-ghost:hover{opacity:1;gap:14px}
+.mh-ghost:active{opacity:.55}
+.mh-btn:focus-visible,.mh-ghost:focus-visible,.mh-link:focus-visible,.mh-card:focus-visible,.mh-focus:focus-visible{outline:1px solid var(--mh-acc);outline-offset:4px}
+.mh-link{color:inherit;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s var(--mh-ease),opacity .3s;padding-bottom:2px}
+.mh-link:hover,.mh-link[aria-current=page]{background-size:100% 1px}
+.mh-card{transition:transform .7s var(--mh-ease),border-color .5s,background-color .5s;will-change:transform}
+.mh-card:hover{transform:translateY(-6px);border-color:var(--mh-line-2)!important;background-color:var(--mh-panel-2)!important}
+.mh-card img{transition:transform 1.2s var(--mh-ease),filter .8s}
+.mh-card:hover img{transform:scale(1.04);filter:grayscale(0) contrast(1.05)!important}
+.mh-row{transition:padding .5s var(--mh-ease),background-color .4s}
+.mh-row:hover{padding-left:14px!important;background-color:rgba(185,169,255,.05)}
+.mh-tab{cursor:pointer;background:none;border:0;color:var(--mh-ink);font:400 11px/1 var(--mh-mono);letter-spacing:.14em;text-transform:uppercase;padding:10px 14px;border-radius:999px;opacity:.5;transition:opacity .3s,background-color .4s,box-shadow .4s}
+.mh-tab:hover{opacity:.85}
+.mh-tab[aria-selected=true]{opacity:1;background:var(--mh-panel-2);box-shadow:inset 0 0 0 1px var(--mh-line-2)}
+.mh-tab:focus-visible{outline:1px solid var(--mh-acc);outline-offset:2px}
+.mh-mask{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.mh-line{display:block;transform-origin:50% 0%}
+.mh-grain{position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.mh-photo{filter:grayscale(1) contrast(1.08) brightness(.82)}
+.mh-mono{font:400 11px/1.35 var(--mh-mono);letter-spacing:.14em;text-transform:uppercase}
+.mh-kicker{font:400 11px/1.35 var(--mh-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mh-ink-2);display:flex;align-items:center;gap:10px}
+.mh-kicker::before{content:"";width:5px;height:5px;background:var(--mh-ink);display:inline-block;flex-shrink:0}
+@keyframes mh-pulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.9);opacity:0}}
+@media (prefers-reduced-motion:no-preference){
+ .mh-in .mh-line{animation:mh-fall 1.25s var(--mh-ease) both}
+ .mh-pre .mh-line{opacity:0;transform:translate3d(0,-40px,0) scaleY(2.2);filter:blur(8px)}
+ @keyframes mh-fall{from{opacity:0;transform:translate3d(0,-40px,0) scaleY(2.2);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+ .mh-fade{transition:opacity 1s var(--mh-ease),transform 1s var(--mh-ease)}
+ .mh-pre .mh-fade{opacity:0;transform:translate3d(0,22px,0)}
+ @supports (animation-timeline: view()){
+  .mh-reveal{animation:mh-up linear both;animation-timeline:view();animation-range:entry 0% cover 26%}
+  .mh-clip{animation:mh-clip linear both;animation-timeline:view();animation-range:entry 0% cover 38%}
+  .mh-stagger>*{animation:mh-up linear both;animation-timeline:view();animation-range:entry 0% cover 24%}
+  .mh-stagger>*:nth-child(2){animation-range:entry 4% cover 28%}
+  .mh-stagger>*:nth-child(3){animation-range:entry 8% cover 32%}
+  .mh-stagger>*:nth-child(4){animation-range:entry 12% cover 36%}
+  .mh-stagger>*:nth-child(5){animation-range:entry 16% cover 40%}
+  .mh-stagger>*:nth-child(6){animation-range:entry 20% cover 44%}
+  @keyframes mh-up{from{opacity:0;translate:0 36px}to{opacity:1;translate:0 0}}
+  @keyframes mh-clip{from{clip-path:inset(12% 6% 12% 6% round 18px);scale:1.06}to{clip-path:inset(0 0 0 0 round 14px);scale:1}}
+ }
+}

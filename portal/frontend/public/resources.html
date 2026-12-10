@@ -1,0 +1,930 @@
+<!doctype html>
+<!-- Portal Blog page in the new portal style. Generated from content-packs/blog; presentation only. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blog · Aros Studio Tokenomics</title><meta name="description" content="Notes from Aros Studio on institutional settlement, Proof of Transaction, and the boundaries we build in on purpose.">
+<link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&family=Noto+Sans+Georgian:wght@400;600;700&display=swap" rel="stylesheet">
+<script>(function(){try{if(/(?:^|;\s*)ast\.locale=ka(?:;|$)/.test(document.cookie))document.documentElement.classList.add('ka')}catch(e){}})();</script>
+<style>:root{
+  --bg:#000; --ink:#F4F4F6; --muted:#A3A3AD; --dim:#6B6B75; --line:rgba(255,255,255,.08); --tile:#0B0B0D;
+  --g1:#FFC3B5; --g2:#F39BB8; --g3:#C79BF2; --g4:#8F98FF;
+  --grad:linear-gradient(100deg,var(--g1) 0%,var(--g2) 30%,var(--g3) 62%,var(--g4) 100%);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.08em 0 .16em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.tight{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.035em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px 44px;
+  background:linear-gradient(#000 0%,rgba(0,0,0,.6) 60%,transparent)}
+.nav img{height:34px;display:block}
+.nav__links{display:flex;gap:26px;font-size:14.5px;color:#D6D6DC}
+.nav__links a{transition:color .2s;text-underline-offset:4px}.nav__links a:hover{color:#fff}
+.nav__links a[aria-current]{color:#fff;text-decoration:underline}
+.pill{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 18px;border-radius:999px;background:#fff;color:#000;font-size:15px;font-weight:500;border:0;cursor:pointer;font-family:inherit;
+  transition:transform .3s var(--ease),box-shadow .3s}
+.pill:hover{transform:translateY(-1px);box-shadow:0 8px 30px -8px rgba(199,155,242,.7)}
+.pill--ghost{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid rgba(255,255,255,.16)}
+
+.eye{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.h2c{font-size:clamp(36px,4.4vw,60px);font-weight:700;line-height:1.08}
+.lead{font-size:17px;line-height:1.55;color:#C8C8D0}
+.lead strong{color:#fff;font-weight:600}
+.reveal{opacity:0;transform:translateY(40px);filter:blur(10px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease),filter 1.1s var(--ease)}
+.reveal.in{opacity:1;transform:none;filter:none}
+.d1{transition-delay:.1s!important}.d2{transition-delay:.2s!important}.d3{transition-delay:.3s!important}
+
+/* record-block faces (same as the home page) */
+.face{position:relative;border-radius:30px;overflow:hidden;padding:26px 28px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.1),0 50px 100px -30px rgba(0,0,0,.95);
+  display:flex;flex-direction:column;justify-content:space-between}
+.f-dark{background:radial-gradient(120% 120% at 0% 0%,rgba(70,66,84,.92) 0%,rgba(22,21,27,.96) 45%,#09090B 100%);color:var(--ink)}
+.f-grad{background:linear-gradient(120deg,var(--g1) 0%,var(--g2) 32%,var(--g3) 64%,var(--g4) 100%);color:#16111D}
+.f-blue{background:linear-gradient(150deg,#16162A 0%,#2B2D63 45%,#7C83E8 100%);color:var(--ink)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1}
+.lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
+.ttl{font-size:26px;line-height:1.08;font-weight:600;letter-spacing:-.02em;position:relative;z-index:1}
+.sub{font-size:13px;opacity:.72;margin-top:6px;line-height:1.45;position:relative;z-index:1}
+.lights{display:flex;gap:7px;align-items:center;position:relative;z-index:1}
+.lights i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.18)}
+.lights i.on{background:var(--c);box-shadow:0 0 12px var(--c)}
+.f-grad .lights i{background:rgba(20,16,29,.18)}.f-grad .lights i.on{background:#16111D;box-shadow:none}
+.mk{height:22px}.f-grad .mk{filter:invert(1) brightness(.12)}
+.techno{font-size:46px;font-weight:800;letter-spacing:-.04em;line-height:1;position:relative;z-index:1}
+.techno em{font-style:italic;font-weight:400}
+
+/* gradient-outline card (blog cards on the home page) */
+.glowcard{position:relative;isolation:isolate;border-radius:22px;background:linear-gradient(180deg,#141416,#0D0D0F);border:1px solid rgba(255,255,255,.06);
+  transition:border-color .3s,transform .5s var(--ease)}
+.glowcard::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.08) 0%,rgba(255,255,255,.05) 40%,rgba(243,155,184,.75) 78%,rgba(143,152,255,1) 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.glowcard::after{content:"";position:absolute;left:8%;right:8%;bottom:-1px;height:60%;border-radius:0 0 22px 22px;pointer-events:none;z-index:-1;
+  background:radial-gradient(70% 90% at 50% 100%,rgba(199,155,242,.28),rgba(143,152,255,.1) 55%,transparent 80%)}
+a.glowcard:hover{border-color:rgba(199,155,242,.45);transform:translateY(-4px)}
+
+/* closing band */
+.outro{position:relative;text-align:center;padding:150px 24px 140px;overflow:hidden}
+.outro::after{content:"";position:absolute;left:50%;bottom:-300px;width:1000px;height:560px;margin-left:-500px;border-radius:50%;background:radial-gradient(closest-side,rgba(243,155,184,.32),rgba(143,152,255,.16) 50%,transparent);filter:blur(24px);pointer-events:none}
+.outro h2{font-size:clamp(46px,6vw,88px);font-weight:700;line-height:1.05;position:relative;z-index:1}
+.outro .lead{position:relative;z-index:1;max-width:560px;margin:18px auto 0}
+.outro .ctas{display:flex;gap:10px;justify-content:center;margin-top:28px;position:relative;z-index:1;flex-wrap:wrap}
+
+footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding:48px 44px 30px}
+.foot img{height:44px}
+.foot nav{display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-size:14px;color:#C9C9D0}
+.foot nav a:hover{color:#fff}
+.copy{font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding:18px 0;margin:0 44px}
+.marquee{white-space:nowrap;font-size:clamp(80px,13vw,200px);font-weight:700;letter-spacing:-.04em;color:#161618;line-height:1.05;padding-bottom:10px}
+.marquee div{display:inline-block;animation:mq 30s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (max-width:860px){
+  .nav{padding:14px 18px}.nav__links{display:none}
+  .foot{padding:36px 20px 24px}.copy{margin:0 20px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none;filter:none}}
+
+.hero{padding-top:190px;padding-bottom:10px;text-align:left}
+.hero h1{font-size:clamp(64px,10vw,140px);font-weight:700;line-height:1.02;margin:14px 0 20px}
+.hero .lead{max-width:680px}
+.block{padding-top:60px}
+.cards{margin-top:30px!important}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:10px}
+.pcard{display:flex;flex-direction:column;padding:0;min-height:270px}
+.phead{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;padding:28px 26px 24px;min-height:270px;cursor:pointer;width:100%}
+.phead:focus-visible{outline:2px solid var(--g3);outline-offset:-2px;border-radius:22px}
+.pcard:hover{border-color:rgba(199,155,242,.4)}
+.rtag{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.pcard h3{font-family:"Inter Tight",Inter,sans-serif;font-size:23px;line-height:1.15;font-weight:600;letter-spacing:-.025em;color:#fff}
+.pcard p{font-size:15px;line-height:1.55;color:#B4B4BC}
+.go{margin-top:auto;padding-top:14px;font-size:14.5px;font-weight:500;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.go i{display:inline-block;width:8px;height:8px;margin-left:8px;border-right:2px solid #C79BF2;border-bottom:2px solid #C79BF2;transform:translateY(-3px) rotate(-45deg)}
+/* the card opens into a glass reading panel; the page stays in place behind it */
+.pmodal{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:clamp(10px,3vh,32px) clamp(10px,3vw,32px);visibility:hidden;pointer-events:none}
+.pmodal.show{visibility:visible;pointer-events:auto}
+.pback{position:absolute;inset:0;background:rgba(6,6,10,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .5s}
+.pmodal.show .pback{opacity:1}
+.ppanel{position:relative;width:min(960px,100%);max-height:100%;display:flex;flex-direction:column;border-radius:26px;overflow:hidden;
+ border:1px solid rgba(255,255,255,.17);
+ background:radial-gradient(70% 36% at 10% 0%,rgba(199,155,242,.20),transparent 70%),radial-gradient(60% 40% at 96% 100%,rgba(255,150,100,.12),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.04)),rgba(16,16,22,.66);
+ -webkit-backdrop-filter:blur(30px) saturate(160%);backdrop-filter:blur(30px) saturate(160%);
+ box-shadow:0 60px 140px -40px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.14);transform-origin:0 0;will-change:transform}
+.pbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 14px 24px;border-bottom:1px solid rgba(255,255,255,.1);min-height:30px}
+.ltoggle{display:flex;gap:4px;padding:3px;border-radius:999px;background:rgba(255,255,255,.07)}
+.ltoggle button{all:unset;cursor:pointer;padding:6px 14px;border-radius:999px;font-size:13px;color:#C8C8D0}
+.ltoggle button.on{background:#fff;color:#0B0B0D;font-weight:600}
+.ltoggle button:focus-visible{outline:2px solid var(--g3)}
+.pclosebtn{all:unset;cursor:pointer;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#fff;font-size:20px;line-height:1}
+.pclosebtn:hover{background:rgba(255,255,255,.16)}.pclosebtn:focus-visible{outline:2px solid var(--g3)}
+.pscroll{overflow:auto;overscroll-behavior:contain;padding:34px clamp(22px,5vw,58px) 54px;max-width:none}
+.pscroll>.pc{max-width:780px;margin:0 auto}
+.lang{display:none}.lang.on{display:block}
+[lang="ka"],[lang="ka"] *{font-family:"Noto Sans Georgian",Inter,sans-serif}
+.ptitle{font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(30px,4.4vw,48px);line-height:1.08;font-weight:700;letter-spacing:-.03em;color:#fff;margin:0 0 14px}
+.lang-ka .ptitle{font-size:clamp(26px,3.8vw,40px);line-height:1.2;letter-spacing:0}
+.pmeta{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 20px}
+.psum{font-size:19px;line-height:1.55;color:#C8C8D0;margin:0 0 30px}
+.prose table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.5;margin:1.2em 0 1.6em;display:block;overflow-x:auto}
+.prose th,.prose td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.1)}
+.prose th{color:#fff;font-weight:600;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+.prose img{display:block;width:100%;height:auto;border-radius:16px;margin:1.2em 0}
+.lang-ka .prose{font-size:16.5px;line-height:1.8}.lang-ka .prose h2{font-size:25px;line-height:1.3;letter-spacing:0}.lang-ka .prose h3{font-size:19px;line-height:1.35}
+body.pm-open{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.pback{transition:none}}
+.vgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:30px}
+.vgrid.one{grid-template-columns:1fr}
+.vid{margin:0}
+.vid__frame{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#0B0B0D;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 40px 80px -30px rgba(0,0,0,.9)}
+.vid__frame iframe,.vid__frame video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.vid figcaption{margin-top:12px;font-size:15px;color:#C8C8D0;line-height:1.45}
+.vid figcaption b{display:block;color:#fff;font-weight:600;font-size:17px;margin-bottom:2px}
+.art{max-width:760px;padding-top:170px}
+.art .back{font-size:14px;color:var(--muted)}.art .back:hover{color:#fff}
+.art h1{font-size:clamp(36px,5.4vw,64px);font-weight:700;line-height:1.06;margin:16px 0 18px;color:#fff}
+.art .meta{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.art .sum{font-size:19px;line-height:1.55;color:#C8C8D0;margin:18px 0 34px}
+.prose{font-size:17.5px;line-height:1.72;color:#D2D2D9}
+.prose p{margin:0 0 1.15em}.prose strong{color:#fff;font-weight:600}.prose a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.prose h2{font-family:"Inter Tight",Inter,sans-serif;font-size:28px;line-height:1.15;letter-spacing:-.025em;font-weight:600;color:#fff;margin:1.7em 0 .5em}
+.prose h3{font-size:21px;font-weight:600;color:#fff;margin:1.5em 0 .4em}
+.prose ul,.prose ol{margin:0 0 1.15em 1.3em}.prose li{margin:.3em 0}
+.prose blockquote{margin:1.4em 0;padding:4px 0 4px 20px;border-left:2px solid var(--g3);color:#fff;font-size:1.06em}
+.prose code{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px;font-size:.92em}
+.prose img{max-width:100%;border-radius:16px}
+.art .vid{margin:2em 0}
+.endnav{display:flex;flex-wrap:wrap;gap:10px;margin-top:44px;padding-top:26px;border-top:1px solid var(--line)}
+@media (max-width:900px){.cards{grid-template-columns:1fr 1fr}.vgrid{grid-template-columns:1fr}}
+@media (max-width:620px){.cards{grid-template-columns:1fr}.hero{padding-top:130px}.art{padding-top:120px}.block{padding-top:44px}}
+.lang.inl.lang-ka{display:none}.lang.inl.lang-en{display:inline}html.ka .lang.inl.lang-en{display:none}html.ka .lang.inl.lang-ka{display:inline}
+.nav__actions{display:flex;align-items:center;gap:12px}
+.lsw{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16)}
+.lsw button{all:unset;cursor:pointer;padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;color:#C8C8D0}
+.lsw button[aria-pressed="true"]{background:#fff;color:#0B0B0D}
+.lsw button:focus-visible{outline:2px solid var(--g3)}
+</style></head><body>
+<header class="nav">
+  <a href="/" aria-label="Aros Studio Tokenomics — home"><img src="/brand/aros-infinity-white.png" alt="Aros Studio"></a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="/technologic">TECHNOlogic</a><a href="/investment"><span class="lang lang-en inl">Investment</span><span class="lang lang-ka inl" lang="ka">ინვესტიცია</span></a><a href="/company"><span class="lang lang-en inl">Company</span><span class="lang lang-ka inl" lang="ka">კომპანია</span></a><a href="/resources" aria-current="page"><span class="lang lang-en inl">Resources</span><span class="lang lang-ka inl" lang="ka">რესურსები</span></a><a href="/contact"><span class="lang lang-en inl">Contact</span><span class="lang lang-ka inl" lang="ka">კონტაქტი</span></a>
+  </nav>
+  <div class="nav__actions"><div class="lsw" role="group" aria-label="Language"><button type="button" data-loc="en" aria-pressed="true">EN</button><button type="button" data-loc="ka" lang="ka" aria-pressed="false">ქარ</button></div><a class="pill" href="/login"><span class="lang lang-en inl">Enter the portal</span><span class="lang lang-ka inl" lang="ka">პორტალში შესვლა</span></a></div>
+</header>
+
+<main><section class="hero wrap"><div class="eye reveal"><span class="lang lang-en inl">Resources</span><span class="lang lang-ka inl" lang="ka">რესურსები</span></div><h1 class="tight reveal d1"><span class="grad"><span class="lang lang-en inl">Blog</span><span class="lang lang-ka inl" lang="ka">ბლოგი</span></span></h1><p class="lead reveal d2"><span class="lang lang-en inl">Notes from Aros Studio on institutional settlement, Proof of Transaction, and the boundaries we build in on purpose.</span><span class="lang lang-ka inl" lang="ka">Aros Studio-ს ჩანაწერები ინსტიტუციური ანგარიშსწორების, Proof of Transaction-ისა და იმ საზღვრების შესახებ, რომლებსაც ჩვენ განზრახ ვაშენებთ.</span></p></section>
+<section class="wrap block" id="videos"><div class="eye reveal"><span class="lang lang-en inl">Watch</span><span class="lang lang-ka inl" lang="ka">უყურეთ</span></div><h2 class="h2c tight reveal d1"><span class="lang lang-en inl">Videos</span><span class="lang lang-ka inl" lang="ka">ვიდეოები</span></h2><div class="vgrid one"><figure class="vid reveal"><div class="vid__frame"><video controls preload="metadata" playsinline poster="/blog-media/afc-promo.jpg" src="/blog-media/afc-promo.mp4"></video></div><figcaption><b><span class="lang lang-en inl">My Movie 2 · AFC promo film</span><span class="lang lang-ka inl" lang="ka">My Movie 2 · AFC-ის პრომო ფილმი</span></b>5:05 · 720p</figcaption></figure></div></section><section class="wrap block" id="posts"><div class="eye reveal"><span class="lang lang-en inl">Read</span><span class="lang lang-ka inl" lang="ka">წაიკითხეთ</span></div><h2 class="h2c tight reveal d1"><span class="lang lang-en inl">Articles</span><span class="lang lang-ka inl" lang="ka">სტატიები</span></h2><div class="cards"><article class="glowcard pcard reveal d1" id="where-there-is-no-road-today" data-ka="1"><button class="phead" type="button" aria-haspopup="dialog"><span class="rtag"><span class="lang lang-en inl">6 December 2026 · AFC · Settlement · Interoperability · EN / KA</span><span class="lang lang-ka inl" lang="ka">2026 წლის 6 დეკემბერი · AFC · ანგარიშსწორება · ინტეროპერაბელურობა · EN / KA</span></span><h3><span class="lang lang-en inl">Where there is no road today</span><span class="lang lang-ka inl" lang="ka">სად არ არის გზა დღეს</span></h3><p><span class="lang lang-en inl">Inside their own networks, the largest settlement systems work well. Between them, money still moves the old way. This post looks at where those gaps are, using figures the institutions themselves have published.</span><span class="lang lang-ka inl" lang="ka">საკუთარი ქსელების შიგნით უდიდესი საანგარიშსწორებო სისტემები კარგად მუშაობს. მათ შორის კი ფული ისევ ძველებურად მოძრაობს. ეს პოსტი განიხილავს, სად არის ეს ხარვეზები, იმ ციფრების გამოყენებით, რომლებიც თავად ინსტიტუციებმა გამოაქვეყნეს.</span></p><span class="go"><span class="lang lang-en inl">Read here</span><span class="lang lang-ka inl" lang="ka">წაიკითხეთ აქ</span><i aria-hidden="true"></i></span></button><template class="pfull"><div class="lang lang-en on"><h2 class="ptitle">Where there is no road today</h2><div class="pmeta">6 December 2026 · Ketevan Arevadze</div><div class="prose"><p>Inside their own networks, the largest settlement systems work well. Between them, money still moves the old way. This post looks at where those gaps are, using figures the institutions themselves have published.</p>
+<h2>Islands and the sea between them</h2>
+<p>Every large financial system is an island. Inside it, settlement is fast and both legs of a trade move together. J.P. Morgan clients pay each other instantly on Kinexys. CLS settles both sides of an FX trade at once for its members. Broadridge runs repo between participants on its own ledger.</p>
+<p>When a transaction has to leave the island, it reaches open sea. There is no shared settlement there and no automatic coordination. There are correspondent banks, manual instructions, phone calls, cut-off times and one to three business days of waiting. For hours, one side has paid and the other has not yet received.</p>
+<p>Trillions of dollars cross that sea every day. They do so because there is no other way across.</p>
+<h2>How big the gap is</h2>
+<p>Three published figures give the scale.</p>
+<table>
+<thead>
+<tr>
+<th>Figure</th>
+<th>What it measures</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$2.2 trillion a day</td>
+<td>FX trades exposed to settlement risk in April 2022, about a third of deliverable turnover. One side pays and may not receive the other currency.</td>
+<td><a href="https://www.bis.org/publ/qtrpdf/r_qt2212i.htm">BIS Quarterly Review, Dec 2022</a></td>
+</tr>
+<tr>
+<td>At least $500 billion a day</td>
+<td>Same-day FX that settles bilaterally, without payment-versus-payment protection, outside CLSSettlement</td>
+<td><a href="https://www.cls-group.com/insights/innovation/report-reimagining-same-day-fx-exploring-the-case-for-additional-settlement-cycles-shapingfx-series">CLS, ShapingFX, Mar 2025</a></td>
+</tr>
+<tr>
+<td>1 in 10</td>
+<td>Cross-border payments that fail on the first attempt; only 2% of financial institutions report near-100% straight-through processing</td>
+<td><a href="https://risk.lexisnexis.com/global/en/about-us/press-room/press-release/20261007-tifp-study">LexisNexis Risk Solutions, 2026</a></td>
+</tr>
+</tbody>
+</table>
+<p>The BIS figure is almost fifty years after the 1974 failure of Bankhaus Herstatt, which gave this risk its name. It has grown with the market rather than shrunk.</p>
+<h2>Where the edges show</h2>
+<p>The systems below all work, and several are large. The point is not that they fail. Each one ends somewhere, and the transaction has to keep going past that line.</p>
+<table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>What works inside</th>
+<th>Where the edge is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://cryptobriefing.com/jpmorgan-kinexys-blockchain-eight-currencies/">Kinexys by J.P. Morgan</a></td>
+<td>More than $4 trillion processed since launch, over $7 billion a day, 8 currencies</td>
+<td>Paying a client of a bank outside the network: correspondent banking or a dedicated bilateral link</td>
+</tr>
+<tr>
+<td><a href="https://bankofcanada.ca/wp-content/uploads/2024/10/cls-presentation.pdf">CLS</a></td>
+<td>Payment-versus-payment for 18 currencies, over $7 trillion a day in 2024</td>
+<td>Same-day trades, and currencies outside the 18</td>
+</tr>
+<tr>
+<td><a href="https://s203.q4cdn.com/209299927/files/doc_news/Broadridges-Distributed-Ledger-Repo-Processes-8-0-Trillion-in-July-2026.pdf">Broadridge DLR</a></td>
+<td>$365 billion of repo a day on average, July 2026</td>
+<td>The cash leg often sits in a different system from the collateral leg</td>
+</tr>
+<tr>
+<td><a href="https://www.citigroup.com/global/news/press-release/2025/citi-integrates-citi-token-services-with-24-7-usd-clearing-real-time-cross-border-payments-liquidity-management">Citi Token Services</a></td>
+<td>Linked to 24/7 USD Clearing, used by over 250 banks in more than 40 markets</td>
+<td>Past Citi's network, the last leg runs on the receiving bank's own processing</td>
+</tr>
+<tr>
+<td><a href="https://www.gov.uk/government/publications/update-on-the-digital-gilt-instrument-digit-pilot-issuance/update-on-the-digital-gilt-instrument-digit-pilot-issuance">HSBC Orion</a></td>
+<td>Over $3.5 billion of digital bonds; chosen for the UK digital gilt pilot, first issue due by Q1 2027</td>
+<td>A buyer whose cash sits in another system; the pilot adds a link to LSEG's depository for this</td>
+</tr>
+<tr>
+<td><a href="https://e27.co/partior-adds-deutsche-bank-as-strategic-investor-in-us80m-fundraise-20241127/">Partior</a></td>
+<td>Live in USD, EUR and SGD; Deutsche Bank joined as EUR and USD settlement bank</td>
+<td>Ten more currencies are planned, not live; banks that are not members</td>
+</tr>
+<tr>
+<td><a href="https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/11/20261102-5/">HKMA EnsembleTX</a></td>
+<td>Pilot since November 2025; 24/7 settlement in tokenised central bank money since November 2026</td>
+<td>Legs that leave Hong Kong</td>
+</tr>
+</tbody>
+</table>
+<p>The pattern repeats. Inside, settlement is coordinated. At the boundary, coordination falls back to people and messages.</p>
+<h2>One redemption, six hops</h2>
+<p>On 6 May 2026, Ondo Finance, Kinexys by J.P. Morgan, Mastercard and Ripple completed what they called the first near-real-time cross-border, cross-bank redemption of a tokenized US Treasury fund. It was a real achievement. It also shows how much work one crossing takes.</p>
+<ol>
+<li>Ripple redeemed part of its OUSG holding on the XRP Ledger.</li>
+<li>Ondo processed the redemption and created a fiat payout instruction.</li>
+<li>Mastercard's Multi-Token Network routed the instruction.</li>
+<li>Kinexys received it and debited Ondo's Blockchain Deposit Account.</li>
+<li>J.P. Morgan's correspondent banking network carried the funds across the border.</li>
+<li>US dollars arrived in Ripple's bank account in Singapore.</li>
+</ol>
+<p>The blockchain leg took under five seconds. The cash leg still ran through correspondent banking, and the route needed four separate companies agreeing to this one pilot (<a href="https://www.coindesk.com/markets/2026/05/07/ripple-jpmorgan-settle-first-cross-border-tokenized-treasury-redemption-on-xrp-ledger">CoinDesk</a>, <a href="https://cryptoslate.com/jpmorgan-mastercard-and-ripple-complete-cross-border-tokenized-treasury-settlement/">CryptoSlate</a>).</p>
+<p>The pilot proves a road can be built. It also shows that today each road is assembled by hand, from pieces, for one occasion.</p>
+<h2>Bridges are being built, one pair at a time</h2>
+<p>The industry sees the gap and is working on it. Three recent examples:</p>
+<ul>
+<li>On 16 November 2026, DBS and Kinexys launched 24/7 transfers of tokenized US dollar deposits between Singapore and the US, with Partior coordinating settlement. Ant International is the first client (<a href="https://coinedition.com/jpmorgan-and-dbs-launch-24-7-cross-border-tokenized-dollar-transfers/">Coin Edition</a>).</li>
+<li>On 2 November 2026, the HKMA moved EnsembleTX to 24/7 interbank settlement in tokenised central bank money (<a href="https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/11/20261102-5/">HKMA</a>).</li>
+<li>The UK digital gilt pilot will link HSBC Orion to LSEG's digital securities depository, so the bond can settle across two platforms (<a href="https://www.gov.uk/government/publications/update-on-the-digital-gilt-instrument-digit-pilot-issuance/update-on-the-digital-gilt-instrument-digit-pilot-issuance">GOV.UK</a>).</li>
+</ul>
+<p>Each of these connects two systems. The DBS–Kinexys link took a year from announcement to launch. A world of thousands of banks and dozens of ledgers would take decades to join this way, pair by pair.</p>
+<h2>What AFC does</h2>
+<p>Aros Financial Core (AFC) is built for the stretch of water between the islands. AFC is a process. It runs when an institution calls the Aros API contract to settle a transaction that crosses a system boundary.</p>
+<p>AFC does not hold, move or convert money. The licensed institutions on each side, which we call anchors, hold the funds and execute each leg on their own books. AFC coordinates the conditions. It checks that both legs are ready, lets them complete together and returns one confirmation of finality. If one leg cannot complete, neither is released.</p>
+<p>Every transaction arrives already screened. The institution that starts it runs KYC, AML and sanctions checks before the call. AFC does not replace those checks.</p>
+<p>The edges described above are the kinds of transactions AFC is designed for:</p>
+<ul>
+<li>a payment from one bank's tokenized network to a client of a bank outside it;</li>
+<li>same-day FX, or FX in currencies outside existing payment-versus-payment coverage;</li>
+<li>a repo or bond trade where cash and securities sit in different systems;</li>
+<li>a tokenized fund redemption paid out to an ordinary bank account.</li>
+</ul>
+<p>For the institution, the integration is made once, with AFC, instead of one bilateral bridge at a time. The platforms named in this post are examples of where those edges sit. They are not AFC partners.</p>
+<p>Institutions interested in a pilot can contact us through <a href="https://portal.arosfinancialcore.com">portal.arosfinancialcore.com</a>.</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.bis.org/publ/qtrpdf/r_qt2212i.htm">BIS Quarterly Review: FX settlement risk, an unsettled issue</a>, December 2022</li>
+<li><a href="https://www.cls-group.com/insights/innovation/report-reimagining-same-day-fx-exploring-the-case-for-additional-settlement-cycles-shapingfx-series">CLS: Reimagining same-day FX, ShapingFX series</a>, March 2025</li>
+<li><a href="https://bankofcanada.ca/wp-content/uploads/2024/10/cls-presentation.pdf">CLS presentation to the Bank of Canada</a>, October 2024</li>
+<li><a href="https://risk.lexisnexis.com/global/en/about-us/press-room/press-release/20261007-tifp-study">LexisNexis Risk Solutions: True Impact of Failed Payments 2026</a></li>
+<li><a href="https://cryptobriefing.com/jpmorgan-kinexys-blockchain-eight-currencies/">Kinexys expands to eight currencies, $4 trillion processed</a>, Crypto Briefing</li>
+<li><a href="https://s203.q4cdn.com/209299927/files/doc_news/Broadridges-Distributed-Ledger-Repo-Processes-8-0-Trillion-in-July-2026.pdf">Broadridge DLR processes $8.0 trillion in July 2026</a></li>
+<li><a href="https://www.citigroup.com/global/news/press-release/2025/citi-integrates-citi-token-services-with-24-7-usd-clearing-real-time-cross-border-payments-liquidity-management">Citi integrates Citi Token Services with 24/7 USD Clearing</a>, September 2025</li>
+<li><a href="https://www.gov.uk/government/publications/update-on-the-digital-gilt-instrument-digit-pilot-issuance/update-on-the-digital-gilt-instrument-digit-pilot-issuance">HM Treasury: update on the DIGIT pilot issuance</a>, July 2026</li>
+<li><a href="https://e27.co/partior-adds-deutsche-bank-as-strategic-investor-in-us80m-fundraise-20241127/">Partior adds Deutsche Bank as strategic investor</a>, e27</li>
+<li><a href="https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/11/20261102-5/">HKMA: Project Ensemble moves to 24/7 settlement in tokenised central bank money</a>, November 2026</li>
+<li><a href="https://www.coindesk.com/markets/2026/05/07/ripple-jpmorgan-settle-first-cross-border-tokenized-treasury-redemption-on-xrp-ledger">Ripple, JPMorgan settle first cross-border tokenized Treasury redemption</a>, CoinDesk, May 2026</li>
+<li><a href="https://cryptoslate.com/jpmorgan-mastercard-and-ripple-complete-cross-border-tokenized-treasury-settlement/">JPMorgan, Mastercard and Ripple complete cross-border tokenized Treasury settlement</a>, CryptoSlate</li>
+<li><a href="https://coinedition.com/jpmorgan-and-dbs-launch-24-7-cross-border-tokenized-dollar-transfers/">JPMorgan and DBS launch 24/7 cross-border tokenized dollar transfers</a>, Coin Edition, November 2026</li>
+</ul></div></div><div class="lang lang-ka" lang="ka"><h2 class="ptitle">სად არ არის გზა დღეს</h2><div class="pmeta">2026 წლის 6 დეკემბერი · Ketevan Arevadze</div><div class="prose"><p>საკუთარი ქსელების შიგნით უდიდესი საანგარიშსწორებო სისტემები კარგად მუშაობს. მათ შორის კი ფული ისევ ძველებურად მოძრაობს. ეს პოსტი განიხილავს, სად არის ეს ხარვეზები, იმ ციფრების გამოყენებით, რომლებიც თავად ინსტიტუციებმა გამოაქვეყნეს.</p>
+<h2>კუნძულები და მათ შორის ზღვა</h2>
+<p>ყოველი დიდი ფინანსური სისტემა კუნძულია. მის შიგნით ანგარიშსწორება სწრაფია და გარიგების ორივე ნაწილი ერთად მოძრაობს. J.P. Morgan-ის კლიენტები ერთმანეთს Kinexys-ზე მყისიერად უხდიან. CLS თავის წევრებს FX გარიგების ორივე მხარეს ერთდროულად უანგარიშსწორებს. Broadridge რეპოს მონაწილეებს შორის საკუთარ რეესტრზე ახორციელებს.</p>
+<p>როდესაც ტრანზაქციამ კუნძული უნდა დატოვოს, ის ღია ზღვაში ხვდება. იქ არ არსებობს საერთო ანგარიშსწორება და არც ავტომატური კოორდინაცია. არსებობს კორესპონდენტი ბანკები, ხელით მიცემული ინსტრუქციები, სატელეფონო ზარები, დახურვის დროები და ერთიდან სამ სამუშაო დღემდე ლოდინი. საათობით ერთმა მხარემ უკვე გადაიხადა, მეორემ კი ჯერ არ მიიღო.</p>
+<p>ამ ზღვას ყოველდღე ტრილიონობით დოლარი კვეთს. ამას აკეთებენ იმიტომ, რომ გადასასვლელად სხვა გზა არ არსებობს.</p>
+<h2>რა მასშტაბისაა ხარვეზი</h2>
+<p>სამი გამოქვეყნებული ციფრი მასშტაბს აჩვენებს.</p>
+<table>
+<thead>
+<tr>
+<th>მაჩვენებელი</th>
+<th>რას ზომავს</th>
+<th>წყარო</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$2.2 ტრილიონი დღეში</td>
+<td>FX გარიგებები, რომლებიც 2022 წლის აპრილში ანგარიშსწორების რისკის ქვეშ იყო, მიწოდებადი ბრუნვის დაახლოებით ერთი მესამედი. ერთი მხარე იხდის და შეიძლება მეორე ვალუტა ვერ მიიღოს.</td>
+<td><a href="https://www.bis.org/publ/qtrpdf/r_qt2212i.htm">BIS Quarterly Review, 2022 წლის დეკ.</a></td>
+</tr>
+<tr>
+<td>მინიმუმ $500 მილიარდი დღეში</td>
+<td>იმავე დღის FX, რომელიც ორმხრივად ანგარიშსწორდება, გადახდა-გადახდის-სანაცვლოდ დაცვის გარეშე, CLSSettlement-ის გარეთ</td>
+<td><a href="https://www.cls-group.com/insights/innovation/report-reimagining-same-day-fx-exploring-the-case-for-additional-settlement-cycles-shapingfx-series">CLS, ShapingFX, 2025 წლის მარ.</a></td>
+</tr>
+<tr>
+<td>10-დან 1</td>
+<td>ტრანსსასაზღვრო გადახდები, რომლებიც პირველივე მცდელობისას ვერ სრულდება; ფინანსური ინსტიტუციების მხოლოდ 2% აცხადებს თითქმის 100%-იან სრულად ავტომატურ (straight-through) დამუშავებას</td>
+<td><a href="https://risk.lexisnexis.com/global/en/about-us/press-room/press-release/20261007-tifp-study">LexisNexis Risk Solutions, 2026</a></td>
+</tr>
+</tbody>
+</table>
+<p>BIS-ის ეს ციფრი თითქმის ორმოცდაათი წლის შემდეგაა Bankhaus Herstatt-ის 1974 წლის კრახიდან, რამაც ამ რისკს სახელი დაარქვა. ის ბაზართან ერთად გაიზარდა და არ შემცირებულა.</p>
+<h2>სადაც ნაპირები ჩანს</h2>
+<p>ქვემოთ ჩამოთვლილი ყველა სისტემა მუშაობს და რამდენიმე მათგანი დიდია. აზრი ის არ არის, რომ ისინი ვერ ფუნქციონირებენ. თითოეული სადღაც მთავრდება და ტრანზაქციამ ამ ხაზს მიღმა უნდა გააგრძელოს გზა.</p>
+<table>
+<thead>
+<tr>
+<th>პლატფორმა</th>
+<th>რა მუშაობს შიგნით</th>
+<th>სად არის ნაპირი</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://cryptobriefing.com/jpmorgan-kinexys-blockchain-eight-currencies/">Kinexys by J.P. Morgan</a></td>
+<td>გაშვების შემდეგ დამუშავებულია $4 ტრილიონზე მეტი, დღეში $7 მილიარდზე მეტი, 8 ვალუტა</td>
+<td>ქსელს გარეთ მყოფი ბანკის კლიენტისთვის გადახდა: კორესპონდენტული საბანკო მომსახურება ან გამოყოფილი ორმხრივი კავშირი</td>
+</tr>
+<tr>
+<td><a href="https://bankofcanada.ca/wp-content/uploads/2024/10/cls-presentation.pdf">CLS</a></td>
+<td>გადახდა-გადახდის-სანაცვლოდ 18 ვალუტისთვის, 2024 წელს დღეში $7 ტრილიონზე მეტი</td>
+<td>იმავე დღის გარიგებები და 18 ვალუტის გარეთ მყოფი ვალუტები</td>
+</tr>
+<tr>
+<td><a href="https://s203.q4cdn.com/209299927/files/doc_news/Broadridges-Distributed-Ledger-Repo-Processes-8-0-Trillion-in-July-2026.pdf">Broadridge DLR</a></td>
+<td>საშუალოდ $365 მილიარდის რეპო დღეში, 2026 წლის ივლისი</td>
+<td>ფულადი ნაწილი ხშირად გირაოს ნაწილისგან განსხვავებულ სისტემაშია</td>
+</tr>
+<tr>
+<td><a href="https://www.citigroup.com/global/news/press-release/2025/citi-integrates-citi-token-services-with-24-7-usd-clearing-real-time-cross-border-payments-liquidity-management">Citi Token Services</a></td>
+<td>დაკავშირებულია 24/7 USD Clearing-თან, რომელსაც 40-ზე მეტ ბაზარზე 250-ზე მეტი ბანკი იყენებს</td>
+<td>Citi-ის ქსელს მიღმა ბოლო ნაწილი მიმღები ბანკის საკუთარ დამუშავებაზე გადის</td>
+</tr>
+<tr>
+<td><a href="https://www.gov.uk/government/publications/update-on-the-digital-gilt-instrument-digit-pilot-issuance/update-on-the-digital-gilt-instrument-digit-pilot-issuance">HSBC Orion</a></td>
+<td>$3.5 მილიარდზე მეტი ციფრული ობლიგაცია; არჩეულია დიდი ბრიტანეთის ციფრული გილტის პილოტისთვის, პირველი გამოშვება 2027 წლის 1-ლი კვარტლისთვის</td>
+<td>მყიდველი, რომლის ფულიც სხვა სისტემაშია; პილოტი ამისთვის LSEG-ის დეპოზიტართან კავშირს ამატებს</td>
+</tr>
+<tr>
+<td><a href="https://e27.co/partior-adds-deutsche-bank-as-strategic-investor-in-us80m-fundraise-20241127/">Partior</a></td>
+<td>მუშაობს USD, EUR და SGD-ში; Deutsche Bank შემოუერთდა EUR-ისა და USD-ის ანგარიშსწორების ბანკად</td>
+<td>კიდევ ათი ვალუტა დაგეგმილია და არ მუშაობს; ბანკები, რომლებიც წევრები არ არიან</td>
+</tr>
+<tr>
+<td><a href="https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/11/20261102-5/">HKMA EnsembleTX</a></td>
+<td>პილოტი 2025 წლის ნოემბრიდან; 24/7 ანგარიშსწორება ცენტრალური ბანკის ტოკენიზებულ ფულში 2026 წლის ნოემბრიდან</td>
+<td>ჰონკონგიდან გასული ნაწილები</td>
+</tr>
+</tbody>
+</table>
+<p>კანონზომიერება მეორდება. შიგნით ანგარიშსწორება კოორდინირებულია. საზღვარზე კოორდინაცია ისევ ადამიანებსა და შეტყობინებებზე გადადის.</p>
+<h2>ერთი გამოსყიდვა, ექვსი გადასვლა</h2>
+<p>2026 წლის 6 მაისს Ondo Finance-მა, J.P. Morgan-ის Kinexys-მა, Mastercard-მა და Ripple-მა დაასრულეს ის, რასაც ისინი ტოკენიზებული აშშ-ის სახაზინო ფონდის პირველ თითქმის რეალურ დროში ტრანსსასაზღვრო, ბანკთაშორის გამოსყიდვას უწოდებდნენ. ეს რეალური მიღწევა იყო. ის ასევე აჩვენებს, რამდენ მუშაობას მოითხოვს ერთი გადაკვეთა.</p>
+<ol>
+<li>Ripple-მა XRP Ledger-ზე თავისი OUSG-ის ნაწილი გამოისყიდა.</li>
+<li>Ondo-მ გამოსყიდვა დაამუშავა და ფიატური გადახდის ინსტრუქცია შექმნა.</li>
+<li>Mastercard-ის Multi-Token Network-მა ინსტრუქცია გადაამისამართა.</li>
+<li>Kinexys-მა ის მიიღო და Ondo-ს Blockchain Deposit Account-დან თანხა ჩამოწერა.</li>
+<li>J.P. Morgan-ის კორესპონდენტულმა საბანკო ქსელმა სახსრები საზღვარზე გადაიტანა.</li>
+<li>აშშ დოლარი Ripple-ის სინგაპურში არსებულ საბანკო ანგარიშზე შევიდა.</li>
+</ol>
+<p>ბლოკჩეინის ნაწილმა ხუთ წამზე ნაკლები დრო მოითხოვა. ფულადი ნაწილი მაინც კორესპონდენტული საბანკო მომსახურებით გავიდა, ხოლო მარშრუტისთვის ამ ერთ პილოტზე ოთხი ცალკეული კომპანიის შეთანხმება იყო საჭირო (<a href="https://www.coindesk.com/markets/2026/05/07/ripple-jpmorgan-settle-first-cross-border-tokenized-treasury-redemption-on-xrp-ledger">CoinDesk</a>, <a href="https://cryptoslate.com/jpmorgan-mastercard-and-ripple-complete-cross-border-tokenized-treasury-settlement/">CryptoSlate</a>).</p>
+<p>პილოტი ადასტურებს, რომ გზის აშენება შესაძლებელია. ის ასევე აჩვენებს, რომ დღეს თითოეული გზა ხელით, ნაწილებისგან, ერთი შემთხვევისთვის არის აწყობილი.</p>
+<h2>ხიდები შენდება, თითო წყვილი ერთდროულად</h2>
+<p>ინდუსტრია ხარვეზს ხედავს და მასზე მუშაობს. სამი ბოლოდროინდელი მაგალითი:</p>
+<ul>
+<li>2026 წლის 16 ნოემბერს DBS-მა და Kinexys-მა გაუშვეს ტოკენიზებული აშშ დოლარის დეპოზიტების 24/7 გადარიცხვები სინგაპურსა და აშშ-ს შორის, ანგარიშსწორებას კი Partior კოორდინაციას უწევს. პირველი კლიენტი Ant International-ია (<a href="https://coinedition.com/jpmorgan-and-dbs-launch-24-7-cross-border-tokenized-dollar-transfers/">Coin Edition</a>).</li>
+<li>2026 წლის 2 ნოემბერს HKMA-მ EnsembleTX ცენტრალური ბანკის ტოკენიზებულ ფულში 24/7 ბანკთაშორის ანგარიშსწორებაზე გადაიყვანა (<a href="https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/11/20261102-5/">HKMA</a>).</li>
+<li>დიდი ბრიტანეთის ციფრული გილტის პილოტი HSBC Orion-ს LSEG-ის ციფრული ფასიანი ქაღალდების დეპოზიტართან დააკავშირებს, რათა ობლიგაციის ანგარიშსწორება ორ პლატფორმაზე შეიძლებოდეს (<a href="https://www.gov.uk/government/publications/update-on-the-digital-gilt-instrument-digit-pilot-issuance/update-on-the-digital-gilt-instrument-digit-pilot-issuance">GOV.UK</a>).</li>
+</ul>
+<p>თითოეული ეს კავშირი ორ სისტემას აერთიანებს. DBS–Kinexys-ის კავშირს გამოცხადებიდან გაშვებამდე ერთი წელი დასჭირდა. ათასობით ბანკისა და ათეულობით რეესტრის სამყაროს ასე, წყვილ-წყვილად დაკავშირებას ათწლეულები დასჭირდებოდა.</p>
+<h2>რას აკეთებს AFC</h2>
+<p>Aros Financial Core (AFC) აგებულია კუნძულებს შორის წყლის მონაკვეთისთვის. AFC არის პროცესი. ის ირთვება, როდესაც ინსტიტუცია Aros API კონტრაქტს იძახებს იმ ტრანზაქციის დასარეგულირებლად, რომელიც სისტემის საზღვარს კვეთს.</p>
+<p>AFC არ ინახავს, არ გადაიტანს და არ აკონვერტირებს ფულს. თითოეული მხარის ლიცენზირებული ინსტიტუციები, რომლებსაც ჩვენ ანკერებს ვუწოდებთ, ინახავენ სახსრებს და ყოველ ნაწილს საკუთარ ბუღალტრულ აღრიცხვაში ასრულებენ. AFC კოორდინაციას უწევს პირობებს. ის ამოწმებს, რომ ორივე ნაწილი მზადაა, საშუალებას აძლევს მათ ერთად დასრულდნენ და აბრუნებს საბოლოობის ერთ დადასტურებას. თუ ერთი ნაწილის დასრულება შეუძლებელია, არც ერთი არ გათავისუფლდება.</p>
+<p>ყველა ტრანზაქცია უკვე გადამოწმებული მოდის. ინსტიტუცია, რომელიც მას იწყებს, გამოძახებამდე ახორციელებს KYC, AML და სანქციების შემოწმებებს. AFC ამ შემოწმებებს არ ცვლის.</p>
+<p>ზემოთ აღწერილი ნაპირები იმ ტიპის ტრანზაქციებია, რომლებისთვისაც AFC შექმნილია:</p>
+<ul>
+<li>გადახდა ერთი ბანკის ტოკენიზებული ქსელიდან მის გარეთ მყოფი ბანკის კლიენტისთვის;</li>
+<li>იმავე დღის FX ან FX იმ ვალუტებში, რომლებიც არსებული გადახდა-გადახდის-სანაცვლოდ დაფარვის გარეთაა;</li>
+<li>რეპოს ან ობლიგაციის გარიგება, სადაც ფული და ფასიანი ქაღალდები სხვადასხვა სისტემაშია;</li>
+<li>ტოკენიზებული ფონდის გამოსყიდვა, რომელიც ჩვეულებრივ საბანკო ანგარიშზე გადაირიცხება.</li>
+</ul>
+<p>ინსტიტუციისთვის ინტეგრაცია ერთხელ კეთდება, AFC-თან, ერთდროულად ერთი ორმხრივი ხიდის ნაცვლად. ამ პოსტში დასახელებული პლატფორმები იმის მაგალითებია, თუ სად მდებარეობს ეს ნაპირები. ისინი AFC-ის პარტნიორები არ არიან.</p>
+<p>პილოტით დაინტერესებულ ინსტიტუციებს შეუძლიათ დაგვიკავშირდნენ მისამართზე <a href="https://portal.arosfinancialcore.com">portal.arosfinancialcore.com</a>.</p>
+<h2>წყაროები</h2>
+<ul>
+<li><a href="https://www.bis.org/publ/qtrpdf/r_qt2212i.htm">BIS Quarterly Review: FX settlement risk, an unsettled issue</a>, 2022 წლის დეკემბერი</li>
+<li><a href="https://www.cls-group.com/insights/innovation/report-reimagining-same-day-fx-exploring-the-case-for-additional-settlement-cycles-shapingfx-series">CLS: Reimagining same-day FX, ShapingFX series</a>, 2025 წლის მარტი</li>
+<li><a href="https://bankofcanada.ca/wp-content/uploads/2024/10/cls-presentation.pdf">CLS presentation to the Bank of Canada</a>, 2024 წლის ოქტომბერი</li>
+<li><a href="https://risk.lexisnexis.com/global/en/about-us/press-room/press-release/20261007-tifp-study">LexisNexis Risk Solutions: True Impact of Failed Payments 2026</a></li>
+<li><a href="https://cryptobriefing.com/jpmorgan-kinexys-blockchain-eight-currencies/">Kinexys expands to eight currencies, $4 trillion processed</a>, Crypto Briefing</li>
+<li><a href="https://s203.q4cdn.com/209299927/files/doc_news/Broadridges-Distributed-Ledger-Repo-Processes-8-0-Trillion-in-July-2026.pdf">Broadridge DLR processes $8.0 trillion in July 2026</a></li>
+<li><a href="https://www.citigroup.com/global/news/press-release/2025/citi-integrates-citi-token-services-with-24-7-usd-clearing-real-time-cross-border-payments-liquidity-management">Citi integrates Citi Token Services with 24/7 USD Clearing</a>, 2025 წლის სექტემბერი</li>
+<li><a href="https://www.gov.uk/government/publications/update-on-the-digital-gilt-instrument-digit-pilot-issuance/update-on-the-digital-gilt-instrument-digit-pilot-issuance">HM Treasury: update on the DIGIT pilot issuance</a>, 2026 წლის ივლისი</li>
+<li><a href="https://e27.co/partior-adds-deutsche-bank-as-strategic-investor-in-us80m-fundraise-20241127/">Partior adds Deutsche Bank as strategic investor</a>, e27</li>
+<li><a href="https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/11/20261102-5/">HKMA: Project Ensemble moves to 24/7 settlement in tokenised central bank money</a>, 2026 წლის ნოემბერი</li>
+<li><a href="https://www.coindesk.com/markets/2026/05/07/ripple-jpmorgan-settle-first-cross-border-tokenized-treasury-redemption-on-xrp-ledger">Ripple, JPMorgan settle first cross-border tokenized Treasury redemption</a>, CoinDesk, 2026 წლის მაისი</li>
+<li><a href="https://cryptoslate.com/jpmorgan-mastercard-and-ripple-complete-cross-border-tokenized-treasury-settlement/">JPMorgan, Mastercard and Ripple complete cross-border tokenized Treasury settlement</a>, CryptoSlate</li>
+<li><a href="https://coinedition.com/jpmorgan-and-dbs-launch-24-7-cross-border-tokenized-dollar-transfers/">JPMorgan and DBS launch 24/7 cross-border tokenized dollar transfers</a>, Coin Edition, 2026 წლის ნოემბერი</li>
+</ul></div></div></template></article><article class="glowcard pcard reveal d2" id="national-payment-rails" data-ka="1"><button class="phead" type="button" aria-haspopup="dialog"><span class="rtag"><span class="lang lang-en inl">6 December 2026 · AFC · Interoperability · Regulation · EN / KA</span><span class="lang lang-ka inl" lang="ka">2026 წლის 6 დეკემბერი · AFC · ინტეროპერაბელურობა · რეგულირება · EN / KA</span></span><h3><span class="lang lang-en inl">National payment rails are multiplying. The links between them are not.</span><span class="lang lang-ka inl" lang="ka">ეროვნული გადახდის სისტემები მრავლდება. მათ შორის კავშირები — არა.</span></h3><p><span class="lang lang-en inl">Governments from Brazil to Kazakhstan are building their own payment and digital-money systems. This post reviews what is public about each one, and where the open question sits: moving value from one system to another.</span><span class="lang lang-ka inl" lang="ka">ბრაზილიიდან ყაზახეთამდე მთავრობები საკუთარ გადახდისა და ციფრული ფულის სისტემებს აშენებენ. ეს პოსტი მიმოიხილავს, რა არის ცნობილი თითოეულის შესახებ და სად დგას ღია კითხვა: ღირებულების ერთი სისტემიდან მეორეში გადატანა.</span></p><span class="go"><span class="lang lang-en inl">Read here</span><span class="lang lang-ka inl" lang="ka">წაიკითხეთ აქ</span><i aria-hidden="true"></i></span></button><template class="pfull"><div class="lang lang-en on"><h2 class="ptitle">National payment rails are multiplying. The links between them are not.</h2><div class="pmeta">6 December 2026 · Ketevan Arevadze</div><div class="prose"><p>Governments are building their own payment and digital-money systems. Each project is serious, and each is designed around its own jurisdiction. This post reviews what is public about several of them. All facts are as of December 2026 and come from the sources listed at the end. Where sources disagree, the text says so.</p>
+<h2>BRICS: different systems, no common currency</h2>
+<p>The payment systems of the BRICS countries are technologically different: India's UPI, Brazil's Pix, Russia's Mir and SBP, and the Chinese systems. They also run under different regulatory regimes. A single BRICS currency is considered politically out of reach in the short term, because the economies differ and there is no fiscal union. BRICS Pay is described by its authors as a decentralized system for cross-border financial messaging. At the BRICS summit in New Delhi in September 2026, cross-border payments were on the agenda, and press reports say BRICS Pay is not yet fully operational (<a href="https://www.aljazeera.com/news/2026/9/16/what-is-brics-pay-and-can-it-rival-the-wests-swift-payments-system">Al Jazeera</a>). Messaging moves instructions. Moving the value itself between such systems is a separate question.</p>
+<h2>China: mBridge connects central banks</h2>
+<p>Project mBridge reached the minimum viable product stage in mid-2024, and the BIS handed the project to its participants in October 2024. It connects central banks for real-time cross-border exchange of central bank digital currency. The core participants are the central banks of mainland China, Hong Kong, Thailand and the UAE. Saudi Arabia, which joined in 2024, has been reported to have withdrawn, and the Bank of Mongolia says it joined as a full member in June 2026. In January 2026, Reuters, citing Atlantic Council data, reported more than 4,000 cross-border transactions worth about $55.5 billion, roughly 95% of it in the digital yuan. It is a central-bank-centred model. How commercial banks and companies reach it is a separate matter.</p>
+<h2>Brazil: Drex and programmable payments</h2>
+<p>The Central Bank of Brazil has been developing Drex, its digital currency, with an emphasis on programmability and smart contracts. Pilot projects ran into data-privacy challenges. According to press reports, in late 2025 the Central Bank shut down the original pilot platform and removed distributed ledger technology from the first phase. A new design is being defined, and there is no public date for use by individuals.</p>
+<h2>UAE: a programme to rebuild the payment stack</h2>
+<p>The Central Bank of the UAE is running a Financial Infrastructure Transformation programme. It covers a domestic card scheme (Jaywan), an instant payments platform (Aani) and a digital dirham, which is being rolled out in phases during 2026. Sources differ on how far the retail launch has progressed. Its rules on stablecoins favor dirham-backed stablecoins and tokenized deposits over algorithmic or foreign ones.</p>
+<h2>Turkey: the Digital Lira, and licensing</h2>
+<p>The Central Bank of Turkey ran the second phase of its Digital Lira project, focused on programmable payments and offline use. In August 2026 it was reported to have cleared 23 private-sector projects for a live sandbox. A 2024 law (No. 7518) requires licensing of crypto-asset service providers and the segregation of client assets.</p>
+<h2>Kazakhstan and Uzbekistan</h2>
+<p>The National Bank of Kazakhstan gave the Digital Tenge legal status in January 2026 and, according to Kazinform, it became an official form of the national currency from 18 July 2026. Its design puts strong emphasis on programmability for government spending, for example making sure that funds for a railway are spent only on building materials. A regulatory sandbox operates in the Astana International Financial Centre. Uzbekistan requires crypto trading to run on licensed domestic platforms, and crypto cards have been approved at local banks.</p>
+<h2>Georgia</h2>
+<p>Georgia has a registration regime for virtual asset service providers aligned with EU and FATF standards. The National Bank of Georgia has launched an AI sandbox in its regulatory laboratory, and is piloting a digital lari with Ripple as its technology partner.</p>
+<h2>United States</h2>
+<p>The GENIUS Act of 2025 sets a federal standard for payment stablecoins. Non-bank entities may issue them, subject to capital and liquidity standards. On 21 October 2026 the OCC issued the first final rule implementing the Act, effective 18 January 2027. Anti-money-laundering and sanctions rules are being set separately with the Treasury (<a href="https://theblock.co/news/regulation/2026-10-21-occ-final-rule-implementing-trump-signed-genius-act-421470">The Block</a>). An industry study led by U.S. banks has also looked at a regulated settlement platform on shared ledger technology.</p>
+<h2>What these projects have in common</h2>
+<p>Each one is built for its own jurisdiction, with its own rules, its own regulator and its own technical design. That is how it should be. It also means that a transaction between two of them still has to cross a boundary between systems, which is the question our previous post, "Where there is no road today", looks at.</p>
+<h2>What AFC does</h2>
+<p>Aros Financial Core (AFC) is a process. It runs when an institution calls the Aros API contract to settle a transaction that crosses a system boundary.</p>
+<p>AFC does not hold, move or convert money. The licensed institutions on each side hold the funds and execute each leg on their own books. AFC coordinates the conditions: it checks that both legs are ready, lets them complete together and returns one confirmation of finality. If one leg cannot complete, neither is released.</p>
+<p>AFC does not take a position on any country's rules. Every transaction arrives already screened: the institution that starts it runs KYC, AML and sanctions checks before the call, under the requirements of its own regulator. The systems named in this post are examples of national projects. They are not AFC partners.</p>
+<p>Institutions interested in a pilot can contact us through <a href="https://portal.arosfinancialcore.com">portal.arosfinancialcore.com</a>.</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.bis.org/about/bisih/topics/cbdc/mcbdc_bridge.htm">Project mBridge reached minimum viable product stage</a>, Bank for International Settlements</li>
+<li><a href="https://www.tandfonline.com/doi/full/10.1080/2833115X.2025.2539714">Reshaping state-finance-tech nexus through central bank digital currencies: the case of the mBridge project</a>, 2025</li>
+<li><a href="https://www.gisreportsonline.com/r/brics-payment-system/">BRICS making progress on payment system</a>, GIS Reports</li>
+<li><a href="https://www.brics-pay.com/">BRICS Pay: Decentralized Cross-Border Payments for BRICS+</a></li>
+<li><a href="https://docs.brics-pay.com/BRICS_DCMS_Tech_Doc.pdf">BRICS Pay technical documentation</a></li>
+<li><a href="https://www.aljazeera.com/news/2026/9/16/what-is-brics-pay-and-can-it-rival-the-wests-swift-payments-system">What is BRICS Pay, and can it rival the West's SWIFT payments system?</a>, Al Jazeera, September 2026</li>
+<li><a href="https://www.theblock.co/news/ecosystems/2026-01-17-china-led-cross-border-cbdc-platform-mbridge-surges-past-55-billion-in-transaction-volume-reuters-386057">China-led cross-border CBDC platform mBridge surges past $55 billion in transaction volume</a>, The Block, citing Reuters, January 2026</li>
+<li><a href="https://www.mongolbank.mn/en/r/12448">Bank of Mongolia joins the mBridge Project</a></li>
+<li><a href="https://cointelegraph.com/news/saudi-arabia-exits-china-backed-mbridge-cbdc-project-ft">Saudi Arabia exits China-backed mBridge CBDC project</a>, Cointelegraph</li>
+<li><a href="https://www.bcb.gov.br/en/financialstability/faq-drex">FAQ: Drex, the digital Brazilian real</a>, Banco Central do Brasil</li>
+<li><a href="https://www.serasa.com.br/blog/o-que-aconteceu-drex/">O que aconteceu com o Drex</a>, Serasa</li>
+<li><a href="https://www.globalgovernmentfintech.com/brazil-cbdc-drex-data-privacy-pilot-testing-phase-two/">Brazil's CBDC strives to overcome data-privacy 'obstacle' as pilot tests evolve</a></li>
+<li><a href="https://www.centralbank.ae/media/ot5dmbfl/cbuae-publishes-comprehensive-report-on-progress-made-towards-issuing-the-digital-dirham-en.pdf">CBUAE publishes comprehensive report on progress made towards issuing the "Digital Dirham"</a></li>
+<li><a href="https://www.khaleejtimes.com/business/finance/digital-dirham-set-to-transform-uaes-payment-ecosystem-with-secure-innovative-features">Digital Dirham set to transform UAE's payment ecosystem</a>, Khaleej Times, 2026</li>
+<li><a href="https://aep.ae/en/news-media/press-releasesarticles/cbuae-launches-a-financial-infrastructure-transformation-programme-to-accelerate-the-digital-transformation-of-the-financial-services-sector/">CBUAE launches a Financial Infrastructure Transformation Programme</a>, Al Etihad Payments</li>
+<li><a href="https://www.trmlabs.com/reports-and-whitepapers/global-crypto-policy-review-outlook-2025-26">Global Crypto Policy Review Outlook 2025/26</a>, TRM Labs</li>
+<li><a href="https://www.paturkey.com/news/2025/digital-turkish-lira-advances-phase-two-report-highlights-25542/">Digital Turkish Lira advances: Phase Two report highlights</a></li>
+<li><a href="https://www.techtimes.com/articles/322787/20260803/turkey-advances-digital-lira-live-sandbox-programmable-payments-among-five-categories">Turkey advances digital lira with live sandbox</a>, TechTimes, August 2026</li>
+<li><a href="https://www.admdlaw.com/the-legal-regime-of-crypto-assets-in-turkey-and-the-role-of-regulatory-institutions/">The legal regime of crypto assets in Turkey and the role of regulatory institutions</a></li>
+<li><a href="https://astanatimes.com/2025/10/how-digital-tenge-could-start-changing-life-in-kazakhstan-next-year/">How Digital Tenge could start changing life in Kazakhstan next year</a>, The Astana Times</li>
+<li><a href="https://qazinform.com/news/kazakhstan-to-officially-launch-digital-tenge-on-july-18-4b6c0b">Kazakhstan to officially launch digital tenge on July 18</a>, Kazinform</li>
+<li><a href="https://coingeek.com/uzbekistan-2-banks-approved-to-transact-digital-currency-cards/">Uzbekistan: 2 banks approved to transact digital currency cards</a>, CoinGeek</li>
+<li><a href="https://gofaizen-sherle.com/crypto-license/georgia">How to get a crypto (VASP) license in Georgia</a></li>
+<li><a href="https://nbg.gov.ge/en/media/news/the-national-bank-of-georgia-launches-a-pilot-project-for-an-a-i-sandbox-within-its-regul">The National Bank of Georgia launches a pilot project for an A.I. sandbox</a></li>
+<li><a href="https://www.retailbankerinternational.com/news/national-bank-of-georgia-partners-with-ripple/">Ripple will be the technology partner for NBG Digital Lari pilot</a>, Retail Banker International</li>
+<li><a href="https://www.congress.gov/bill/119th-congress/senate-bill/1582/text">S.1582, GENIUS Act, 119th Congress</a></li>
+<li><a href="https://www.stlouisfed.org/on-the-economy/2025/dec/regulated-payment-stablecoins-become-reality-us">Regulated payment stablecoins become a reality in the U.S.</a>, St. Louis Fed</li>
+<li><a href="https://www.about.us.hsbc.com/newsroom/press-releases/us-financial-services-industry-study-demonstrates-feasibility">U.S. financial services industry study demonstrates feasibility of a regulated digital asset settlement platform</a>, HSBC USA</li>
+</ul></div></div><div class="lang lang-ka" lang="ka"><h2 class="ptitle">ეროვნული გადახდის სისტემები მრავლდება. მათ შორის კავშირები — არა.</h2><div class="pmeta">2026 წლის 6 დეკემბერი · Ketevan Arevadze</div><div class="prose"><p>მთავრობები საკუთარ გადახდისა და ციფრული ფულის სისტემებს აშენებენ. თითოეული პროექტი სერიოზულია და თითოეული საკუთარი იურისდიქციის გარშემოა შექმნილი. ეს პოსტი მიმოიხილავს, რა არის ცნობილი მათგან რამდენიმეზე. ყველა ფაქტი 2026 წლის დეკემბრის მდგომარეობითაა და ეფუძნება ბოლოში ჩამოთვლილ წყაროებს. სადაც წყაროები ერთმანეთს არ ემთხვევა, ტექსტში ეს აღნიშნულია.</p>
+<h2>BRICS: განსხვავებული სისტემები, საერთო ვალუტის გარეშე</h2>
+<p>BRICS-ის ქვეყნების გადახდის სისტემები ტექნოლოგიურად განსხვავებულია: ინდოეთის UPI, ბრაზილიის Pix, რუსეთის Mir და SBP და ჩინური სისტემები. ისინი ასევე განსხვავებული მარეგულირებელი რეჟიმების პირობებში მუშაობენ. BRICS-ის ერთიანი ვალუტა მოკლევადიან პერსპექტივაში პოლიტიკურად მიუღწეველად ითვლება, რადგან ეკონომიკები განსხვავდება და ფისკალური კავშირი არ არსებობს. BRICS Pay-ს მისი ავტორები აღწერენ, როგორც ტრანსსასაზღვრო ფინანსური შეტყობინებების გაცვლის დეცენტრალიზებულ სისტემას. 2026 წლის სექტემბერში ნიუ-დელიში გამართულ BRICS-ის სამიტზე ტრანსსასაზღვრო გადახდები დღის წესრიგში იყო, ხოლო პრესის ცნობით, BRICS Pay ჯერ სრულად არ ფუნქციონირებს (<a href="https://www.aljazeera.com/news/2026/9/16/what-is-brics-pay-and-can-it-rival-the-wests-swift-payments-system">Al Jazeera</a>). შეტყობინებები ინსტრუქციებს გადააქვს. თავად ღირებულების გადატანა ასეთ სისტემებს შორის ცალკე საკითხია.</p>
+<h2>ჩინეთი: mBridge აკავშირებს ცენტრალურ ბანკებს</h2>
+<p>პროექტი mBridge მინიმალური სიცოცხლისუნარიანი პროდუქტის ეტაპს 2024 წლის შუა რიცხვებში მიაღწია, ხოლო BIS-მა პროექტი 2024 წლის ოქტომბერში მონაწილეებს გადასცა. ის აკავშირებს ცენტრალურ ბანკებს ცენტრალური ბანკის ციფრული ვალუტის რეალურ დროში ტრანსსასაზღვრო გაცვლისთვის. ძირითადი მონაწილეები არიან კონტინენტური ჩინეთის, ჰონკონგის, ტაილანდისა და გაერთიანებული არაბთა საემიროების ცენტრალური ბანკები. საუდის არაბეთი, რომელიც 2024 წელს შეუერთდა, გავრცელებული ინფორმაციით, გავიდა, ხოლო მონღოლეთის ბანკი აცხადებს, რომ 2026 წლის ივნისში სრულუფლებიან წევრად შეუერთდა. 2026 წლის იანვარში Reuters-მა, Atlantic Council-ის მონაცემებზე დაყრდნობით, 4,000-ზე მეტი ტრანსსასაზღვრო ტრანზაქციის შესახებ გაავრცელა ინფორმაცია, დაახლოებით $55.5 მილიარდის ღირებულების, რომლის დაახლოებით 95% ციფრულ იუანზე მოდიოდა. ეს ცენტრალურ ბანკზე ორიენტირებული მოდელია. როგორ იღებენ მასზე წვდომას კომერციული ბანკები და კომპანიები, ცალკე საკითხია.</p>
+<h2>ბრაზილია: Drex და პროგრამირებადი გადახდები</h2>
+<p>ბრაზილიის ცენტრალური ბანკი ავითარებს Drex-ს, თავის ციფრულ ვალუტას, პროგრამირებადობისა და სმარტ-კონტრაქტების აქცენტით. საპილოტო პროექტებს მონაცემთა კონფიდენციალურობის გამოწვევები შეექმნა. პრესის ცნობით, 2025 წლის ბოლოს ცენტრალურმა ბანკმა თავდაპირველი საპილოტო პლატფორმა დახურა და განაწილებული რეესტრის ტექნოლოგია პირველი ფაზიდან ამოიღო. განისაზღვრება ახალი დიზაინი და ფიზიკური პირებისთვის გამოყენების საჯარო თარიღი არ არსებობს.</p>
+<h2>გაერთიანებული არაბთა საემიროები: გადახდების ინფრასტრუქტურის გადაკეთების პროგრამა</h2>
+<p>გაერთიანებული არაბთა საემიროების ცენტრალური ბანკი ახორციელებს ფინანსური ინფრასტრუქტურის ტრანსფორმაციის პროგრამას. ის მოიცავს ეროვნულ საბარათე სქემას (Jaywan), მყისიერი გადახდების პლატფორმას (Aani) და ციფრულ დირჰამს, რომელიც 2026 წლის განმავლობაში ეტაპობრივად ინერგება. წყაროები განსხვავდებიან იმაში, თუ რამდენად წინ წავიდა საცალო გაშვება. სტეიბლკოინებთან დაკავშირებული მისი წესები უპირატესობას ანიჭებს დირჰამით უზრუნველყოფილ სტეიბლკოინებსა და ტოკენიზებულ დეპოზიტებს ალგორითმულ ან უცხოურ სტეიბლკოინებთან შედარებით.</p>
+<h2>თურქეთი: ციფრული ლირა და ლიცენზირება</h2>
+<p>თურქეთის ცენტრალურმა ბანკმა ციფრული ლირის პროექტის მეორე ფაზა განახორციელა, პროგრამირებად გადახდებსა და ოფლაინ გამოყენებაზე აქცენტით. 2026 წლის აგვისტოში, ცნობით, მან კერძო სექტორის 23 პროექტს მისცა ნებართვა ცოცხალ სანდბოქსში. 2024 წლის კანონი (No. 7518) მოითხოვს კრიპტოაქტივების მომსახურების პროვაიდერების ლიცენზირებას და კლიენტების აქტივების გამიჯვნას.</p>
+<h2>ყაზახეთი და უზბეკეთი</h2>
+<p>ყაზახეთის ეროვნულმა ბანკმა ციფრულ თენგეს 2026 წლის იანვარში მიანიჭა სამართლებრივი სტატუსი და, Kazinform-ის ცნობით, 2026 წლის 18 ივლისიდან ის ეროვნული ვალუტის ოფიციალურ ფორმად იქცა. მისი დიზაინი დიდ აქცენტს აკეთებს სახელმწიფო ხარჯების პროგრამირებადობაზე, მაგალითად იმის უზრუნველყოფაზე, რომ რკინიგზისთვის განკუთვნილი სახსრები მხოლოდ სამშენებლო მასალებზე დაიხარჯოს. ასტანის საერთაშორისო ფინანსურ ცენტრში მოქმედებს რეგულაციური სანდბოქსი. უზბეკეთი მოითხოვს, რომ კრიპტოვაჭრობა ლიცენზირებულ ადგილობრივ პლატფორმებზე წარიმართოს, ხოლო კრიპტობარათები ადგილობრივ ბანკებში დამტკიცებულია.</p>
+<h2>საქართველო</h2>
+<p>საქართველოში მოქმედებს ვირტუალური აქტივების მომსახურების პროვაიდერების რეგისტრაციის რეჟიმი, რომელიც ევროკავშირისა და FATF-ის სტანდარტებს შეესაბამება. საქართველოს ეროვნულმა ბანკმა საკუთარ მარეგულირებელ ლაბორატორიაში გაუშვა AI სანდბოქსი და საპილოტო რეჟიმში ამოწმებს ციფრულ ლარს, სადაც ტექნოლოგიური პარტნიორი Ripple-ია.</p>
+<h2>ამერიკის შეერთებული შტატები</h2>
+<p>2025 წლის GENIUS Act ადგენს გადახდის სტეიბლკოინების ფედერალურ სტანდარტს. მათი გამოშვება არასაბანკო პირებსაც შეუძლიათ, კაპიტალისა და ლიკვიდურობის სტანდარტების დაცვით. 2026 წლის 21 ოქტომბერს OCC-მ გამოსცა პირველი საბოლოო წესი ამ აქტის განსახორციელებლად, რომელიც 2027 წლის 18 იანვარს ამოქმედდება. ფულის გათეთრების საწინააღმდეგო და სანქციების წესები ცალკე, ხაზინასთან ერთად დგინდება (<a href="https://theblock.co/news/regulation/2026-10-21-occ-final-rule-implementing-trump-signed-genius-act-421470">The Block</a>). აშშ-ის ბანკების ხელმძღვანელობით ჩატარებულმა დარგობრივმა კვლევამაც განიხილა გაზიარებული რეესტრის ტექნოლოგიაზე დაფუძნებული მარეგულირებელი ანგარიშსწორების პლატფორმა.</p>
+<h2>რა აქვთ ამ პროექტებს საერთო</h2>
+<p>თითოეული აგებულია საკუთარი იურისდიქციისთვის, საკუთარი წესებით, საკუთარი მარეგულირებლითა და საკუთარი ტექნიკური დიზაინით. ასეც უნდა იყოს. ეს ასევე ნიშნავს, რომ მათ შორის ტრანზაქციამ მაინც უნდა გადაკვეთოს სისტემებს შორის მიჯნა, რასაც ჩვენი წინა პოსტი, „სად არ არის გზა დღეს“, განიხილავს.</p>
+<h2>რას აკეთებს AFC</h2>
+<p>Aros Financial Core (AFC) არის პროცესი. ის ირთვება, როდესაც ინსტიტუცია Aros API კონტრაქტს იძახებს იმ ტრანზაქციის დასარეგულირებლად, რომელიც სისტემის საზღვარს კვეთს.</p>
+<p>AFC არ ინახავს, არ გადაიტანს და არ აკონვერტირებს ფულს. თითოეული მხარის ლიცენზირებული ინსტიტუციები ინახავენ სახსრებს და ყოველ ნაწილს საკუთარ ბუღალტრულ აღრიცხვაში ასრულებენ. AFC კოორდინაციას უწევს პირობებს: ამოწმებს, რომ ორივე ნაწილი მზადაა, საშუალებას აძლევს მათ ერთად დასრულდნენ და აბრუნებს საბოლოობის ერთ დადასტურებას. თუ ერთი ნაწილის დასრულება შეუძლებელია, არც ერთი არ გათავისუფლდება.</p>
+<p>AFC არ იკავებს პოზიციას არც ერთი ქვეყნის წესებთან დაკავშირებით. ყველა ტრანზაქცია უკვე გადამოწმებული მოდის: ინსტიტუცია, რომელიც მას იწყებს, გამოძახებამდე ახორციელებს KYC, AML და სანქციების შემოწმებებს, საკუთარი მარეგულირებლის მოთხოვნების შესაბამისად. ამ პოსტში დასახელებული სისტემები ეროვნული პროექტების მაგალითებია. ისინი AFC-ის პარტნიორები არ არიან.</p>
+<p>პილოტით დაინტერესებულ ინსტიტუციებს შეუძლიათ დაგვიკავშირდნენ მისამართზე <a href="https://portal.arosfinancialcore.com">portal.arosfinancialcore.com</a>.</p>
+<h2>წყაროები</h2>
+<ul>
+<li><a href="https://www.bis.org/about/bisih/topics/cbdc/mcbdc_bridge.htm">Project mBridge reached minimum viable product stage</a>, Bank for International Settlements</li>
+<li><a href="https://www.tandfonline.com/doi/full/10.1080/2833115X.2025.2539714">Reshaping state-finance-tech nexus through central bank digital currencies: the case of the mBridge project</a>, 2025</li>
+<li><a href="https://www.gisreportsonline.com/r/brics-payment-system/">BRICS making progress on payment system</a>, GIS Reports</li>
+<li><a href="https://www.brics-pay.com/">BRICS Pay: Decentralized Cross-Border Payments for BRICS+</a></li>
+<li><a href="https://docs.brics-pay.com/BRICS_DCMS_Tech_Doc.pdf">BRICS Pay technical documentation</a></li>
+<li><a href="https://www.aljazeera.com/news/2026/9/16/what-is-brics-pay-and-can-it-rival-the-wests-swift-payments-system">What is BRICS Pay, and can it rival the West's SWIFT payments system?</a>, Al Jazeera, 2026 წლის სექტემბერი</li>
+<li><a href="https://www.theblock.co/news/ecosystems/2026-01-17-china-led-cross-border-cbdc-platform-mbridge-surges-past-55-billion-in-transaction-volume-reuters-386057">China-led cross-border CBDC platform mBridge surges past $55 billion in transaction volume</a>, The Block, Reuters-ზე დაყრდნობით, 2026 წლის იანვარი</li>
+<li><a href="https://www.mongolbank.mn/en/r/12448">Bank of Mongolia joins the mBridge Project</a></li>
+<li><a href="https://cointelegraph.com/news/saudi-arabia-exits-china-backed-mbridge-cbdc-project-ft">Saudi Arabia exits China-backed mBridge CBDC project</a>, Cointelegraph</li>
+<li><a href="https://www.bcb.gov.br/en/financialstability/faq-drex">FAQ: Drex, the digital Brazilian real</a>, Banco Central do Brasil</li>
+<li><a href="https://www.serasa.com.br/blog/o-que-aconteceu-drex/">O que aconteceu com o Drex</a>, Serasa</li>
+<li><a href="https://www.globalgovernmentfintech.com/brazil-cbdc-drex-data-privacy-pilot-testing-phase-two/">Brazil's CBDC strives to overcome data-privacy 'obstacle' as pilot tests evolve</a></li>
+<li><a href="https://www.centralbank.ae/media/ot5dmbfl/cbuae-publishes-comprehensive-report-on-progress-made-towards-issuing-the-digital-dirham-en.pdf">CBUAE publishes comprehensive report on progress made towards issuing the "Digital Dirham"</a></li>
+<li><a href="https://www.khaleejtimes.com/business/finance/digital-dirham-set-to-transform-uaes-payment-ecosystem-with-secure-innovative-features">Digital Dirham set to transform UAE's payment ecosystem</a>, Khaleej Times, 2026</li>
+<li><a href="https://aep.ae/en/news-media/press-releasesarticles/cbuae-launches-a-financial-infrastructure-transformation-programme-to-accelerate-the-digital-transformation-of-the-financial-services-sector/">CBUAE launches a Financial Infrastructure Transformation Programme</a>, Al Etihad Payments</li>
+<li><a href="https://www.trmlabs.com/reports-and-whitepapers/global-crypto-policy-review-outlook-2025-26">Global Crypto Policy Review Outlook 2025/26</a>, TRM Labs</li>
+<li><a href="https://www.paturkey.com/news/2025/digital-turkish-lira-advances-phase-two-report-highlights-25542/">Digital Turkish Lira advances: Phase Two report highlights</a></li>
+<li><a href="https://www.techtimes.com/articles/322787/20260803/turkey-advances-digital-lira-live-sandbox-programmable-payments-among-five-categories">Turkey advances digital lira with live sandbox</a>, TechTimes, 2026 წლის აგვისტო</li>
+<li><a href="https://www.admdlaw.com/the-legal-regime-of-crypto-assets-in-turkey-and-the-role-of-regulatory-institutions/">The legal regime of crypto assets in Turkey and the role of regulatory institutions</a></li>
+<li><a href="https://astanatimes.com/2025/10/how-digital-tenge-could-start-changing-life-in-kazakhstan-next-year/">How Digital Tenge could start changing life in Kazakhstan next year</a>, The Astana Times</li>
+<li><a href="https://qazinform.com/news/kazakhstan-to-officially-launch-digital-tenge-on-july-18-4b6c0b">Kazakhstan to officially launch digital tenge on July 18</a>, Kazinform</li>
+<li><a href="https://coingeek.com/uzbekistan-2-banks-approved-to-transact-digital-currency-cards/">Uzbekistan: 2 banks approved to transact digital currency cards</a>, CoinGeek</li>
+<li><a href="https://gofaizen-sherle.com/crypto-license/georgia">How to get a crypto (VASP) license in Georgia</a></li>
+<li><a href="https://nbg.gov.ge/en/media/news/the-national-bank-of-georgia-launches-a-pilot-project-for-an-a-i-sandbox-within-its-regul">The National Bank of Georgia launches a pilot project for an A.I. sandbox</a></li>
+<li><a href="https://www.retailbankerinternational.com/news/national-bank-of-georgia-partners-with-ripple/">Ripple will be the technology partner for NBG Digital Lari pilot</a>, Retail Banker International</li>
+<li><a href="https://www.congress.gov/bill/119th-congress/senate-bill/1582/text">S.1582, GENIUS Act, 119th Congress</a></li>
+<li><a href="https://www.stlouisfed.org/on-the-economy/2025/dec/regulated-payment-stablecoins-become-reality-us">Regulated payment stablecoins become a reality in the U.S.</a>, St. Louis Fed</li>
+<li><a href="https://www.about.us.hsbc.com/newsroom/press-releases/us-financial-services-industry-study-demonstrates-feasibility">U.S. financial services industry study demonstrates feasibility of a regulated digital asset settlement platform</a>, HSBC USA</li>
+</ul></div></div></template></article><article class="glowcard pcard reveal d3" id="boundary-volume-addressable-market" data-ka="1"><button class="phead" type="button" aria-haspopup="dialog"><span class="rtag"><span class="lang lang-en inl">6 December 2026 · AFC · Market · Settlement · EN / KA</span><span class="lang lang-ka inl" lang="ka">2026 წლის 6 დეკემბერი · AFC · ბაზარი · ანგარიშსწორება · EN / KA</span></span><h3><span class="lang lang-en inl">Volume at the boundary between systems: a quantitative estimate of AFC&#x27;s addressable market</span><span class="lang lang-ka inl" lang="ka">„სისტემების მიჯნაზე“ არსებული მოცულობა: AFC-ის (Aros Financial Core) მისამართებადი ბაზრის რაოდენობრივი შეფასება</span></h3><p><span class="lang lang-en inl">The total daily volume of institutional flows at the boundary between systems is estimated at $2.7–3.5 trillion a day.</span><span class="lang lang-ka inl" lang="ka">ინსტიტუციური ნაკადების „სისტემების მიჯნაზე“ არსებული ჯამური ყოველდღიური მოცულობა შეფასებულია დღეში $2.7–3.5 ტრილიონად.</span></p><span class="go"><span class="lang lang-en inl">Read here</span><span class="lang lang-ka inl" lang="ka">წაიკითხეთ აქ</span><i aria-hidden="true"></i></span></button><template class="pfull"><div class="lang lang-en on"><h2 class="ptitle">Volume at the boundary between systems: a quantitative estimate of AFC&#x27;s addressable market</h2><div class="pmeta">6 December 2026 · Ketevan Arevadze</div><div class="prose"><p>The total daily volume of institutional flows at the boundary between systems — transactions that have no automated atomic settlement path and require manual correspondent or bilateral settlement — is estimated at $2.7–3.5 trillion a day. The core of this figure is confirmed: $2.2 trillion a day of FX settlement without risk reduction (BIS, April 2022) plus at least $500 billion a day of same-day FX outside CLS (CLS, 2025). For the "new" platforms (Kinexys, Broadridge DLR, Citi Token Services, Partior, BUIDL, OUSG, HSBC Orion, EnsembleTX), the volume at the boundary is still small in absolute terms. Structurally, though, practically 100% of their external transactions go through manual correspondent banking. The operators themselves acknowledge this, as they are rapidly building interoperability frameworks (DBS–Kinexys, Ondo–Kinexys–Mastercard–Ripple, Broadridge–Fnality, Broadridge–HQLAX).</p>
+<p>The main conclusion: AFC's real TAM is not the volume of these platforms but the gap between them. Each platform is an "island" of atomic settlement within its own perimeter. Everything that leaves it returns to the world of frozen nostro accounts and fragmentation, whose cost reaches $0.6–5.7 trillion of global GDP (WEF/Oliver Wyman, Jan. 2025).</p>
+<h2>Key findings</h2>
+<h3>Macro level: the size of the "boundary" (verified)</h3>
+<p><strong>$2.2 trillion a day — FX turnover without settlement risk reduction.</strong> BIS (Glowka &amp; Nilsson, "FX settlement risk: an unsettled issue", Quarterly Review, Dec. 2022): "almost a third of deliverable FX turnover, or $2.2 trillion, was still at risk on any given day in April 2022, up from $1.9 trillion in April 2019". Breakdown: of the $2.2 trillion, about $1.6 trillion goes through other non-PvP mechanisms, and $550 billion is "on-us" with no protection. This is the most direct and authoritative indicator of the "boundary".</p>
+<p><strong>At least $500 billion a day — same-day FX outside CLS, without PvP protection.</strong> CLS (ShapingFX "Reimagining same-day FX", 2025), direct quote: "Most of the same-day FX settlement market, estimated to be at least USD500 billion, settles bilaterally and without PvP protection outside of CLSSettlement".</p>
+<p><strong>$27 trillion frozen globally in nostro/vostro accounts</strong> — Circle's estimate (analysis, 19 March 2025): "That $27 trillion in nostro and vostro accounts? It's essentially working capital held hostage to keep the pipes flowing". Important: estimates differ sharply. Other sources put the aggregate for the whole system at $400 billion to $1+ trillion, of which $15–25 billion sits at JPMorgan (FintechProf). The $27 trillion is most likely an upper, marketing-level bound and not a consensus.</p>
+<p><strong>$146 trillion a year — wholesale cross-border payments.</strong> Convera (on FXC Intelligence data, 2025): "The wholesale market, which consists of high-value transactions between commercial banks typically related to FX trading and related activities, amounted to an impressive $146 trillion in 2023".</p>
+<p><strong>$0.6–5.7 trillion — the cost of fragmentation of the global financial system.</strong> WEF + Oliver Wyman ("Navigating Global Financial System Fragmentation", Jan. 2025): "policy-driven fragmentation could cost the global economy $0.6 trillion to as much as $5.7 trillion in an extreme scenario — up to roughly 5% of current global GDP".</p>
+<p><strong>The cost of manual handling:</strong> Swift (press release, 17 Apr. 2025): "Financial institutions spend more than USD 1.6 billion each year on labour-intensive processes to investigate payments that get held up… with some of the largest global banks incurring more than USD 20 million annually in fees and penalties" (a new solution could save more than $600 million a year and cut time by about 80%). LexisNexis Risk Solutions: 14% of cross-border payments fail to complete and generate fees (on average $12 per rejected or corrected payment). PYMNTS: failed cross-border payments cost US merchants about $3.8 billion (2024).</p>
+<h3>Summary table by system</h3>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>System volume (confirmed)</th>
+<th>Volume at the "boundary" (manual / non-automated)</th>
+<th>Data status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JPMorgan Kinexys</td>
+<td>&gt;$5 billion/day ADV; &gt;$3 trillion cumulative</td>
+<td>Not disclosed; about 100% of payments outside JPM's perimeter → manual correspondent banking</td>
+<td>Gap / extrapolation</td>
+</tr>
+<tr>
+<td>CLS Group</td>
+<td>$7.9 trillion/day PvP (H1 2025)</td>
+<td>At least $500 billion/day same-day outside CLS; $2.2 trillion/day FX without risk reduction (market share)</td>
+<td>Confirmed (CLS, BIS)</td>
+</tr>
+<tr>
+<td>Broadridge DLR</td>
+<td>$368 billion/day ADV (Apr. 2026)</td>
+<td>Cash leg of repo outside DLR; volume not disclosed</td>
+<td>Data gap</td>
+</tr>
+<tr>
+<td>Citi Token Services</td>
+<td>"Billions" cumulative since 2024; network of up to 1,500 FIs / 250+ banks</td>
+<td>Cross-bank payments: the receiving bank decides itself whether to credit, manually</td>
+<td>Data gap</td>
+</tr>
+<tr>
+<td>HSBC Orion</td>
+<td>&gt;$3.5 billion of digital bonds (cumulative)</td>
+<td>Cash leg outside HSBC without atomic settlement DvP</td>
+<td>Data gap</td>
+</tr>
+<tr>
+<td>Ondo OUSG</td>
+<td>~$770 million TVL (Apr. 2026)</td>
+<td>Redemption through 4 separate parties by hand (pilot of 6 May 2026); daily volume not disclosed</td>
+<td>Data gap</td>
+</tr>
+<tr>
+<td>BlackRock BUIDL</td>
+<td>~$2.3–2.9 billion AUM; 9 blockchains</td>
+<td>Cross-network transfers (Wormhole) + fiat redemption (Circle); volume not disclosed</td>
+<td>Partial / gap</td>
+</tr>
+<tr>
+<td>Partior</td>
+<td>&gt;$1 billion cumulative (Nov. 2024)</td>
+<td>Payments in currencies outside USD/EUR/SGD → correspondent banking</td>
+<td>Gap (no update)</td>
+</tr>
+<tr>
+<td>HKMA EnsembleTX</td>
+<td>7 banks; first transaction HK$3.8 million (Nov. 2025)</td>
+<td>Interbank HKD via RTGS; cross-border — manual</td>
+<td>Data gap</td>
+</tr>
+<tr>
+<td>DLR + HQLAX</td>
+<td>Broadridge investment Apr. 2026</td>
+<td>Collateral movement DLR↔HQLAX — volume not disclosed</td>
+<td>Data gap</td>
+</tr>
+</tbody>
+</table>
+<h2>Details</h2>
+<h3>1. JPMorgan Kinexys</h3>
+<p>ADV above $5 billion a day (some sources say above $7 billion a day), cumulative volume above $3 trillion; the target is to double to more than $10 billion a day (J.P. Morgan materials, 2026; American Banker). For scale: J.P. Morgan Payments as a whole processes $10 trillion a day. Structural fact: Kinexys works only between clients who hold deposits at JPMorgan; for a client of a non-JPMorgan bank, the payment goes through traditional correspondent banking. This is what gave rise to the DBS–Kinexys framework (11 Nov. 2025), whose aim is to "reduce fragmentation", because "existing single-bank solutions for tokenized deposits work only between clients of one institution" (Ledger Insights) — a direct acknowledgement of the "boundary". The exact share of Kinexys flow that goes through external correspondent banking has not been disclosed publicly (a gap). A reasonable extrapolation is a significant share, given Kinexys's "hundreds" of clients against thousands of banks worldwide.</p>
+<h3>2. CLS Group</h3>
+<p>CLSSettlement settled an average of $7.9 trillion a day in PvP mode in 18 currencies in H1 2025 (CLS, Eurofi magazine, Sept. 2025: "In the first half of 2025, CLS settled an average daily value of USD7.9 trillion… capturing 90% of the CLSSettlement addressable market", +12% y/y); the one-day record is $19.1 trillion — 20 June 2024. The "boundary" shows in two places:</p>
+<ul>
+<li>Same-day FX outside CLS: at least $500 billion a day, bilaterally, without PvP (CLS, 2025).</li>
+<li>FX without any risk reduction: $2.2 trillion a day (BIS 2022) — currencies that CLS does not cover (growing EM currencies, whose share rose from $0.2 trillion in 2010 to $0.7 trillion in 2022), plus "on-us without protection".</li>
+</ul>
+<p>CLSNet (bilateral netting for 120+ currencies): ADV about $148 billion, record $593 billion — itself a "workaround" layer for flows that cannot fit into PvP.</p>
+<p>Outside CLS, the dollar value is full principal (Herstatt) risk; inside CLS it is eliminated by PvP. EFAMA estimated that the move to T+1 in the US would push about $50–70 billion a day out of CLS (The TRADE, 2024).</p>
+<h3>3. Broadridge DLR</h3>
+<p>ADV $368 billion a day (April 2026; +268% y/y), monthly volume about $8 trillion (Broadridge, 4 May 2026). Repos open and close every 24–48 hours. The "boundary" is the cash leg of the repo when it connects to a system outside DLR. The DLR + Fnality demonstration (9 April 2025) addressed exactly this: real-time DvP for intraday repo, using a digital representation of funds in accounts at central banks as the settlement rail — a link between DLR and settlement money that did not exist before. Broadridge's investment in HQLAX (21 April 2026) and the migration to the Canton Network aim at collateral mobility between DLR and HQLAX. The specific daily volume of collateral that requires cross-system manual orchestration has not been disclosed (a gap).</p>
+<h3>4. Citi Token Services</h3>
+<p>Launched in 2024; cumulatively processed "billions of dollars" (Citi, 2025); operates in the US, the UK, Singapore and Hong Kong. The 24/7 USD Clearing network has 250+ banks in 40+ markets (up to 1,500 FI clients globally). The structural "boundary": CTS tokenizes liquidity inside Citi's network. When a Citi client pays a client of a non-Citi correspondent bank, the receiving bank itself decides whether to credit the funds immediately — there is no atomic settlement, and manual confirmation/matching is needed. The daily volume of cross-bank transactions with manual intervention, and the share of failures, has not been disclosed publicly (a gap).</p>
+<h3>5. HSBC Orion / digital bonds</h3>
+<p>Orion has supported the issuance of more than $3.5 billion of digital bonds cumulatively (sovereign, supranational, corporate), including the largest digital bond — Hong Kong's multi-currency "green" bond at $1.3 billion (2025). The UK DIGIT pilot (HSBC Orion selected on 12 Feb. 2026) will test on-chain settlement of the cash leg with tokenized commercial-bank deposits for atomic settlement DvP — closing a gap where the cash leg previously came from outside HSBC's system with no atomic settlement path. The volume of this gap has not been disclosed (a gap); the gilt market as a whole is more than £2.6 trillion of outstanding debt.</p>
+<h3>6. Ondo Finance (OUSG)</h3>
+<p>OUSG TVL about $770 million (April 2026) on Ethereum, Solana, XRPL and Polygon; Ondo's total TVL exceeds $3 billion. The pilot of 6 May 2026 (Ondo + Kinexys by J.P. Morgan + Mastercard MTN + Ripple/XRPL) was the first near-real-time cross-border, cross-bank redemption of tokenized US Treasuries: Ripple redeemed OUSG on XRPL (under 5 seconds), Ondo initiated fiat through Mastercard MTN → Kinexys debited the Blockchain Deposit Account → USD settlement reached Ripple's Singapore account through J.P. Morgan's correspondent network. In other words, even the "successful" pilot relied on 4 separate parties and on correspondent banking in the final leg; traditionally such settlement takes 1–3 business days. The daily/weekly volume of OUSG redemptions has not been disclosed (a gap); terms — mint/redeem 24/7, 0% fee, minimum $5,000.</p>
+<h3>7. BlackRock BUIDL</h3>
+<p>AUM about $2.3–2.9 billion (a spread between sources; a peak of about $2.9 billion in mid-2025, falling to about $2.3 billion in early 2026); on 9 blockchains through Wormhole (Ethereum about 40%, the rest on other networks). The "boundary": cross-network transfers (Wormhole) and fiat redemption through Circle's USDC pool (24/7, atomic settlement liquidity). The specific daily volume of BUIDL cross-network transfers and of fiat redemptions through Circle has not been disclosed (only the Wormhole aggregate exists — $17.6 billion in 2025 across all assets on the network). The only hard flow figure is about $447 million of outflow in August 2025 (CCN); monthly dividends are $4–8 million.</p>
+<h3>8. Partior</h3>
+<p>Supports USD, EUR and SGD; plans AED, AUD, BRL, CAD, CNH, GBP, JPY, MYR, QAR and SAR. Cumulative volume of "more than $1 billion" is the last public figure (Nov. 2024, at the time of Deutsche Bank's investment); there is no update for 2025–2026 (a critical gap). When a Partior participant pays a bank outside the Partior network, or in a currency outside USD/EUR/SGD, the flow moves to correspondent banking. Integration with OSTTRA/Baton (June 2025) for FX PvP is an attempt to extend coverage exactly at the "boundary". (Note: $20–30 billion a day and $17 trillion cumulative are Baton Systems volumes, not Partior's.)</p>
+<h3>9. HKMA EnsembleTX</h3>
+<p>The real-transaction phase (from November 2025, through the whole of 2026); 7 banks (BOCHK, CCB Asia, Fubon, Fusion, StanChart HK, BEA, HSBC HK) + BlackRock, Franklin Templeton, HKEX, Ant. The first live cross-bank transaction — HSBC transferred HK$3.8 million (about $489,000) for Ant International to a wallet at another bank (13 Nov. 2025). Interbank settlement goes through HKD RTGS (not 24/7 atomic settlement — HKMA plans an upgrade to tokenized central bank money). Each bank has its own DLT infrastructure, so interbank flow requires cross-DLT orchestration. The projected aggregate volume has not been disclosed (a gap).</p>
+<h3>10. DLR + HQLAX</h3>
+<p>See item 3. The specific volume of collateral between DLR and HQLAX has not been disclosed (a gap).</p>
+<h2>Notes and limitations</h2>
+<p><strong>Verified against primary sources:</strong> CLS ADV $7.9 trillion (H1 2025); $2.2 trillion a day of FX without risk reduction (BIS 2022); at least $500 billion of same-day outside CLS (CLS 2025); Kinexys &gt;$5 billion a day; DLR $368 billion a day (Apr. 2026); Citi 250+ banks / "billions" cumulative; HSBC Orion &gt;$3.5 billion; OUSG about $770 million; $0.6–5.7 trillion of fragmentation (WEF/Oliver Wyman); Swift $1.6 billion a year; the DBS–Kinexys, Broadridge–Fnality, Broadridge–HQLAX and Ondo redemption pilots.</p>
+<p><strong>Estimates/extrapolations:</strong> The total "boundary" of $2.7–3.5 trillion a day is the verified FX gap ($2.2 trillion without risk reduction, partly overlapping the at least $0.5 trillion of same-day) plus a rough add-on for correspondent/repo/settlement flows outside atomic settlement systems; accuracy ±30% and more. This is not a double count with the platforms' volumes — it is volume that physically goes through manual handling today.</p>
+<p><strong>Critical gaps (not disclosed publicly):</strong> the share of Kinexys outside the perimeter; the daily volume of Citi's cross-bank failures; the cash leg of repo outside DLR; the DLR↔HQLAX collateral volume; OUSG daily redemptions; BUIDL cross-network volume; Partior's volume in 2025–2026 (frozen at "&gt;$1 billion" since November 2024); the EnsembleTX aggregate forecast. Any figure on these items is an extrapolation and not a fact.</p>
+<p><strong>Differences between sources:</strong> The $27 trillion in nostro is Circle's estimate (March 2025), not BIS data; competing estimates give an aggregate of $400 billion to $1 trillion; BUIDL AUM ($2.3 vs $2.9 billion) and Kinexys ADV ($5 vs $7 billion) differ by date; consulting figures ($20 per transaction, McKinsey 2018; $120 billion, Oliver Wyman/JPM 2021) are outdated and supplied through third-party sources.</p>
+<p>Many figures for the "new" platforms come from crypto media (secondary sources, to be marked as approximate); the primary and reliable sources are BIS, CLS, Swift, WEF/Oliver Wyman and banks' press releases.</p></div></div><div class="lang lang-ka" lang="ka"><h2 class="ptitle">„სისტემების მიჯნაზე“ არსებული მოცულობა: AFC-ის (Aros Financial Core) მისამართებადი ბაზრის რაოდენობრივი შეფასება</h2><div class="pmeta">2026 წლის 6 დეკემბერი · Ketevan Arevadze</div><div class="prose"><p>ინსტიტუციური ნაკადების „სისტემების მიჯნაზე“ არსებული ჯამური ყოველდღიური მოცულობა — ტრანზაქციები, რომლებსაც არ აქვთ ავტომატიზებული atomic settlement გზა და მოითხოვენ ხელით კორესპონდენტულ/ორმხრივ დარეგულირებას — ფასდება დღეში $2,7–3,5 ტრილიონად. ამ თანხის ბირთვი დადასტურებულია: დღეში $2,2 ტრილიონი FX-ანგარიშსწორება რისკის შემცირების გარეშე (BIS, აპრილი 2022) პლუს ≥$500 მლრდ/დღე same-day FX CLS-ის გარეთ (CLS, 2025). „ახალი“ პლატფორმების შემთხვევაში (Kinexys, Broadridge DLR, Citi Token Services, Partior, BUIDL, OUSG, HSBC Orion, EnsembleTX) „მიჯნაზე“ არსებული მოცულობა აბსოლუტურ მნიშვნელობაში ჯერ მცირეა, მაგრამ სტრუქტურულად მათი გარე ტრანზაქციების პრაქტიკულად 100% ხელით კორესპონდენტულ ბანკინგზე გადის — ამას თავად ოპერატორებიც აღიარებენ, რადგან დაჩქარებულად აშენებენ ინტეოპერაბელურობის ჩარჩოებს (DBS–Kinexys, Ondo–Kinexys–Mastercard–Ripple, Broadridge–Fnality, Broadridge–HQLAX).</p>
+<p>მთავარი დასკვნა: AFC-ის რეალური TAM არის არა ამ პლატფორმების მოცულობა, არამედ მათ შორის არსებული ხარვეზი. თითოეული პლატფორმა atomic settlement ანგარიშსწორების „კუნძულია“ საკუთარ პერიმეტრში; ყველაფერი, რაც გარეთ გადის, ბრუნდება გაყინული ნოსტრო-ანგარიშებისა და ფრაგმენტაციის სამყაროში, რომლის ღირებულებაც გლობალური მშპ-ის $0,6–5,7 ტრილიონს აღწევს (WEF/Oliver Wyman, იანვ. 2025).</p>
+<h2>ძირითადი მიგნებები</h2>
+<h3>მაკრო დონე: „მიჯნის“ ზომა (ვერიფიცირებული)</h3>
+<p><strong>$2,2 ტრილიონი/დღე — FX-ბრუნვა ანგარიშსწორების რისკის შემცირების გარეშე.</strong> BIS (Glowka &amp; Nilsson, „FX settlement risk: an unsettled issue“, Quarterly Review, დეკ. 2022): „მიწოდებადი FX ბრუნვის თითქმის ერთი მესამედი, ანუ $2.2 ტრილიონი, 2022 წლის აპრილში ნებისმიერ დღეს მაინც რისკის ქვეშ იყო; 2019 წლის აპრილში ეს მაჩვენებელი $1.9 ტრილიონი იყო“. დეტალიზაცია: $2,2 ტრილიონიდან ~$1,6 ტრილიონი გადის სხვა non-PvP-მექანიზმებით, ხოლო $550 მლრდ — „on-us“ რეჟიმით დაცვის გარეშე. ეს არის „მიჯნის“ ყველაზე პირდაპირი და ავტორიტეტული ინდიკატორი.</p>
+<p><strong>≥$500 მლრდ/დღე — same-day FX CLS-ის გარეთ, PvP-დაცვის გარეშე.</strong> CLS (ShapingFX „Reimagining same-day FX“, 2025), პირდაპირი ციტატა: „same-day FX ანგარიშსწორების ბაზრის უმეტესი ნაწილი, რომელიც, შეფასებით, მინიმუმ USD500 მილიარდია, ორმხრივად და PvP დაცვის გარეშე, CLSSettlement-ის გარეთ ანგარიშსწორდება“.</p>
+<p><strong>$27 ტრილიონი გლობალურად გაყინულია ნოსტრო/ვოსტრო-ანგარიშებზე</strong> — Circle-ის შეფასება (ანალიზი, 19 მარტი 2025): „ეს $27 ტრილიონი ნოსტრო და ვოსტრო ანგარიშებზე? ეს, არსებითად, საბრუნავი კაპიტალია, რომელიც მძევლადაა აყვანილი იმისთვის, რომ მილები მუშაობდეს“. მნიშვნელოვანია: შეფასებები მკვეთრად განსხვავდება — სხვა წყაროები მთლიანი სისტემისთვის $400 მლრდ–$1+ ტრილიონის აგრეგატს ასახელებენ, საიდანაც JPMorgan-ზე $15–25 მლრდ მოდის (FintechProf). $27 ტრილიონი, დიდი ალბათობით, ზედა/მარკეტინგული ზღვარია და არა კონსენსუსი.</p>
+<p><strong>$146 ტრილიონი/წელი — საბითუმო ტრანსსასაზღვრო გადახდები.</strong> Convera (FXC Intelligence-ის მონაცემებზე, 2025): „საბითუმო ბაზარი, რომელიც კომერციულ ბანკებს შორის მაღალი ღირებულების ტრანზაქციებისგან შედგება და, როგორც წესი, FX ვაჭრობასა და მასთან დაკავშირებულ საქმიანობას უკავშირდება, 2023 წელს შთამბეჭდავ $146 ტრილიონს შეადგენდა“.</p>
+<p><strong>$0,6–5,7 ტრილიონი — გლობალური ფინანსური სისტემის ფრაგმენტაციის ღირებულება.</strong> WEF + Oliver Wyman („Navigating Global Financial System Fragmentation“, იანვ. 2025): „პოლიტიკით განპირობებულმა ფრაგმენტაციამ გლობალურ ეკონომიკას შეიძლება $0.6 ტრილიონიდან ექსტრემალურ სცენარში $5.7 ტრილიონამდე დაუჯდეს — დაახლოებით მიმდინარე გლობალური მშპ-ის 5%-მდე“.</p>
+<p><strong>ხელით დამუშავების ღირებულება:</strong> Swift (პრესრელიზი, 17 აპრ. 2025): „ფინანსური ინსტიტუციები ყოველწლიურად USD 1.6 მილიარდზე მეტს ხარჯავენ შრომატევად პროცესებზე, რათა გამოიძიონ გადახდები, რომლებიც შეფერხდა… ზოგიერთ უდიდეს გლობალურ ბანკს კი ყოველწლიურად USD 20 მილიონზე მეტი უჯდება საკომისიოებსა და ჯარიმებში“ (ახალ გადაწყვეტას შეუძლია დაზოგოს &gt;$600 მლნ/წელი და დრო ~80%-ით შეამციროს). LexisNexis Risk Solutions: ტრანსსასაზღვრო გადახდების 14% არ სრულდება და წარმოშობს საკომისიოს (საშუალოდ $12 უარყოფილ/შესწორებულ გადახდაზე). PYMNTS: წარუმატებელი ტრანსსასაზღვრო გადახდები აშშ-ის მერჩანტებს ~$3,8 მლრდ დაუჯდათ (2024).</p>
+<h3>შემაჯამებელი ცხრილი სისტემების მიხედვით</h3>
+<table>
+<thead>
+<tr>
+<th>სისტემა</th>
+<th>სისტემის მოცულობა (დადასტ.)</th>
+<th>„მიჯნაზე“ არსებული მოცულობა (ხელით/არაავტომატ.)</th>
+<th>მონაცემების სტატუსი</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JPMorgan Kinexys</td>
+<td>&gt;$5 მლრდ/დღე ADV; &gt;$3 ტრილიონი დაგროვებით</td>
+<td>არ გამჟღავნებულა; JPM-ის პერიმეტრს გარეთ გადახდების ~100% → ხელით კორესპ. ბანკინგი</td>
+<td>ხარვეზი / ექსტრაპოლაცია</td>
+</tr>
+<tr>
+<td>CLS Group</td>
+<td>$7,9 ტრილიონი/დღე PvP (H1 2025)</td>
+<td>≥$500 მლრდ/დღე same-day CLS-ის გარეთ; $2,2 ტრილიონი/დღე FX რისკის შემცირების გარეშე (ბაზრის წილი)</td>
+<td>დადასტურებულია (CLS, BIS)</td>
+</tr>
+<tr>
+<td>Broadridge DLR</td>
+<td>$368 მლრდ/დღე ADV (აპრ. 2026)</td>
+<td>რეპოს ფულადი ფეხი DLR-ის გარეთ; მოცულობა არ გამჟღავნებულა</td>
+<td>მონაცემების ხარვეზი</td>
+</tr>
+<tr>
+<td>Citi Token Services</td>
+<td>„მილიარდები“ დაგროვებით 2024-დან; ქსელი 1 500-მდე FI / 250+ ბანკი</td>
+<td>კროს-ბანკური გადახდები: მიმღები ბანკი თავად წყვეტს, ჩაირიცხოს თუ არა ხელით</td>
+<td>მონაცემების ხარვეზი</td>
+</tr>
+<tr>
+<td>HSBC Orion</td>
+<td>&gt;$3,5 მლრდ ციფრული ობლიგაციები (დაგროვებით)</td>
+<td>ფულადი ფეხი HSBC-ის გარეთ atomic settlement DvP-ის გარეშე</td>
+<td>მონაცემების ხარვეზი</td>
+</tr>
+<tr>
+<td>Ondo OUSG</td>
+<td>~$770 მლნ TVL (აპრ. 2026)</td>
+<td>გამოსყიდვა 4 ხელით მონაწილე მხარის გავლით (პილოტი 6 მაისი 2026); დღიური მოცულობა არ გამჟღავნებულა</td>
+<td>მონაცემების ხარვეზი</td>
+</tr>
+<tr>
+<td>BlackRock BUIDL</td>
+<td>~$2,3–2,9 მლრდ AUM; 9 ბლოკჩეინი</td>
+<td>ქსელთაშორისი გადარიცხვები (Wormhole) + ფიატ-გამოსყიდვა (Circle); მოცულობა არ გამჟღავნებულა</td>
+<td>ნაწილობრივ / ხარვეზი</td>
+</tr>
+<tr>
+<td>Partior</td>
+<td>&gt;$1 მლრდ დაგროვებით (ნოე. 2024)</td>
+<td>გადახდები USD/EUR/SGD-ის გარეთ არსებულ ვალუტებში → კორესპ. ბანკინგი</td>
+<td>ხარვეზი (განახლება არ არის)</td>
+</tr>
+<tr>
+<td>HKMA EnsembleTX</td>
+<td>7 ბანკი; პირველი გარიგება HK$3,8 მლნ (ნოე. 2025)</td>
+<td>ბანკთაშორისი HKD RTGS-ის გავლით; ტრანსსასაზღვროდ — ხელით</td>
+<td>მონაცემების ხარვეზი</td>
+</tr>
+<tr>
+<td>DLR + HQLAX</td>
+<td>Broadridge-ის ინვესტიცია აპრ. 2026</td>
+<td>უზრუნველყოფის გადაადგილება DLR↔HQLAX — მოცულობა არ გამჟღავნებულა</td>
+<td>მონაცემების ხარვეზი</td>
+</tr>
+</tbody>
+</table>
+<h2>დეტალები</h2>
+<h3>1. JPMorgan Kinexys</h3>
+<p>ADV &gt;$5 მლრდ/დღე (წყაროების ნაწილი — &gt;$7 მლრდ/დღე), დაგროვებითი მოცულობა &gt;$3 ტრილიონი; მიზანი — გაორმაგება &gt;$10 მლრდ/დღემდე (J.P. Morgan-ის მასალები, 2026; American Banker). მასშტაბისთვის: მთლიანობაში J.P. Morgan Payments დღეში $10 ტრილიონს ამუშავებს. სტრუქტურული ფაქტი: Kinexys მუშაობს მხოლოდ იმ კლიენტებს შორის, რომლებსაც დეპოზიტები JPMorgan-ში აქვთ; არა-JPMorgan ბანკის კლიენტისთვის გადახდა ტრადიციულ კორესპონდენტულ ბანკინგში გადის. სწორედ ამან წარმოშვა DBS–Kinexys ჩარჩო (11 ნოე. 2025), რომლის მიზანია „ფრაგმენტაციის შემცირება“, რადგან „არსებული ერთბანკიანი გადაწყვეტები ტოკენიზებული დეპოზიტებისთვის მუშაობს მხოლოდ ერთი ინსტიტუტის კლიენტებს შორის“ (Ledger Insights) — „მიჯნის“ პირდაპირი აღიარება. Kinexys-ის ნაკადის ზუსტი წილი, რომელიც გარე კორესპონდენტულ ბანკინგში გადის, საჯაროდ არ გამჟღავნებულა (ხარვეზი); გონივრული ექსტრაპოლაციაა — მნიშვნელოვანი წილი, თუ გავითვალისწინებთ Kinexys-ის „ასეულობით“ კლიენტს მსოფლიოს ათასობით ბანკთან შედარებით.</p>
+<h3>2. CLS Group</h3>
+<p>CLSSettlement საშუალოდ დღეში $7,9 ტრილიონს არეგულირებს PvP რეჟიმში 18 ვალუტაში H1 2025-ში (CLS, Eurofi magazine, სექტ. 2025: „2025 წლის პირველ ნახევარში CLS-მა საშუალო დღიური USD7.9 ტრილიონი დაარეგულირა… CLSSettlement-ის მისამართებადი ბაზრის 90%-ის დაფარვით“, +12% წ/წ); ერთდღიანი რეკორდი $19,1 ტრილიონია — 20 ივნისი 2024. „მიჯნა“ ორ ადგილას ჩანს:</p>
+<ul>
+<li>Same-day FX CLS-ის გარეთ: ≥$500 მლრდ/დღე, ორმხრივად, PvP-ის გარეშე (CLS, 2025).</li>
+<li>FX საერთოდ რისკის შემცირების გარეშე: $2,2 ტრილიონი/დღე (BIS 2022) — ვალუტები, რომლებიც CLS-ს არ შეესაბამება (მზარდი EM-ვალუტები, რომელთა წილი 2010 წელს $0,2 ტრილიონიდან 2022 წელს $0,7 ტრილიონამდე გაიზარდა), პლუს „on-us დაცვის გარეშე“.</li>
+</ul>
+<p>CLSNet (ორმხრივი ნეტინგი 120+ ვალუტისთვის): ADV ~$148 მლრდ, რეკორდი $593 მლრდ — თავისთავად „შემოვლითი“ ფენა იმ ნაკადებისთვის, რომლებიც PvP-ში ვერ თავსდება.</p>
+<p>CLS-ის გარეთ დოლარის ღირებულება სრული პრინციპული (ჰერშტატის) რისკია; CLS-ის შიგნით ის PvP-ით არის აღმოფხვრილი. EFAMA აფასებდა, რომ აშშ-ში T+1-ზე გადასვლა CLS-იდან დღეში ~$50–70 მლრდ-ს გამოდევნის (The TRADE, 2024).</p>
+<h3>3. Broadridge DLR</h3>
+<p>ADV $368 მლრდ/დღე (აპრილი 2026; +268% წ/წ), თვიური მოცულობა ~$8 ტრილიონი (Broadridge, 4 მაისი 2026). რეპოები იხსნება/იხურება ყოველ 24–48 საათში. „მიჯნა“ არის რეპოს ფულადი ფეხი, როცა ის DLR-ის გარეთ არსებულ სისტემას უკავშირდება. DLR + Fnality დემონსტრაცია (9 აპრილი 2025) სწორედ ამას წყვეტდა: real-time DvP შიდადღიური რეპოსთვის ცენტრალურ ბანკებში არსებულ ანგარიშებზე სახსრების ციფრული წარმოდგენის გამოყენებით, როგორც ანგარიშსწორების რელსი — ხიდი DLR-სა და ანგარიშსწორების ფულს შორის, რომელიც ადრე არ არსებობდა. Broadridge-ის ინვესტიცია HQLAX-ში (21 აპრილი 2026) და Canton Network-ზე მიგრაცია მიზნად ისახავს უზრუნველყოფის მობილობას DLR-სა და HQLAX-ს შორის. უზრუნველყოფის კონკრეტული დღიური მოცულობა, რომელიც კროს-სისტემურ ხელით ორკესტრაციას მოითხოვს, არ გამჟღავნებულა (ხარვეზი).</p>
+<h3>4. Citi Token Services</h3>
+<p>გაშვებულია 2024 წელს; დაგროვებით დაამუშავა „მილიარდობით დოლარი“ (Citi, 2025); მუშაობს აშშ-ში, დიდ ბრიტანეთში, სინგაპურსა და ჰონგ-კონგში. 24/7 USD Clearing ქსელი — 250+ ბანკი 40+ ბაზარზე (გლობალურად 1 500-მდე FI-კლიენტი). სტრუქტურული „მიჯნა“: CTS ახდენს ლიკვიდობის ტოკენიზაციას Citi-ის ქსელის შიგნით; როდესაც Citi-ის კლიენტი უხდის არა-Citi კორესპონდენტი ბანკის კლიენტს, მიმღები ბანკი თავად წყვეტს, ჩაირიცხოს თუ არა თანხა დაუყოვნებლივ — atomic settlement ანგარიშსწორება არ არსებობს, საჭიროა ხელით დადასტურება/შედარება. კროს-ბანკური ტრანზაქციების დღიური მოცულობა ხელით ჩარევით და ჩავარდნების წილი საჯაროდ არ გამჟღავნებულა (ხარვეზი).</p>
+<h3>5. HSBC Orion / ციფრული ობლიგაციები</h3>
+<p>Orion-მა უზრუნველყო &gt;$3,5 მლრდ ციფრული ობლიგაციების გამოშვება დაგროვებით (სუვერენული, ზენაციონალური, კორპორატიული), მათ შორის ყველაზე დიდი ციფრული ობლიგაცია — ჰონგ-კონგის მულტივალუტური „მწვანე“ ბონდი $1,3 მლრდ-ზე (2025). UK DIGIT პილოტი (HSBC Orion არჩეულია 12 თებ. 2026) შეამოწმებს ფულადი ფეხის ონ-ჩეინ ანგარიშსწორებას კომერციული ბანკების ტოკენიზებული დეპოზიტებით atomic settlement DvP-ისთვის — ხურავს ხარვეზს, სადაც ადრე ფულადი ფეხი HSBC-ის სისტემის გარედან მოდიოდა atomic settlement გზის გარეშე. ამ ხარვეზის მოცულობა არ გამჟღავნებულა (ხარვეზი); გილტების ბაზარი მთლიანობაში &gt;£2,6 ტრილიონი დაუფარავი ვალია.</p>
+<h3>6. Ondo Finance (OUSG)</h3>
+<p>OUSG TVL ~$770 მლნ (აპრილი 2026) Ethereum-ზე, Solana-ზე, XRPL-ზე, Polygon-ზე; Ondo-ს მთლიანი TVL $3 მლრდ-ს აჭარბებს. 6 მაისი 2026-ის პილოტი (Ondo + Kinexys by J.P. Morgan + Mastercard MTN + Ripple/XRPL) — ტოკენიზებული US Treasuries-ის პირველი near-real-time ტრანსსასაზღვრო კროს-ბანკური გამოსყიდვა: Ripple-მა OUSG გამოისყიდა XRPL-ზე (&lt;5 წმ), Ondo-მ ფიატი Mastercard MTN-ის გავლით ინიციირდა → Kinexys-მა Blockchain Deposit Account დაადებეტა → USD-ის ანგარიშსწორება Ripple-ის სინგაპურის ანგარიშზე განხორციელდა J.P. Morgan-ის კორესპონდენტული ქსელის გავლით. ანუ „წარმატებული“ პილოტიც კი ეყრდნობოდა 4 ცალკეულ მხარეს და კორესპონდენტულ ბანკინგს საბოლოო ფეხში; ტრადიციულად ასეთი ანგარიშსწორება 1–3 სამუშაო დღეს იღებს. OUSG-ის გამოსყიდვების დღიური/კვირეული მოცულობა არ გამჟღავნებულა (ხარვეზი); პირობები — mint/redeem 24/7, 0% საკომისიო, მინიმუმ $5 000.</p>
+<h3>7. BlackRock BUIDL</h3>
+<p>AUM ~$2,3–2,9 მლრდ (წყაროებს შორის სხვაობა; პიკი ~$2,9 მლრდ 2025 წლის შუაში, შემცირება ~$2,3 მლრდ-მდე 2026 წლის დასაწყისში); 9 ბლოკჩეინზე Wormhole-ის მეშვეობით (Ethereum ~40%, დანარჩენი სხვა ქსელებზე). „მიჯნა“: ქსელთაშორისი გადარიცხვები (Wormhole) და ფიატ-გამოსყიდვა Circle-ის USDC პულით (24/7, atomic settlement ლიკვიდობა). BUIDL-ის ქსელთაშორისი გადარიცხვებისა და Circle-ის გავლით ფიატ-გამოსყიდვების კონკრეტული დღიური მოცულობა არ გამჟღავნებულა (არსებობს მხოლოდ Wormhole-ის აგრეგატი — $17,6 მლრდ 2025 წელს ქსელის ყველა აქტივზე). ერთადერთი მკაცრი ნაკადის ციფრი — ~$447 მლნ გადინება 2025 წლის აგვისტოში (CCN); თვიური დივიდენდები $4–8 მლნ.</p>
+<h3>8. Partior</h3>
+<p>მხარს უჭერს USD, EUR, SGD-ს; გეგმავს AED, AUD, BRL, CAD, CNH, GBP, JPY, MYR, QAR, SAR-ს. დაგროვებითი მოცულობა „&gt;$1 მლრდ“ — ბოლო საჯარო ციფრია (ნოე. 2024, Deutsche Bank-ის ინვესტიციის დროს); 2025–2026 წლების განახლება არ არის (კრიტიკული ხარვეზი). როდესაც Partior-ის მონაწილე უხდის Partior-ის ქსელის გარეთ არსებულ ბანკს ან USD/EUR/SGD-ის გარეთ არსებულ ვალუტაში, ნაკადი კორესპონდენტულ ბანკინგში გადადის. OSTTRA/Baton-თან ინტეგრაცია (ივნისი 2025) FX PvP-ისთვის — მცდელობაა, გაფართოვდეს დაფარვა სწორედ „მიჯნაზე“. (ყურადღება: $20–30 მლრდ/დღე და $17 ტრილიონი დაგროვებით — Baton Systems-ის მოცულობებია და არა Partior-ის.)</p>
+<h3>9. HKMA EnsembleTX</h3>
+<p>რეალური ტრანზაქციების ფაზა (2025 წლის ნოემბრიდან, მთელი 2026 წლის განმავლობაში); 7 ბანკი (BOCHK, CCB Asia, Fubon, Fusion, StanChart HK, BEA, HSBC HK) + BlackRock, Franklin Templeton, HKEX, Ant. პირველი ცოცხალი კროს-ბანკური გარიგება — HSBC-მ HK$3,8 მლნ (~$489 000) გადარიცხა Ant International-ისთვის სხვა ბანკის საფულეში (13 ნოე. 2025). ბანკთაშორისი ანგარიშსწორება გადის HKD RTGS-ით (არ არის atomic settlement 24/7 — HKMA გეგმავს განახლებას ცენტრალური ბანკის ტოკენიზებულ ფულამდე). თითოეულ ბანკს საკუთარი DLT-ინფრასტრუქტურა აქვს, ამიტომ ბანკთაშორისი ნაკადი კროს-DLT-ორკესტრაციას მოითხოვს. პროგნოზული აგრეგატული მოცულობა არ გამჟღავნებულა (ხარვეზი).</p>
+<h3>10. DLR + HQLAX</h3>
+<p>იხ. პ.3. DLR-სა და HQLAX-ს შორის უზრუნველყოფის კონკრეტული მოცულობა არ გამჟღავნებულა (ხარვეზი).</p>
+<h2>შენიშვნები და შეზღუდვები</h2>
+<p><strong>პირველადი წყაროებით ვერიფიცირებულია:</strong> CLS ADV $7,9 ტრილიონი (H1 2025); $2,2 ტრილიონი/დღე FX რისკის შემცირების გარეშე (BIS 2022); ≥$500 მლრდ same-day CLS-ის გარეთ (CLS 2025); Kinexys &gt;$5 მლრდ/დღე; DLR $368 მლრდ/დღე (აპრ. 2026); Citi 250+ ბანკი/„მილიარდები“ დაგროვებით; HSBC Orion &gt;$3,5 მლრდ; OUSG ~$770 მლნ; $0,6–5,7 ტრილიონი ფრაგმენტაცია (WEF/Oliver Wyman); Swift $1,6 მლრდ/წელი; DBS–Kinexys, Broadridge–Fnality, Broadridge–HQLAX, Ondo-გამოსყიდვის პილოტები.</p>
+<p><strong>შეფასებები/ექსტრაპოლაციები:</strong> ჯამური „მიჯნა“ $2,7–3,5 ტრილიონი/დღე — ვერიფიცირებული FX-ხარვეზის ($2,2 ტრილიონი რისკის შემცირების გარეშე, ნაწილობრივ კვეთს ≥$0,5 ტრილიონ same-day-ს) პლუს უხეში დანამატი კორესპონდენტულ/რეპო/ანგარიშსწორების ნაკადებზე atomic settlement სისტემების გარეთ; სიზუსტე ±30% და მეტი. ეს არ არის პლატფორმების მოცულობებთან ორმაგი დათვლა — ეს არის მოცულობა, რომელიც დღეს ფიზიკურად ხელით გადის.</p>
+<p><strong>კრიტიკული ხარვეზები (საჯაროდ არ გამჟღავნებულა):</strong> Kinexys-ის წილი პერიმეტრს გარეთ; Citi-ის კროს-ბანკური ჩავარდნების დღიური მოცულობა; რეპოს ფულადი ფეხი DLR-ის გარეთ; DLR↔HQLAX უზრუნველყოფის მოცულობა; OUSG-ის დღიური გამოსყიდვები; BUIDL-ის ქსელთაშორისი მოცულობა; Partior-ის მოცულობა 2025–2026 წლებში (გაყინულია „&gt;$1 მლრდ“-ზე 2024 წლის ნოემბრიდან); EnsembleTX-ის აგრეგატული პროგნოზი. ამ პუნქტებზე ნებისმიერი ციფრი ექსტრაპოლაციაა და არა ფაქტი.</p>
+<p><strong>წყაროებს შორის სხვაობები:</strong> $27 ტრილიონი ნოსტრო — Circle-ის შეფასებაა (მარტი 2025), არა BIS-ის მონაცემები; კონკურენტული შეფასებები $400 მლრდ–$1 ტრილიონის აგრეგატს ასახელებს; BUIDL AUM ($2,3 vs $2,9 მლრდ) და Kinexys ADV ($5 vs $7 მლრდ) თარიღების მიხედვით განსხვავდება; საკონსულტაციო ციფრები ($20/ტრანზაქცია McKinsey 2018; $120 მლრდ Oliver Wyman/JPM 2021) მოძველებულია და მესამე წყაროებით არის მოწოდებული.</p>
+<p>„ახალი“ პლატფორმების მრავალი ციფრი კრიპტო-მედიიდანაა (მეორადი წყაროები, უნდა მოინიშნოს როგორც მიახლოებითი); პირველადი და სანდო წყაროებია BIS, CLS, Swift, WEF/Oliver Wyman, ბანკების პრესრელიზები.</p></div></div></template></article><article class="glowcard pcard reveal d1" id="budget-flows" data-ka="1"><button class="phead" type="button" aria-haspopup="dialog"><span class="rtag"><span class="lang lang-en inl">6 December 2026 · AFC · Public finance · Settlement · EN / KA</span><span class="lang lang-ka inl" lang="ka">2026 წლის 6 დეკემბერი · AFC · საჯარო ფინანსები · ანგარიშსწორება · EN / KA</span></span><h3><span class="lang lang-en inl">Budget flows</span><span class="lang lang-ka inl" lang="ka">საბიუჯეტო ნაკადები</span></h3><p><span class="lang lang-en inl">A budget flow is any movement of value that arises in a state&#x27;s financial management, from collecting revenue to spending, from social transfers to servicing international obligations.</span><span class="lang lang-ka inl" lang="ka">საბიუჯეტო ნაკადი არის ღირებულების ნებისმიერი გადაადგილება, რომელიც სახელმწიფოს ფინანსურ მართვაში წარმოიშობა — შემოსავლების აკრეფიდან ხარჯვამდე, სოციალური ტრანსფერებიდან საერთაშორისო ვალდებულებების მომსახურებამდე.</span></p><span class="go"><span class="lang lang-en inl">Read here</span><span class="lang lang-ka inl" lang="ka">წაიკითხეთ აქ</span><i aria-hidden="true"></i></span></button><template class="pfull"><div class="lang lang-en on"><h2 class="ptitle">Budget flows</h2><div class="pmeta">6 December 2026 · Ketevan Arevadze</div><div class="prose"><h2>3.1 What a budget flow is</h2>
+<p>A budget flow is any movement of value that arises in the financial management of a state — from the collection of revenue to spending operations, from social transfers to servicing international obligations. It is the axis on which the financial sovereignty of any modern state is built.</p>
+<p>According to the OECD's Government at a Glance 2025, government revenue in the organisation's member countries averages 37.9 percent of the economy. On the spending side, social transfers remain one third of total expenditure, and public employee compensation about one fifth. This means that trillions of dollars of government money move through the world's financial system every day — as revenue into the state's account and as spending out of it.</p>
+<p>The fundamental divide runs between domestic and cross-border budget flows. Domestic flows — budget execution through the Treasury Single Account (TSA), internal transfers, the payment of salaries and pensions — take place in the system of the national central bank and commercial banks, under the law of their own jurisdiction. Cross-border flows — international aid, multilateral grants, sovereign debt service, sovereign wealth fund operations — pass through a chain of correspondent banks, coordinated by SWIFT and the RTGS systems of individual central banks.</p>
+<p>The central architectural element of modern financial management, the Treasury Single Account, has been introduced in most jurisdictions of the world. It consolidates government cash resources in one account (usually at the central bank), which allows the treasury service to see and manage total liquidity in real time. The central bank holds the TSA and carries out RTGS settlement. The ministry of finance or the treasury service manages execution. Commercial banks act as agents for payment recipients or for the payment of salaries.</p>
+<p>In Georgia, the TSA has operated since 2006. The Financial-Analytical Service of the Ministry of Finance manages four joint systems: e-Treasury, e-Budget, e-DMS for debt management and e-HRMS. This is a fully domestically developed PFMS, connected to the National Bank through RTGS for the lari and through SWIFT for foreign currency, and integrated with the databases of the State Procurement Agency, the Revenue Service and individual registries.</p>
+<h2>3.2 Who operates today, and how</h2>
+<p>The scale of global budget flows exceeded historical levels in 2025. According to the International Monetary Fund's Fiscal Monitor reports of October 2025 and April 2026, global government debt approached 94 percent of gross domestic product in 2025 and, according to the forecast, will exceed 100 percent by 2029 — the highest level since 1948. Interest spending rose to 2.9 percent of gross domestic product in 2025, from only 2 percent in 2020. The Director of the IMF's Fiscal Affairs Department, Vitor Gaspar, stated plainly that the risks are widespread and tilted towards faster debt accumulation. This finding matters for AFC's positioning: state financial management is under the highest pressure in the last seventy years, which raises demand for efficient, transparent and low-cost budget infrastructure.</p>
+<p>The digital infrastructure for domestic budget execution is made up of Integrated Financial Management Information Systems (IFMIS). India's PFMS, Brazil's SIAFI, Indonesia's SPAN, Georgia's PFMS, Russia's "Digital Treasury" (the "Electronic Budget" and the unified public procurement system) — each national system covers the entire budget cycle from planning through execution to monitoring. These systems do not compete with each other, because each works exclusively within one jurisdiction.</p>
+<p>A group of multilateral development banks takes part in cross-border budget flows. The World Bank's IBRD new commitments in fiscal year 2025 (ended 30 June) were $40.9 billion in net commitments and $30.8 billion in disbursements. IDA: $39.9 billion in commitments across 303 operations. These figures include loans, grants and guarantees, whose execution passes through both the treasury services of donor countries and the TSAs of recipient countries. In 2025 the EBRD provided in Georgia €25 million for Tegeta Motors and $65 million for Rustavi Azot, which went through the Georgian government's debt portfolio. The ADB remains Georgia's largest multilateral partner — cumulative investment has exceeded $5 billion, and the new $233.2 million CLEAR water supply programme approved in October 2025 is an example of how value moves from a multilateral bank to the TSA of a recipient country.</p>
+<p>Another important layer of modern fiscal management is sovereign wealth funds, which manage trillion-dollar assets worldwide, from Norway's Government Pension Fund to Saudi Arabia's PIF and Singapore's Temasek. These funds conduct continuous cross-border investment operations, whose settlement today mostly runs through traditional securities market infrastructure.</p>
+<h2>3.3 In cross-border and intergovernmental flows</h2>
+<p>Sovereign debt operations — issuance, servicing, settlement — are one of the largest categories of budget flows. In January 2026 the Government of Georgia pre-emptively refinanced the $500 million Eurobond issued in 2021, which was due for payment on 22 April 2026. The new $500 million issue, with a five-year maturity and a 5.125 percent coupon, listed on the London Stock Exchange, was oversubscribed five and a half times — total demand of about $2.8 billion from more than 100 investors, a spread of 152 basis points over the US Treasury, compared with 235 basis points on the previous issue. The lead managers were J.P. Morgan, Citi, ICBC and Société Générale. The Pension Fund of Georgia invested $20 million.</p>
+<p>This operation is an example of how a cross-border budget flow is processed in today's infrastructure. Payments are made in fiat dollars through the SWIFT network, through a chain of correspondent banks to a bank in New York. Settlement runs on the standard T+2 securities cycle through Euroclear and Clearstream. This is infrastructure that works, but at no stage does it cover the budget process in a single view — the receipt of revenue, the top-up of the investment fund's account, the execution of the coupon payment, the conversion into another currency are separate operations in different systems.</p>
+<p><strong>Regional context in 2025–2026.</strong> The Middle Corridor (TITR), through Georgia, Azerbaijan, Kazakhstan and Central Asia, recorded in the first half of 2025 a cargo flow of 2.3 million tonnes, a 7 percent increase over the previous year. The Kazakhstan–Georgia cooperation programme for 2026–2027 directs more than $600 million to expanding the Middle Corridor. This financing runs through state budgets, multilateral banks (IFC, AIIB and Standard Chartered jointly $300 million for the electrification of Kazakhstan's railway alternative through Tbilisi, January 2026) and national funds (the activated Kazakhstan–Azerbaijan direct investment fund, October 2025). This is a region where large Western and Chinese budget-digital initiatives do not fully cover the settlement infrastructure.</p>
+<p>The sanctions regime in 2025–2026 directly changes the structure of cross-border budget flows. Russia's involvement in SPFS and CIPS, the attempts of individual BRICS countries to develop alternative settlement infrastructure, and the efforts of Central Asian countries to keep a neutral position all change the configuration in which sovereign finance moves.</p>
+<h2>3.4 Digitalisation and tokenisation of budget flows in 2025–2026</h2>
+<p>Over the last two years the digitalisation of sovereign finance has moved from experiment to a real phase. This changes the scenario for AFC.</p>
+<p>Production-scale tokenised sovereign debt has been reached in the world in only one case — Hong Kong. On 11 November 2025 the government of the Hong Kong Special Administrative Region issued its third digital green bond: about HK$10 billion (about $1.28 billion), in four currency tranches — HKD, CNY, USD and EUR. Total subscriptions exceeded HK$130 billion, 13 times oversubscribed. It became the world's largest digital bond. In principle, it was the world's first case in which tokenised central bank money (e-CNY and e-HKD) was integrated into the primary settlement process for the HKD and CNY tranches. Settlement was reduced from T+5 to T+1. The platform was HSBC Orion, and clearing was through the Central Moneymarkets Unit. The digital token standard used, DTI (ISO 24165), is linked to the ISIN and LEI standards.</p>
+<p>In the remaining countries the process stayed at the pilot level. On 12 February 2026, the UK's HM Treasury announced that HSBC Orion was selected as the pilot platform for the Digital Gilt Instrument (DIGIT). The Bank of Canada, Export Development Canada, RBC and TD jointly presented in March 2026 Project Samara — the first tokenised bond settled in central bank deposits. Singapore, Korea and Japan are working on pilots. In December 2025 the Marshall Islands issued USDM1 — the first digital sovereign bond financing a basic income programme on-chain, on the Stellar blockchain.</p>
+<p>A separate and important layer is tokenised US Treasury tokens. This is not a US government issuance itself, but a private product that wraps long-term holdings of Treasuries. As of 13 May 2026, the total market value reached a record $15.35 billion. The leaders are Circle USYC at $2.91 billion, BlackRock BUIDL at $2.58 billion, Ondo USDY at $2.14 billion and Franklin BENJI at $2.05 billion. This is a fact that changes the landscape of the sovereign debt market: holding sovereign debt becomes possible in the form of a programmable token, even if the issuer is not the state itself.</p>
+<p>Switzerland is a separate case. Under the SNB's Project Helvetia III, by mid-2025 six digital bonds had been issued, worth CHF 750 million, settled in wholesale central bank digital currency on the DLT platform of SIX Digital Exchange. In 2025 the SNB carried out the world's first monetary policy operation on DLT — CHF 64 million of SNB Bills with a one-week maturity. The project was extended to mid-2027.</p>
+<p>CBDC for budget payments is a structural shift in 2026. Russian Federal Law No. 303-FZ, signed by the President on 31 July 2025, amends the Budget Code and opens a digital account of the Federal Treasury. From 1 January 2026 the Russian treasury receives budget revenue in digital rubles. The list of permitted spending covers social transfers, pensions, public sector salaries, capital construction and the maintenance of state property. The programmability function has been tested in Tatarstan since March 2025 under the concept of "experimental conditional spending". The first budget payment in digital rubles was made in September 2025. According to Alla Bakina, Director of the National Payment System Department of the Central Bank of Russia, within seven years the digital ruble will account for 5 percent of total payment volume.</p>
+<p>State use of China's e-CNY continues in pilot form. In Chashan, the settlement of civil servants' salaries. In Ningbo, the conditional distribution of salaries to construction workers through smart contracts. In Chengdu, payment of school fees through smart contracts. From 1 January 2026 the e-CNY was reclassified as a bank deposit liability — a signal that the focus is shifting from the "digital cash" function to deep integration into the regulated financial system.</p>
+<p>Separately, the role of stablecoins. The US GENIUS Act, signed on 18 July 2025, created the first federal legal framework for payment stablecoins: 100 percent reserves in cash and short-term Treasuries, monthly disclosure, a ban on paying interest to holders, and priority for holders in case of insolvency. Stablecoin capitalisation exceeded $300 billion at the end of 2025. There is no direct data on US government payments in stablecoins, but a link to the budget exists indirectly — growing demand for short-term Treasury securities in stablecoin reserves affects the cost of sovereign borrowing.</p>
+<h2>3.5 Jurisdictional impact</h2>
+<p>The management of budget flows is subject to multilayered regulation, which is changing quickly in 2025–2026.</p>
+<p>The IMF's October 2025 Fiscal Monitor report, "Spending Smarter", stresses that expanding fiscal space requires digital instruments and improved administration. 55 countries are in debt distress or at high risk of it — a finding that shows that modern fiscal management needs instruments that raise efficiency within existing resources.</p>
+<p>The sanctions regime changes the structure of cross-border budget flows. Russia's disconnection from SWIFT in 2022 accelerated the development of alternative infrastructure — SPFS, CIPS, BRICS Pay, mBridge. The digital ruble and the e-CNY are partly being developed as a response to sanctions exposure. The 17th BRICS summit in Rio de Janeiro in July 2025 supported continuing the BRICS Cross-Border Payments Initiative — though the system remains in the planning phase and is not operational. Western sanctions screening changes payment routes for small countries, among them Georgia.</p>
+<p>Regional impact in the Georgian context. Georgia's macro-financial position remains disciplined in 2025. The IMF's Article IV consultation, concluded on 21 July 2025 (Country Report 2025/216), forecasts economic growth of 7.2 percent in 2025, converging to 5 percent over the medium term. Government debt fell to 36 percent of gross domestic product — a return to the pre-pandemic level. The deficit was 2.4 percent in 2024, and the 2025 target is 2.5 percent. The 2026 budget, adopted by Parliament in early December 2025: total spending GEL 36.285 billion, tax revenue GEL 27.04 billion, a deficit of 2.5 percent of gross domestic product (GEL 2.9 billion), nominal gross domestic product GEL 114.121 billion, real growth of 5 percent. Estimated new borrowing is GEL 5.1 billion (GEL 1.8 billion domestic, GEL 3.3 billion external). Health and social spending remains the central expenditure item of the budget — GEL 9.668 billion.</p>
+<p>The ratings picture: Fitch — BB, stable (revised from "negative" in 2025, against a 37.2 percent increase in reserves). S&amp;P — BB, stable. Moody's — Ba2, negative (24 March 2025, because of institutional governance risks, while fiscal strength is maintained). This is one notch below investment grade, which shows that Georgia's sovereign risk in 2025–2026 is not hard to resolve, but requires continued disciplined fiscal management.</p>
+<h2>3.6 What remains unresolved in 2025–2026</h2>
+<p>Nine fundamental problems remain unresolved in budget flows worldwide.</p>
+<p><strong>First</strong> — real-time settlement of international state payments. Most still take days through SWIFT and correspondent banking. The BIS's Project Agorá confirmed this problem on 27 May 2026 and showed a solution, but only at prototype level, with no talk of real production timelines.</p>
+<p><strong>Second</strong> — integration of national IFMIS / treasury systems with international payment rails. National systems — Georgia's PFMS, Russia's "Electronic Budget", India's PFMS, Brazil's SIAFI, Indonesia's SPAN — do not have a standardised interface to cross-border tokenised rails.</p>
+<p><strong>Third</strong> — programmable conditional transfers across jurisdictions. Programmability has been proven within countries — the digital ruble in Tatarstan, the e-CNY in Ningbo — but not in cross-jurisdiction production.</p>
+<p><strong>Fourth</strong> — cross-border settlement of tokenised sovereign debt at production scale. Only Hong Kong came close (e-CNY/e-HKD). The rest are pilots.</p>
+<p><strong>Fifth</strong> — moving from one form of value to another (fiat → CBDC → token → fiat) in a single budget operation across borders. Agorá, Pontes and Helvetia solve individual parts, not the whole.</p>
+<p><strong>Sixth</strong> — cross-border budget transparency and audit. Sovereign wealth fund operations, the verification of international aid, anti-corruption transparency — all without a unified audit trail.</p>
+<p><strong>Seventh</strong> — dependence on USD and EUR correspondent banks. States with non-reserve currencies are forced to go through a correspondent bank in New York or Frankfurt, which raises cost and time.</p>
+<p><strong>Eighth</strong> — sanctions exposure for small jurisdictions. Georgia's example, the attempt of four banks to join CIPS, shows that small countries try to reduce dependence on Western correspondents while keeping Western financial integration at the same time.</p>
+<p><strong>Ninth</strong> — sovereign wealth fund operations across jurisdictions with multiform value. Sovereign funds hold fiat money, securities, physical assets and, in part, digital assets. There is no unified settlement layer among them.</p>
+<h2>3.7 How the picture changes with AFC</h2>
+<p>The function of AFC in budget flows emerges clearly from the factual data of 2025–2026.</p>
+<p><strong>The central fact:</strong> the architecture of the BIS's Project Agorá, announced on 27 May 2026, clearly confirms the principle that underlies AFC. Agorá's two-layer architecture — central bank reserves remain on separate jurisdictional ledgers under the full control of each central bank, while a single process layer only coordinates between them — is exactly the model in which AFC is built. The central bank is fixed at the top of the process. Orchestration does not arise by itself in the central banks' money ledgers. Value physically remains on the central bank's balance sheet.</p>
+<p>This is the structure into which AFC fits naturally. AFC does not replace the treasury service. AFC does not place itself above the central bank. AFC is a callable layer, which the treasury service, the ministry of finance or the central bank calls from its payment hub when a budget flow requires settlement between values of different forms (fiat, CBDC, tokenised bond) or across different jurisdictions.</p>
+<p><strong>A concrete example.</strong> Imagine that one country's treasury service holds reserves, part in fiat dollars, part in tokenised Treasuries, part in a central bank digital currency within a second jurisdiction. The treasury service has to meet a specific spending obligation in a third jurisdiction — paying a sovereign debt coupon, or meeting a multilateral bank obligation. Today this requires several separate operations: conversion, a fiat transfer by SWIFT, passage through a correspondent bank, final settlement in another fiat currency. This is a fragmented process — delayed in time, lossy in value, scattered in audit.</p>
+<p>In the AFC model, the treasury service, within its Treasury Single Account, through a standardised API, turns the whole process into one operation. AFC breaks it into stages: the first stage — fixing at the source (the central bank's anchor). The second — conversion through licensed anchors within their jurisdictions. The third — completion by crediting in the system of the third jurisdiction. A single audit trail combines the identifiers of the separate stages — the UETR in SWIFT, the central bank's fixing, the anchors' record — into one AFC process ID. Value does not remain in AFC. Within AFC there is no custody, no conversion in its own name and no issuance. The licensed functions are performed by anchors in their own jurisdictions.</p>
+<p>Separately and importantly — a regional opportunity for Georgia and the Caucasus region. The seven (and now eight, with Canada joining) central banks of Project Agorá cover the world's reserve currencies. mBridge covers China's orbit — China, Hong Kong, Thailand, the United Arab Emirates, Saudi Arabia. What is left in the middle is a geopolitically neutral space: the South Caucasus, Central Asia, part of MENA. The Middle Corridor is already marked by growing financial flows — the joint Kazakhstan–Georgia $600 million financing for 2026–2027, and the $300 million IFC–AIIB–Standard Chartered financing for Kazakhstan's railway. This is a region in which the digitalisation of sovereign finance is already happening, but a production-level unified settlement layer does not yet exist.</p>
+<p>Georgia's own position is clear. The National Bank's digital lari project has stayed at pilot level. On 25 May 2026, Tether and the Government of Georgia announced the GEL₮ stablecoin — this is not a CBDC, but a private issuer under the supervision of the National Bank. NBG Order No. 52/04 (March 2026) opens a stablecoin framework with 100 percent reserves, compatible with the US GENIUS Act. This configuration — a separate national digital debt project, a private stablecoin under National Bank supervision, a framework for licensed VASPs, an investment rating one notch below investment grade, reduced public debt — creates a platform in which a layer like AFC can be naturally integrated.</p>
+<p>This does not mean that AFC tries to turn itself into an alternative to the central bank or the treasury service. The function of AFC, in the phase of digitalisation of sovereign finance — when national IFMIS systems already work, central banks already hold their CBDC or stablecoin frameworks, and multilateral banks already issue obligations — is to bring in a single orchestration layer that combines separate flows into one atomic process, with the coordination of licensed anchors and the treasury service's unified view, and without requiring the replacement of any existing layer.</p>
+<p>This is the structural opportunity in budget flows in 2026 — when global government debt is heading to 100 percent of gross domestic product, when the tokenised sovereign debt market is heading to tens of billions of dollars, when CBDC in budget execution moves into the production phase, and when the Caucasus–Caspian–Central Asia region is marked as an open neutral space in which a layer like AFC can be embedded naturally.</p></div></div><div class="lang lang-ka" lang="ka"><h2 class="ptitle">საბიუჯეტო ნაკადები</h2><div class="pmeta">2026 წლის 6 დეკემბერი · Ketevan Arevadze</div><div class="prose"><h2>3.1 რა არის საბიუჯეტო ნაკადი</h2>
+<p>საბიუჯეტო ნაკადი არის ღირებულების ნებისმიერი მოძრაობა, რომელიც წარმოიქმნება სახელმწიფოს ფინანსური მართვის პროცესში — შემოსავლების შეგროვებიდან ხარჯვით ოპერაციებამდე, სოციალური ტრანსფერებიდან საერთაშორისო ვალდებულებების მომსახურებამდე. ეს არის ის ღერძი, რომელზეც ეშენება ნებისმიერი თანამედროვე სახელმწიფოს ფინანსური სუვერენიტეტი.</p>
+<p>OECD-ის Government at a Glance 2025-ის მონაცემებით, ორგანიზაციის წევრი ქვეყნების სახელმწიფო შემოსავლები შეადგენს ეკონომიკის საშუალოდ 37,9 პროცენტს. ხარჯვით მხარეზე სოციალური ტრანსფერები რჩება ერთი მესამედი ჯამური ხარჯვისა, ხოლო საჯარო მოსამსახურეთა ანაზღაურება — დაახლოებით ერთი მეხუთედი. ეს ნიშნავს, რომ მსოფლიოს ფინანსური სისტემის გავლით ყოველდღიურად მოძრაობს ტრილიონობით დოლარის სახელმწიფო ფული — შემოსავლის ფორმით სახელმწიფოს ანგარიშზე და ხარჯვის ფორმით სახელმწიფოს ანგარიშიდან.</p>
+<p>ფუნდამენტური განცალკევება გადის შიდა და ტრანსსასაზღვრო საბიუჯეტო ნაკადებს შორის. შიდა ნაკადები — ბიუჯეტის შესრულება ერთიანი სახაზინო ანგარიშის (Treasury Single Account, TSA) გავლით, შიდა ტრანსფერები, ხელფასებისა და პენსიების გადახდა — ხდება ეროვნული ცენტრალური ბანკისა და კომერციული ბანკების სისტემაში, საკუთარი იურისდიქციის სამართლის ფარგლებში. ტრანსსასაზღვრო ნაკადები — საერთაშორისო დახმარება, მრავალმხრივი გრანტები, სუვერენული ვალის მომსახურება, სუვერენული ფონდების ოპერაციები — გადის კორესპონდენტ ბანკთა ჯაჭვის გავლით, SWIFT-ის და ცალკეული ცენტრალური ბანკების RTGS სისტემების კოორდინაციით.</p>
+<p>თანამედროვე ფინანსური მართვის ცენტრალური არქიტექტურული ელემენტი — ერთიანი სახაზინო ანგარიში — დანერგილია მსოფლიოს უმეტეს იურისდიქციებში. იგი აერთიანებს სახელმწიფო ფულად რესურსებს ერთ ანგარიშზე (ჩვეულებრივ ცენტრალურ ბანკში), რაც სახაზინო სამსახურს უძლევას ნახოს და მართოს მთლიანი ლიკვიდურობა რეალურ დროში. ცენტრალური ბანკი ფლობს TSA-ს და ახორციელებს RTGS ანგარიშსწორებებს. ფინანსთა სამინისტრო ან სახაზინო სამსახური მართავს შესრულებას. კომერციული ბანკები გვევლინება გადახდის მიმღების ან ხელფასების გაცემის აგენტებად.</p>
+<p>საქართველოს შემთხვევაში TSA ფუნქციონირებს 2006 წლიდან. ფინანსთა სამინისტროს ფინანსურ-ანალიტიკური სამსახური მართავს ოთხ ერთობლივ სისტემას: e-Treasury, e-Budget, e-DMS ვალის მართვისთვის და e-HRMS. ეს არის სრულად შიდა შემუშავებული PFMS, რომელიც დაკავშირებულია ეროვნულ ბანკთან RTGS-ის გავლით ლარისთვის და SWIFT-ის გავლით უცხოური ვალუტისთვის, და ინტეგრირებულია სახელმწიფო შესყიდვების სააგენტოს, შემოსავლების სამსახურის და ცალკეული რეესტრების ბაზებთან.</p>
+<h2>3.2 ვინ მუშაობს დღეს და როგორ</h2>
+<p>გლობალური საბიუჯეტო ნაკადების მასშტაბი 2025 წელს გადააჭარბა ისტორიულ მაჩვენებლებს. საერთაშორისო სავალუტო ფონდის Fiscal Monitor-ის ოქტომბრის 2025 და აპრილის 2026 ანგარიშების მიხედვით, გლობალური სახელმწიფო ვალი 2025 წელს მიუახლოვდა მთლიანი შიდა პროდუქტის 94 პროცენტს და პროგნოზის თანახმად გადააჭარბებს 100 პროცენტს 2029 წლისთვის — ეს არის უმაღლესი დონე 1948 წლის შემდეგ. პროცენტული ხარჯვა გაიზარდა მთლიანი შიდა პროდუქტის 2,9 პროცენტამდე 2025 წელს, რომელიც 2020 წელს იყო მხოლოდ 2 პროცენტი. IMF-ის ფისკალური საკითხების დეპარტამენტის დირექტორმა ვიტორ გასპარმა აშკარად განაცხადა, რომ რისკები ფართოდ გავრცელებულია და ვალის უფრო სწრაფი დაგროვებისკენ მიდრეკილი. ეს ფიქსაცია მნიშვნელოვანია AFC-ის პოზიციონირებისთვის: სახელმწიფოს ფინანსური მართვა იმყოფება უმაღლესი წნევის ქვეშ ბოლო სამოცდაათი წლის განმავლობაში, რაც ზრდის მოთხოვნას ეფექტურ, გამჭვირვალე და დაბალი ხარჯიანი საბიუჯეტო ინფრასტრუქტურის მიმართ.</p>
+<p>შიდა საბიუჯეტო შესრულების ციფრულ ინფრასტრუქტურას წარმოადგენენ ინტეგრირებული ფინანსური მართვის საინფორმაციო სისტემები (Integrated Financial Management Information Systems, IFMIS). ინდოეთის PFMS, ბრაზილიის SIAFI, ინდონეზიის SPAN, საქართველოს PFMS, რუსეთის „ციფრული ხაზინა“ („ელექტრონული ბიუჯეტი“ და სახელმწიფო შესყიდვების ერთიანი სისტემა) — თითოეული ეროვნული სისტემა ფარავს მთლიან ბიუჯეტურ ციკლს დაგეგმვიდან შესრულებამდე და მონიტორინგამდე. ეს სისტემები არ კონკურირებენ ერთმანეთთან, რადგან თითოეული ექსკლუზიურად მუშაობს ერთი იურისდიქციის ფარგლებში.</p>
+<p>ტრანსსასაზღვრო საბიუჯეტო ნაკადებში მონაწილეობს მრავალმხრივი განვითარების ბანკების ჯგუფი. მსოფლიო ბანკის IBRD-ის ახალი ვალდებულებები 2025 ფისკალურ წელს (30 ივნისს დასრულებული) — 40,9 მილიარდი დოლარის წმინდა ვალდებულებები და 30,8 მილიარდი დოლარის გასაცემები. IDA — 39,9 მილიარდი დოლარის ვალდებულებები 303 ოპერაციით. ეს ციფრები მოიცავს კრედიტებს, გრანტებსა და გარანტიებს, რომელთა შესრულება გადის როგორც დონორი ქვეყნების სახაზინო სამსახურების, ისე მიმღები ქვეყნების TSA-ების გავლით. EBRD-მ საქართველოში 2025 წელს გასცა 25 მილიონი ევრო Tegeta Motors-ისთვის და 65 მილიონი დოლარი Rustavi Azot-ისთვის, რომელიც გავიდა საქართველოს მთავრობის სავალო პორტფელის ფარგლებში. ADB რჩება ყველაზე მსხვილ მრავალმხრივ პარტნიორად საქართველოსთვის — დაგროვებითი ინვესტიცია გადააჭარბა 5 მილიარდ დოლარს, ხოლო 2025 წლის ოქტომბერში დამტკიცებული ახალი 233,2 მილიონი დოლარის CLEAR წყალმომარაგების პროგრამა მაგალითია იმისა, თუ როგორ მოძრაობს ღირებულება მრავალმხრივი ბანკიდან მიმღები ქვეყნის TSA-ში.</p>
+<p>თანამედროვე ფისკალური მართვის სხვა მნიშვნელოვანი ფენა — სუვერენული ფონდები, რომელთა მართვის ქვეშ მსოფლიოში არსებობს ტრილიონ-დოლარიანი აქტივები ნორვეგიის Government Pension Fund-დან საუდის PIF-მდე და სინგაპურის Temasek-ამდე. ეს ფონდები აწარმოებენ მუდმივ ტრანსსასაზღვრო ინვესტიციურ ოპერაციებს, რომელთა ანგარიშსწორება დღეს უმეტესწილად ხდება ტრადიციული ფასიანი ქაღალდების ბაზრის ინფრასტრუქტურის გავლით.</p>
+<h2>3.3 ტრანსსასაზღვრო და მთავრობათაშორის ნაკადებში</h2>
+<p>სუვერენული ვალის ოპერაციები — ემისია, მომსახურება, ანგარიშსწორება — წარმოადგენს საბიუჯეტო ნაკადების ერთ-ერთ ყველაზე მსხვილ კატეგორიას. საქართველოს მთავრობამ 2026 წლის იანვარში წინსწრებით დაარეფინანსირა 2021 წელს გამოშვებული 500 მილიონი დოლარის ევრობონდი, რომელიც გადახდას ექვემდებარებოდა 22 აპრილს 2026 წელს. ახალი 500 მილიონი დოლარის გამოშვება ხუთწლიანი ვადით, 5,125 პროცენტიანი კუპონით, ლონდონის საფონდო ბირჟაზე, ხუთჯერ-ნახევარჯერ ზედმეტად მოთხოვნილი — საერთო მოთხოვნა 2,8 მილიარდი დოლარის ფარგლებში 100-ზე მეტი ინვესტორისგან, სპრედი 152 ბაზის-პუნქტი US Treasury-ის მაჩვენებლის ზემოთ, წინა გამოშვების 235 ბაზის-პუნქტთან შედარებით. ლიდ-მენეჯერები — J.P. Morgan, Citi, ICBC, Société Générale. საქართველოს საპენსიო ფონდმა ჩადო 20 მილიონი დოლარი.</p>
+<p>ეს ოპერაცია მაგალითია იმისა, თუ როგორ მუშავდება ტრანსსასაზღვრო ბიუჯეტური ნაკადი დღევანდელ ინფრასტრუქტურაში. გადახდები ხდება ფიატ-დოლარში SWIFT-ის ქსელის გავლით, კორესპონდენტ ბანკთა ჯაჭვით ნიუ-იორკის ბანკში. ანგარიშსწორება — ფასიანი ქაღალდების სტანდარტული T+2 ციკლით Euroclear-ისა და Clearstream-ის გავლით. ეს არის ის ინფრასტრუქტურა, რომელიც მუშაობს, მაგრამ რომელიც არც ერთ ეტაპზე არ ფარავს ბიუჯეტურ პროცესს ერთიანი ხედვით — შემოსავლის შესვლა, საინვესტიციო ფონდის ანგარიშის შევსება, კუპონის გადახდის შესრულება, კონვერსია სხვა ვალუტაში — ეს ცალკეული ოპერაციებია სხვადასხვა სისტემაში.</p>
+<p><strong>რეგიონული კონტექსტი 2025-2026 წლებში.</strong> შუა დერეფანი (Middle Corridor / TITR) საქართველოს, აზერბაიჯანის, ყაზახეთის და ცენტრალური აზიის გავლით 2025 წლის პირველ ნახევარში ფიქსირდებოდა 2,3 მილიონი ტონის ტვირთის ნაკადით — 7 პროცენტიანი ზრდით წინა წელთან შედარებით. ყაზახეთის და საქართველოს თანამშრომლობის პროგრამა 2026-2027 წლებისთვის მიმართავს 600 მილიონ დოლარზე მეტს შუა დერეფნის გაფართოებაზე. ეს ფინანსირება გადის სახელმწიფო ბიუჯეტებიდან, მრავალმხრივი ბანკებიდან (IFC, AIIB, Standard Chartered ერთობლივად 300 მილიონი დოლარი ყაზახეთის რკინიგზის თბილისის ალტერნატივის ელექტრიფიკაციისთვის, იანვარი 2026) და ეროვნული ფონდებიდან (აქტივირებული ყაზახეთ-აზერბაიჯანის პირდაპირი ინვესტიციების ფონდი, ოქტომბერი 2025). ეს არის რეგიონი, სადაც დასავლური და ჩინური მსხვილი საბიუჯეტო-ციფრული ინიციატივები სრულად არ ფარავენ ანგარიშსწორების ინფრასტრუქტურას.</p>
+<p>სანქციური რეჟიმი 2025-2026 წლებში პირდაპირ ცვლის ტრანსსასაზღვრო ბიუჯეტური ნაკადების სტრუქტურას. რუსეთის ჩართულობა SPFS-ში და CIPS-ში, ცალკეული BRICS-ის ქვეყნების ცდილობა ალტერნატიული ანგარიშსწორების ინფრასტრუქტურის შემუშავებაში, ცენტრალური აზიის ქვეყნების მცდელობა დაიცვან ნეიტრალური პოზიცია — ეს ყველაფერი ცვლის იმ კონფიგურაციას, რომელშიც სუვერენული ფინანსები მოძრაობს.</p>
+<h2>3.4 საბიუჯეტო ნაკადების ციფრიზაცია და ტოკენიზაცია 2025-2026 წლებში</h2>
+<p>ბოლო ორ წელიწადში სუვერენული ფინანსების ციფრიზაცია გადავიდა ექსპერიმენტიდან რეალურ ფაზაში. ეს ცვლის სცენარს AFC-სთვის.</p>
+<p>ტოკენიზებული სუვერენული ვალის წარმოების მასშტაბი მსოფლიოში მიღწეულია მხოლოდ ერთ შემთხვევაში — ჰონგ-კონგში. 2025 წლის 11 ნოემბერს ჰონგ-კონგის ადმინისტრაციული რეგიონის მთავრობამ გამოუშვა მესამე ციფრული მწვანე ობლიგაცია: დაახლოებით 10 მილიარდი ჰონგ-კონგის დოლარის (დაახლოებით 1,28 მილიარდი დოლარის) ფარგლებში, ოთხი სავალუტო ტრანშით — HKD, CNY, USD და EUR. საერთო ხელმოწერა გადააჭარბა 130 მილიარდ ჰონგ-კონგის დოლარს — 13-ჯერ ზედმეტი მოთხოვნა. ეს გახდა მსოფლიოს უმსხვილესი ციფრული ობლიგაცია. პრინციპული მნიშვნელობით — ეს იყო მსოფლიოს პირველი შემთხვევა, როდესაც ცენტრალური ბანკის ტოკენიზებული ფული (e-CNY და e-HKD) ინტეგრირდა პირველადი ანგარიშსწორების პროცესში HKD-სა და CNY-ის ტრანშებისთვის. ანგარიშსწორება შემცირდა T+5-დან T+1-მდე. პლატფორმა — HSBC Orion, კლირინგი — Central Moneymarkets Unit. გამოყენებული ციფრული ჟეტონის ისო-სტანდარტი — DTI (ISO 24165) — დაკავშირებული ISIN-ისა და LEI-ის სტანდარტებთან.</p>
+<p>დანარჩენ ქვეყნებში პროცესი დარჩა საპილოტო დონეზე. გაერთიანებული სამეფოს HM Treasury-მა 2026 წლის 12 თებერვალს გამოაცხადა, რომ HSBC Orion-ი არჩეულია Digital Gilt Instrument-ის (DIGIT) საპილოტო პლატფორმად. კანადის ბანკი, Export Development Canada, RBC და TD ერთობლივად 2026 წლის მარტში წარმოადგინეს Project Samara — პირველი ტოკენიზებული ობლიგაცია, რომლის ანგარიშსწორებაც მოხდა ცენტრალური ბანკის ოპტოვ დეპოზიტებში. სინგაპური, კორეა და იაპონია მუშაობენ პილოტებზე. მარშალის კუნძულებმა 2025 წლის დეკემბერში გამოუშვეს USDM1 — პირველი ციფრული სუვერენული ობლიგაცია, რომელიც აფინანსებს ბაზისური შემოსავლის პროგრამას ჯაჭვზე, Stellar-ის ბლოკჩეინზე.</p>
+<p>ცალკე და მნიშვნელოვანი ფენა — ტოკენიზებული US Treasury-ის ჟეტონები. ეს არ არის თვით აშშ-ის სახელმწიფო ემისია, არამედ კერძო პროდუქტი, რომელიც გადააფარავს Treasury-ის გრძელვადიან ფლობას. 2026 წლის 13 მაისზე ბაზრის სრულმა ღირებულებამ მიაღწია 15,35 მილიარდი დოლარის რეკორდს. ლიდერები — Circle USYC 2,91 მილიარდი დოლარის, BlackRock BUIDL 2,58 მილიარდი, Ondo USDY 2,14 მილიარდი, Franklin BENJI 2,05 მილიარდი. ეს არის ფაქტი, რომელიც სუვერენული ვალის ბაზრის ლანდშაფტს ცვლის: სუვერენული ვალის ფლობა ხდება პროგრამირებადი ჟეტონის ფორმით, თუნდაც ემიტენტი თვით სახელმწიფო არ იყოს.</p>
+<p>შვეიცარია — ცალკეული შემთხვევა. SNB-ის Project Helvetia III-ის ფარგლებში 2025 წლის შუა პერიოდისთვის გამოშვებულია ექვსი ციფრული ობლიგაცია 750 მილიონი შვეიცარული ფრანკის ფარგლებში, რომელთა ანგარიშსწორება ხდება საბითუმო ცენტრალური ბანკის ციფრულ ვალუტაში SIX Digital Exchange-ის DLT პლატფორმაზე. 2025 წელს SNB-მ ჩაატარა მსოფლიოს პირველი ფულად-საკრედიტო პოლიტიკის ოპერაცია DLT-ფარგლებში — 64 მილიონი ფრანკის SNB Bills ერთკვირიანი ვადით. პროექტი გაგრძელდა 2027 წლის შუა პერიოდამდე.</p>
+<p>CBDC საბიუჯეტო გადახდებისთვის — სტრუქტურული გადახრა 2026 წელს. რუსეთის ფედერალური კანონი №303-ФЗ, რომელსაც ხელი მოაწერა პრეზიდენტმა 31 ივლისს 2025 წელს, ცვლის საბიუჯეტო კოდექსს და ხსნის ფედერალური სახაზინო სამსახურის ციფრულ ანგარიშს. 2026 წლის 1 იანვრიდან რუსეთის სახაზინო სამსახური ღებულობს ბიუჯეტის შემოსავლებს ციფრულ რუბლში. ნებადართული ხარჯვის სია მოიცავს სოციალურ ტრანსფერებს, პენსიებს, საჯარო სექტორის ხელფასებს, კაპიტალურ მშენებლობას და სახელმწიფო ქონების მოვლა-შენახვას. პროგრამირებადობის ფუნქცია გამოცდილია თათარსტანში 2025 წლის მარტიდან — „ექსპერიმენტული პირობითი ხარჯვის“ კონცეფციით. პირველი საბიუჯეტო გადახდა ციფრულ რუბლში შესრულდა 2025 წლის სექტემბერში. რუსეთის ცენტრალური ბანკის ეროვნული საგადახდო სისტემის დეპარტამენტის დირექტორის ალა ბაკინას შეფასებით, ციფრული რუბლი შვიდი წლის განმავლობაში მიიღებს გადახდების ჯამური მოცულობის 5 პროცენტს.</p>
+<p>ჩინეთის e-CNY-ის სახელმწიფო გამოყენება გრძელდება საპილოტო ფორმით. ჩაშანში — საჯარო მოსამსახურეთა ხელფასების ანგარიშსწორება. ნინბოში — სმარტ-კონტრაქტებით ხელფასების პირობითი დარიგება მშენებლებისთვის. ჩენდუში — სკოლის გადასახადების გადახდა სმარტ-კონტრაქტებით. 2026 წლის 1 იანვრიდან e-CNY გადაკლასიფიცირდა საბანკო დეპოზიტურ ვალდებულებად — სიგნალი იმისა, რომ ფოკუსი გადადის „ციფრული ნაღდის“ ფუნქციიდან რეგულირებად ფინანსურ სისტემაში ღრმა ინტეგრაციაზე.</p>
+<p>ცალკე — სტეიბლკოინების როლი. აშშ-ის GENIUS Act-მა, რომელსაც ხელი მოეწერა 2025 წლის 18 ივლისს, შექმნა პირველი ფედერალური სამართლებრივი ჩარჩო გადახდის სტეიბლკოინებისთვის: 100 პროცენტიანი რეზერვი ნაღდი ფულითა და მოკლევადიანი Treasury-ით, ყოველთვიური გამჟღავნება, ფონდის მფლობელებზე პროცენტის გადახდის აკრძალვა, მფლობელების პრიორიტეტი გადახდისუუნარობის შემთხვევაში. სტეიბლკოინების კაპიტალიზაცია 2025 წლის ბოლოს გადააჭარბა 300 მილიარდი დოლარის ფარგლებს. პირდაპირი მონაცემები აშშ-ის მთავრობის გადახდებზე სტეიბლკოინებში არ არსებობს, მაგრამ კავშირი ბიუჯეტთან არსებობს ირიბად — სტეიბლკოინების რეზერვებში მზარდი მოთხოვნა Treasury-ის მოკლევადიან ფასიან ქაღალდებზე გავლენას ახდენს სუვერენული სესხის აღების ხარჯზე.</p>
+<h2>3.5 იურისდიქციული გავლენა</h2>
+<p>საბიუჯეტო ნაკადების მართვა ექვემდებარება მრავალფენიან რეგულირებას, რომელიც 2025-2026 წლებში სწრაფად იცვლება.</p>
+<p>IMF-ის Fiscal Monitor-ის ოქტომბრის 2025 ანგარიში „Spending Smarter“ აქცენტს აკეთებს იმაზე, რომ ფისკალური სივრცის გაფართოება მოითხოვს ციფრულ ინსტრუმენტებს და გაუმჯობესებულ ადმინისტრირებას. 55 ქვეყანა იმყოფება ვალის კრიზისში ან მაღალი დისტრესის რისკში — ეს ფიქსაცია ცხადყოფს, რომ თანამედროვე ფისკალური მართვა საჭიროებს ინსტრუმენტებს, რომლებიც აძლიერებენ ეფექტურობას არსებული რესურსების ფარგლებში.</p>
+<p>სანქციური რეჟიმი ცვლის ტრანსსასაზღვრო საბიუჯეტო ნაკადების სტრუქტურას. რუსეთის გამოყოფა SWIFT-იდან 2022 წელს დააჩქარა ალტერნატიული ინფრასტრუქტურის შემუშავება — SPFS, CIPS, BRICS Pay, mBridge. ციფრული რუბლი და e-CNY ნაწილობრივ მუშავდება როგორც სანქციური ექსპოზიციის პასუხი. BRICS-ის 17-ე სამიტმა რიო-დე-ჟანეიროში 2025 წლის ივლისში მხარი დაუჭირა BRICS Cross-Border Payments Initiative-ის გაგრძელებას — თუმცა სისტემა რჩება დაგეგმვის ფაზაში და არ არის ოპერაციული. დასავლური სანქციური სკრინინგი ცვლის გადახდის გზებს მცირე ქვეყნებისთვის, რომელთა შორის — საქართველო.</p>
+<p>რეგიონული გავლენა საქართველოს კონტექსტში. საქართველოს მაკროფინანსური მდგომარეობა 2025 წელს რჩება დისციპლინირებული. IMF-ის IV მუხლის კონსულტაცია, რომელიც დასრულდა 2025 წლის 21 ივლისს (Country Report 2025/216), პროგნოზირებს ეკონომიკის ზრდას 7,2 პროცენტით 2025 წელს, საშუალოვადიან ჰორიზონტში — 5 პროცენტამდე კონვერგენციით. სახელმწიფო ვალი შემცირდა მთლიანი შიდა პროდუქტის 36 პროცენტამდე — დაბრუნება პანდემიამდელ დონეზე. დეფიციტი 2,4 პროცენტი 2024 წელს, 2025 წლის სამიზნე — 2,5 პროცენტი. 2026 წლის ბიუჯეტი, რომელიც პარლამენტმა მიიღო 2025 წლის დეკემბრის დასაწყისში: ჯამური ხარჯვა 36,285 მილიარდი ლარი, საგადასახადო შემოსავლები 27,04 მილიარდი, დეფიციტი 2,5 პროცენტი მთლიანი შიდა პროდუქტის (2,9 მილიარდი ლარი), ნომინალური მთლიანი შიდა პროდუქტი 114,121 მილიარდი, რეალური ზრდა 5 პროცენტი. სავარაუდო ახალი ვალდებულებები — 5,1 მილიარდი ლარი (1,8 მილიარდი შიდა, 3,3 მილიარდი გარე). ჯანდაცვა და სოციალური სფერო რჩება ბიუჯეტის ცენტრალურ ხარჯვით სტატიად — 9,668 მილიარდი ლარი.</p>
+<p>რეიტინგების სურათი: Fitch — BB, სტაბილური (გადახედული „ნეგატიური“-დან 2025 წელს, რეზერვების 37,2 პროცენტიანი ზრდის ფონზე). S&amp;P — BB, სტაბილური. Moody's — Ba2, ნეგატიური (24 მარტი 2025, ინსტიტუციური მართვის რისკების გამო, ფისკალური სიძლიერის შენარჩუნებით). ეს არის ერთი დონის დაბლა საინვესტიციო ხარისხისგან, რაც ცხადყოფს, რომ საქართველოს სუვერენული რისკი 2025-2026 წლებში არ არის გადასაჭრელად რთული, მაგრამ მოითხოვს განგრძობით დისციპლინირებულ ფისკალურ მართვას.</p>
+<h2>3.6 რა გადაუჭრელი რჩება 2025-2026 წლებში</h2>
+<p>ცხრა ფუნდამენტური პრობლემა რჩება გადაუჭრელი საბიუჯეტო ნაკადებში მსოფლიოს მასშტაბით.</p>
+<p><strong>პირველი</strong> — საერთაშორისო სახელმწიფო გადახდების რეალური დროის ანგარიშსწორება. უმეტესობა გრძელდება დღეები SWIFT-ისა და კორესპონდენტული ბანკინგის გავლით. BIS-ის Project Agorá-მ 2026 წლის 27 მაისს დაადასტურა ეს პრობლემა და აჩვენა გადაწყვეტა, მაგრამ მხოლოდ პროტოტიპის დონეზე, რეალური წარმოების ვადებზე საუბრის გარეშე.</p>
+<p><strong>მეორე</strong> — ეროვნული IFMIS / სახაზინო სისტემების ინტეგრაცია საერთაშორისო გადახდის რელსებთან. ეროვნული სისტემები — საქართველოს PFMS, რუსეთის „ელექტრონული ბიუჯეტი“, ინდოეთის PFMS, ბრაზილიის SIAFI, ინდონეზიის SPAN — არ ფლობს სტანდარტიზებულ ინტერფეისს ტრანსსასაზღვრო ტოკენიზებულ რელსებთან.</p>
+<p><strong>მესამე</strong> — პროგრამირებადი პირობითი ტრანსფერები იურისდიქციათა გავლით. პროგრამირებადობა დადასტურდა ქვეყნების შიგნით — ციფრული რუბლი თათარსტანში, e-CNY ნინბოში — მაგრამ არა იურისდიქციათაშორის წარმოებაში.</p>
+<p><strong>მეოთხე</strong> — ტოკენიზებული სუვერენული ვალის ტრანსსასაზღვრო ანგარიშსწორება წარმოების მასშტაბით. მხოლოდ ჰონგ-კონგი მიუახლოვდა (e-CNY/e-HKD). დანარჩენი — პილოტი.</p>
+<p><strong>მეხუთე</strong> — ღირებულების ერთი ფორმიდან მეორეში გადასვლა (ფიატი → CBDC → ტოკენი → ფიატი) ერთ ბიუჯეტურ ოპერაციაში საზღვრების გავლით. Agorá, Pontes, Helvetia წყვეტენ ცალკეულ ნაწილებს, არა მთლიანს.</p>
+<p><strong>მეექვსე</strong> — ტრანსსასაზღვრო საბიუჯეტო გამჭვირვალობა და აუდიტი. სუვერენული ფონდების ოპერაციები, საერთაშორისო დახმარების შემოწმება, ანტიკორუფციული გამჭვირვალობა — ერთიანი აუდიტის კვალის გარეშე.</p>
+<p><strong>მეშვიდე</strong> — დამოკიდებულება USD და EUR კორესპონდენტ ბანკებზე. არასარეზერვო ვალუტის სახელმწიფოები იძულებულნი არიან გაიარონ ნიუ-იორკის ან ფრანკფურტის კორესპონდენტი ბანკის გავლით, რაც ზრდის ხარჯს და დროს.</p>
+<p><strong>მერვე</strong> — სანქციური ექსპოზიცია მცირე იურისდიქციებისთვის. საქართველოს მაგალითი — ოთხი ბანკის CIPS-ში გაწევრიანების მცდელობა — გვიჩვენებს, რომ მცირე ქვეყნები ცდილობენ შემცირონ დასავლურ კორესპონდენტებზე დამოკიდებულება, ხოლო ერთდროულად ინარჩუნებენ დასავლურ ფინანსურ ინტეგრაციას.</p>
+<p><strong>მეცხრე</strong> — სუვერენული ფონდების ოპერაციები იურისდიქციათა გავლით მრავალფორმოვანი ღირებულებით. სუვერენული ფონდები ფლობენ ფიატ-ფულს, ფასიან ქაღალდებს, ფიზიკურ აქტივებს, ნაწილობრივ — ციფრულ აქტივებს. ერთიანი ანგარიშსწორების ფენა მათ შორის არ არსებობს.</p>
+<h2>3.7 როგორ იცვლება სურათი AFC-ით</h2>
+<p>საბიუჯეტო ნაკადებში AFC-ის ფუნქცია გამოდის ცხადად ფაქტობრივი მონაცემებიდან 2025-2026 წლების.</p>
+<p><strong>ცენტრალური ფაქტი:</strong> BIS-ის Project Agorá-ის არქიტექტურა, რომელიც 2026 წლის 27 მაისს გამოცხადდა, ცხადად ადასტურებს იმ პრინციპს, რომელიც AFC-ის საფუძველს წარმოადგენს. Agorá-ის ორფენიანი არქიტექტურა — ცენტრალური ბანკის რეზერვები რჩება ცალკეულ იურისდიქციულ ლეჯერებზე თითოეული ცენტრალური ბანკის სრული კონტროლის ქვეშ, ხოლო ერთიანი პროცესული ფენა მხოლოდ კოორდინირებს მათ შორის — არის ზუსტად ის მოდელი, რომელშიც AFC იქმნება. ცენტრალური ბანკი ფიქსირდება პროცესის წვერზე. ორკესტრაცია არ აღმოცენდება ცენტრალური ბანკის ფულის ლეჯერებში თვითნებურად. ღირებულება ფიზიკურად რჩება ცენტრალური ბანკის ბალანსზე.</p>
+<p>ეს არის ის სტრუქტურა, რომელშიც AFC ბუნებრივად ჯდება. AFC არ ცვლის სახაზინო სამსახურს. AFC არ აყენებს თავს ცენტრალურ ბანკზე ზემოთ. AFC არის გამოძახებადი ფენა, რომელსაც სახაზინო სამსახური, ფინანსთა სამინისტრო ან ცენტრალური ბანკი იძახებს თავისი payment hub-იდან მაშინ, როდესაც საბიუჯეტო ნაკადი მოითხოვს ანგარიშსწორებას სხვადასხვა ფორმის ღირებულებებს შორის (ფიატი, CBDC, ტოკენიზებული ობლიგაცია) ან სხვადასხვა იურისდიქციის გავლით.</p>
+<p><strong>კონკრეტული მაგალითი.</strong> წარმოვიდგინოთ, რომ ერთი ქვეყნის სახაზინო სამსახური ფლობს რეზერვებს, რომელთა ნაწილი ფიატ-დოლარშია, ნაწილი ტოკენიზებულ Treasury-ში, ნაწილი — ცენტრალური ბანკის ციფრულ ვალუტაში მეორე იურისდიქციის ფარგლებში. სახაზინო სამსახურს უნდა შესრულდეს კონკრეტული ხარჯვითი მოვალეობა მესამე იურისდიქციაში — სუვერენული ვალის კუპონის გადახდა, ან მრავალმხრივი ბანკის ვალდებულების შესრულება. დღეს ეს მოითხოვს რამდენიმე ცალკეულ ოპერაციას: კონვერსია, ფიატ-გადარიცხვა SWIFT-ით, კორესპონდენტი ბანკის გავლა, საბოლოო ანგარიშსწორება სხვა ფიატში. ეს არის ფრაგმენტირებული პროცესი — დროში დაგვიანებული, ღირებულებაში დანაკარგიანი, აუდიტში გაფანტული.</p>
+<p>AFC-ის მოდელში სახაზინო სამსახური თავისი ერთიანი სახაზინო ანგარიშის ფარგლებში, სტანდარტიზებული API-ის გავლით, აქცევს ერთ ოპერაციად მთელ პროცესს. AFC ანაწილებს ეტაპებად: პირველი ეტაპი — ფიქსაცია წყაროზე (ცენტრალური ბანკის ანკორი). მეორე — კონვერსია ლიცენზირებული ანკორების გავლით მათი იურისდიქციების ფარგლებში. მესამე — დასრულება ჩარიცხვით მესამე იურისდიქციის სისტემაში. ერთიანი აუდიტის კვალი აერთიანებს ცალკეული ეტაპების იდენტიფიკატორებს — UETR SWIFT-ში, ცენტრალური ბანკის ფიქსაცია, ანკორების ჩანაწერი — ერთ AFC პროცესის ID-ში. ღირებულება არ რჩება AFC-ში. AFC-ის ფარგლებში არ ხდება შენახვა, კონვერსია საკუთარი სახელით ან ემისია. ლიცენზირებად ფუნქციებს ასრულებენ ანკორები თავიანთ იურისდიქციებში.</p>
+<p>ცალკე და მნიშვნელოვანი — რეგიონული შესაძლებლობა საქართველოს და კავკასიის რეგიონისთვის. Project Agorá-ის შვიდი (და ახლა რვა, კანადის შემოერთებით) ცენტრალური ბანკი მოიცავს მსოფლიოს რეზერვულ ვალუტებს. mBridge ფარავს ჩინეთის ორბიტას — ჩინეთს, ჰონგ-კონგს, ტაილანდს, არაბთა გაერთიანებულ საამიროებს, საუდის არაბეთს. შუა დარჩა გეოპოლიტიკურად ნეიტრალური სივრცე: სამხრეთ კავკასია, ცენტრალური აზია, MENA-ის ნაწილი. შუა დერეფანი (Middle Corridor) უკვე ფიქსირდება მზარდი ფინანსური ნაკადებით — ყაზახეთ-საქართველოს ერთობლივი 600 მილიონი დოლარის ფინანსირება 2026-2027 წლებზე, ყაზახეთის რკინიგზის IFC-AIIB-Standard Chartered-ის 300 მილიონი დოლარის ფინანსირება. ეს არის რეგიონი, რომელშიც სუვერენული ფინანსების ციფრიზაცია უკვე ხდება, მაგრამ წარმოების დონის ერთიანი ანგარიშსწორების ფენა ჯერ კიდევ არ არსებობს.</p>
+<p>საქართველოს თვით პოზიცია — ცხადია. ეროვნული ბანკის ციფრული ლარის პროექტი დარჩა საპილოტო დონეზე. 2026 წლის 25 მაისს Tether-მა და საქართველოს მთავრობამ გამოაცხადეს GEL₮ სტეიბლკოინი — ეს არ არის CBDC, არამედ კერძო ემიტენტი ეროვნული ბანკის ზედამხედველობით. NBG-ის Order №52/04 (მარტი 2026) ხსნის სტეიბლკოინების ჩარჩოს 100 პროცენტიანი რეზერვით, აშშ-ის GENIUS Act-თან თავსებადობით. ეს კონფიგურაცია — ეროვნული ციფრული ვალის ცალკეული პროექტი, კერძო სტეიბლკოინი ეროვნული ბანკის ზედამხედველობით, ლიცენზირებული VASP-ების ჩარჩო, საინვესტიციო ხარისხის ერთ ფეხს დაბლა საინვესტიციო რეიტინგი, შემცირებული საჯარო ვალი — ქმნის ისეთ პლატფორმას, რომელშიც AFC-ის მსგავსი ფენა შეიძლება იყოს ბუნებრივად ინტეგრირებული.</p>
+<p>ეს არ ნიშნავს, რომ AFC ცდილობს გადააქციოს თავი ცენტრალური ბანკის ან სახაზინო სამსახურის ალტერნატივად. AFC-ის ფუნქცია არის სუვერენული ფინანსების ციფრიზაციის ფაზაში — როდესაც ეროვნული IFMIS სისტემები უკვე მუშაობენ, ცენტრალური ბანკები უკვე ფლობენ თავიანთ CBDC-ის ან სტეიბლკოინების ჩარჩოს, მრავალმხრივი ბანკები უკვე გასცემენ ვალდებულებებს — შემოიტანოს ერთიანი ორკესტრაციული ფენა, რომელიც აერთიანებს ცალკეულ ნაკადებს ერთ ატომურ პროცესად, ლიცენზირებული ანკორების კოორდინაციით, სახაზინო სამსახურის ერთიანი ხედვით, არ მოითხოვს არცერთი არსებული ფენის ჩანაცვლებას.</p>
+<p>ეს არის სტრუქტურული შესაძლებლობა საბიუჯეტო ნაკადებში 2026 წელს — როდესაც გლობალური სახელმწიფო ვალი მიდის 100 პროცენტამდე მთლიანი შიდა პროდუქტის, როდესაც ტოკენიზებული სუვერენული ვალის ბაზარი მიდის ათეულობით მილიარდი დოლარისკენ, როდესაც CBDC საბიუჯეტო შესრულებაში გადადის წარმოების ფაზაში, და როდესაც კავკასია-კასპიის-ცენტრალური აზიის რეგიონი ფიქსირდება ღია ნეიტრალურ სივრცედ, რომელშიც AFC-ის მსგავსი ფენა შეიძლება ჩაშენდეს ბუნებრივად.</p></div></div></template></article></div></section><section class="outro"><h2 class="tight"><span class="grad"><span class="lang lang-en inl">Get in touch</span><span class="lang lang-ka inl" lang="ka">დაგვიკავშირდით</span></span></h2><p class="lead"><span class="lang lang-en inl">Write to us at <a href="mailto:info@arosstudio.com"><strong>info@arosstudio.com</strong></a>. Tell us who you are, your jurisdiction, and what you want to achieve.</span><span class="lang lang-ka inl" lang="ka">მოგვწერეთ მისამართზე <a href="mailto:info@arosstudio.com"><strong>info@arosstudio.com</strong></a>. გვითხარით, ვინ ხართ, რომელი იურისდიქცია გაქვთ და რისი მიღწევა გსურთ.</span></p><div class="ctas"><a class="pill" href="mailto:info@arosstudio.com"><span class="lang lang-en inl">Email Aros Studio</span><span class="lang lang-ka inl" lang="ka">მისწერეთ Aros Studio-ს</span></a><a class="pill pill--ghost" href="/contact"><span class="lang lang-en inl">Contact</span><span class="lang lang-ka inl" lang="ka">კონტაქტი</span></a></div></section></main>
+<footer>
+  <div class="foot">
+    <a href="/" aria-label="Home"><img src="/brand/aros-infinity-white.png" alt="Aros Studio"></a>
+    <nav aria-label="Footer"><a href="/technologic">TECHNOlogic</a><a href="/investment"><span class="lang lang-en inl">Investment</span><span class="lang lang-ka inl" lang="ka">ინვესტიცია</span></a><a href="/company"><span class="lang lang-en inl">Company</span><span class="lang lang-ka inl" lang="ka">კომპანია</span></a><a href="/resources"><span class="lang lang-en inl">Resources</span><span class="lang lang-ka inl" lang="ka">რესურსები</span></a><a href="/contact"><span class="lang lang-en inl">Contact</span><span class="lang lang-ka inl" lang="ka">კონტაქტი</span></a></nav>
+  </div>
+  <div class="copy">© <span id="yr"></span> Aros Studio Tokenomics</div>
+  <div class="marquee" aria-hidden="true"><div>Aros Studio — Aros Studio — Aros Studio — Aros Studio — Aros Studio — Aros Studio — Aros Studio — Aros Studio — </div></div>
+</footer>
+
+<script>document.getElementById('yr').textContent=new Date().getFullYear();
+(function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.reveal,[data-reveal]').forEach(function(el){io.observe(el)})})();
+</script><div class="pmodal" id="pmodal" aria-hidden="true"><div class="pback"></div><div class="ppanel" role="dialog" aria-modal="true" aria-label="Article"><div class="pbar"><div id="pbtog"></div><button class="pclosebtn" type="button" aria-label="Close">&times;</button></div><div class="pscroll" id="pscroll"><div class="pc" id="pc"></div></div></div></div>
+<script>(function(){
+var M=document.getElementById('pmodal'),P=M.querySelector('.ppanel'),C=document.getElementById('pc'),S=document.getElementById('pscroll'),T=document.getElementById('pbtog');
+var cur=null,busy=0,RM=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+function lang(l){C.querySelectorAll('.lang').forEach(function(x){x.classList.toggle('on',x.classList.contains('lang-'+l))});T.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.lang===l)});S.scrollTop=0}
+T.addEventListener('click',function(e){var b=e.target.closest('button[data-lang]');if(b)lang(b.dataset.lang)});
+function fit(r){var p=P.getBoundingClientRect();return 'translate('+(r.left-p.left)+'px,'+(r.top-p.top)+'px) scale('+(r.width/p.width)+','+(r.height/p.height)+')'}
+function open(card,noanim){if(cur||busy)return;cur=card;
+ var tpl=card.querySelector('template.pfull');C.innerHTML=tpl.innerHTML;
+ var KA=document.documentElement.classList.contains('ka');T.innerHTML=card.dataset.ka==='1'?'<div class="ltoggle"><button type="button" data-lang="en" class="on">English</button><button type="button" data-lang="ka">ქართული</button></div>':'';
+ if(KA&&card.dataset.ka==='1')lang('ka');S.scrollTop=0;document.body.classList.add('pm-open');M.classList.add('show');M.setAttribute('aria-hidden','false');
+ try{history.replaceState(null,'','#'+card.id)}catch(e){}
+ if(!RM&&!noanim){var r=card.getBoundingClientRect();P.style.transition='none';P.style.transform=fit(r);P.style.opacity='.55';C.style.opacity='0';S.style.opacity='0';P.offsetWidth;
+  P.style.transition='transform .62s cubic-bezier(.2,.75,.2,1),opacity .45s';P.style.transform='none';P.style.opacity='1';
+  C.style.transition='opacity .45s .22s';C.style.opacity='1';S.style.transition='opacity .45s .22s';S.style.opacity='1'}
+ else{P.style.transform='none';P.style.opacity='1';C.style.opacity='1';S.style.opacity='1'}
+ M.querySelector('.pclosebtn').focus({preventScroll:true})}
+function close(){if(!cur||busy)return;var card=cur;busy=1;
+ function done(){M.classList.remove('show');M.setAttribute('aria-hidden','true');document.body.classList.remove('pm-open');C.innerHTML='';cur=null;busy=0;P.style.transition='none';
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}card.querySelector('.phead').focus({preventScroll:true})}
+ if(RM){done();return}
+ var r=card.getBoundingClientRect();C.style.transition=S.style.transition='opacity .2s';C.style.opacity='0';S.style.opacity='0';
+ P.style.transition='transform .5s cubic-bezier(.4,0,.2,1),opacity .4s .1s';P.style.transform=fit(r);P.style.opacity='0';M.querySelector('.pback').style.opacity='0';
+ setTimeout(function(){M.querySelector('.pback').style.opacity='';done()},520)}
+document.querySelectorAll('.pcard').forEach(function(c){c.querySelector('.phead').addEventListener('click',function(){open(c)})});
+M.querySelector('.pclosebtn').addEventListener('click',close);M.querySelector('.pback').addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+var h=location.hash.slice(1);if(h){var t=document.getElementById(h);if(t&&t.classList.contains('pcard'))setTimeout(function(){open(t,true)},60)}})()</script><script>(function(){var d=document,KA=d.documentElement.classList.contains('ka'),cur=KA?'ka':'en';
+ d.querySelectorAll('.lsw button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.loc===cur?'true':'false');b.addEventListener('click',function(){if(b.dataset.loc===cur)return;try{d.cookie='ast.locale='+b.dataset.loc+'; path=/; max-age=31536000; samesite=lax'}catch(e){}location.reload()})});
+ if(KA){
+  var q=function(s){return d.querySelector(s)};
+  var a=q('a[aria-label="Aros Studio Tokenomics — home"]');if(a)a.setAttribute('aria-label','Aros Studio Tokenomics — მთავარი გვერდი');
+  var h=q('footer a[aria-label="Home"]');if(h)h.setAttribute('aria-label','მთავარი გვერდი');
+  var g=q('.lsw');if(g)g.setAttribute('aria-label','ენა');
+  d.title='ბლოგი · Aros Studio Tokenomics';var m=q('meta[name=description]');if(m)m.setAttribute('content','Aros Studio-ს ჩანაწერები ინსტიტუციური ანგარიშსწორების, Proof of Transaction-ისა და იმ საზღვრების შესახებ, რომლებსაც ჩვენ განზრახ ვაშენებთ.');var p=q('.ppanel');if(p)p.setAttribute('aria-label','სტატია');var c=q('.pclosebtn');if(c)c.setAttribute('aria-label','დახურვა');
+ }
+})();</script></body></html>

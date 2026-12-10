@@ -7,9 +7,11 @@ import { loadSession, portalFetch } from '../../../lib/auth';
 import { StatusBadge } from '../../../components/ui/status-badge';
 import type { AssetClaim } from '../../../types/asset';
 import { T } from '../../../components/ui/t';
+import { useI18n } from '../../../lib/i18n/context';
 
 export default function AssetsPage() {
   const router = useRouter();
+  const { locale } = useI18n();
   const [claims, setClaims] = useState<AssetClaim[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -32,7 +34,7 @@ export default function AssetsPage() {
 
   return (
     <div className="card">
-      <h1>Assets / claims</h1>
+      <h1><T>Assets / claims</T></h1>
       <p className="lead">
         <T>Read-only view of packages submitted by your institution. This is not a wallet and not NodeChain SoT — claims map to edge-tracked processes.</T>
       </p>
@@ -76,7 +78,7 @@ export default function AssetsPage() {
                   </td>
                   <td className="mono">{c.valuation}</td>
                   <td>{c.holderId}</td>
-                  <td className="muted">{new Date(c.updatedAt).toLocaleString()}</td>
+                  <td className="muted">{new Date(c.updatedAt).toLocaleString(locale === 'ka' ? 'ka-GE' : undefined)}</td>
                 </tr>
               ))}
             </tbody>

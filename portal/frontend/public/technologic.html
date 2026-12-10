@@ -1,0 +1,214 @@
+<!doctype html>
+<!-- TECHNOlogic: AFC scroll story. Spec: docs/portal/TECHNOLOGIC-LAB.md. Generated twin (EN/KA), served at /technologic. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TECHNOlogic · Aros Financial Core · Aros Studio Tokenomics</title>
+<meta name="description" content="TECHNOlogic: the science and technology laboratory of Aros Studio. Aros Financial Core coordinates between independent, licensed parties and never holds funds.">
+<link rel="icon" href="/favicon.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#F4F4F6;--paper:#000;--grey:#969696;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{background:var(--paper);color:var(--ink);font-family:Inter,"Noto Sans Georgian",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.tight{font-family:"Inter Tight",Inter,"Noto Sans Georgian",sans-serif;letter-spacing:-.04em}
+
+/* floating glass navigation */
+.nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:28px;padding:8px 8px 8px 22px;border-radius:24px;background:rgba(12,12,16,.55);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.18);color:#fff;max-width:calc(100% - 24px)}
+.nav img{height:44px;display:block}
+.nav__links{display:flex;gap:22px;font-size:14.5px;font-weight:500}
+.nav__links a{opacity:.85;transition:opacity .2s}.nav__links a:hover,.nav__links a[aria-current]{opacity:1}
+.nav__act{display:flex;align-items:center;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 20px;border-radius:999px;background:#fff;color:#0a0a0c;font-size:15px;font-weight:500;white-space:nowrap;transition:transform .3s var(--ease),box-shadow .3s}
+.pill:hover{transform:translateY(-2px);box-shadow:0 12px 30px -12px rgba(0,0,0,.5)}
+.lang{display:inline-flex;align-items:center;height:40px;padding:3px;gap:2px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
+.lang button{appearance:none;border:0;background:transparent;color:#fff;font:500 13px/1 Inter,"Noto Sans Georgian",system-ui,sans-serif;height:32px;padding:0 11px;border-radius:999px;cursor:pointer}
+.lang button.on{background:#fff;color:#0a0a0c}
+
+/* the scroll story: one pinned stage, driven by scroll progress */
+.story{position:relative;height:390vh}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#000}
+.bars{position:absolute;left:-6%;right:-6%;top:-8vh;height:96vh;display:flex;filter:blur(34px) saturate(135%);z-index:0;will-change:transform;background:#17a3ff;-webkit-mask-image:linear-gradient(#000 52%,transparent 100%);mask-image:linear-gradient(#000 52%,transparent 100%)}
+.bars i{flex:1;transform-origin:50% 100%;animation:sway 14s ease-in-out infinite alternate}
+.bars i:nth-child(5n+1){background:linear-gradient(#17a3ff 20%,#ffad4a 60%,#ff5a3c)}
+.bars i:nth-child(5n+2){background:linear-gradient(#ffad4a 10%,#ff8f5a 45%,#d840df)}
+.bars i:nth-child(5n+3){background:linear-gradient(#17a3ff 10%,#d840df 55%,#ffad4a)}
+.bars i:nth-child(5n+4){background:linear-gradient(#ffad4a 15%,#17a3ff 70%)}
+.bars i:nth-child(5n){background:linear-gradient(#d840df 10%,#ffad4a 55%,#17a3ff)}
+.bars i:nth-child(2n){animation-delay:-4s;animation-duration:18s}.bars i:nth-child(3n){animation-delay:-8s;animation-duration:12s}.bars i:nth-child(7n){animation-delay:-2s;animation-duration:22s}
+@keyframes sway{from{transform:scaleY(.8) translateX(-1.8%)}to{transform:scaleY(1.1) translateX(1.8%)}}
+.hero{position:absolute;left:0;right:0;top:0;padding:132px 24px 0;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff;z-index:2;will-change:transform,opacity,filter}
+.eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:rgba(255,255,255,.92);margin-bottom:20px}
+.hero h1{font-size:clamp(46px,8.6vw,128px);line-height:.94;font-weight:700;text-shadow:0 6px 40px rgba(0,0,0,.18)}
+.cue{margin-top:26px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.9);font-weight:600}
+.in{opacity:0;transform:translateY(24px);animation:in 1s var(--ease) forwards}
+.in.d1{animation-delay:.1s}.in.d2{animation-delay:.25s}
+@keyframes in{to{opacity:1;transform:none}}
+
+/* text blocks that take turns above the pinned card */
+.say{position:absolute;left:0;right:0;top:0;padding:0 24px;text-align:center;z-index:3;opacity:0;pointer-events:none;will-change:transform,opacity,filter}
+.say h2{color:#F4F4F6;font-size:clamp(30px,4.6vw,62px);line-height:1.06;font-weight:600}
+.say h2 em{font-style:normal;display:inline-block;padding-bottom:.08em}.say[data-s="0"] h2 em{color:#17a3ff}.say[data-s="1"] h2 em{color:#d840df}.say[data-s="2"] h2 em{color:#ffad4a}
+.say p{margin-top:16px;font-size:clamp(17px,2vw,26px);color:#a3a3ad;letter-spacing:-.01em}
+
+/* cards: a coloured surface carrying a white card with text */
+.cards{position:absolute;inset:0;z-index:2;pointer-events:none}
+.k{position:absolute;left:50%;top:0;width:230px;height:400px;margin-left:-115px;margin-top:-200px;border-radius:34px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 0 0 1px rgba(255,255,255,.2),0 40px 70px -28px rgba(40,20,90,.55);will-change:transform;pointer-events:auto;overflow:hidden}
+.k::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);mix-blend-mode:soft-light;pointer-events:none;opacity:0}
+@keyframes sheen{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.k[data-i="0"]{background:linear-gradient(160deg,#ff5a3c,#ffad4a 55%,#ff8fb0)}
+.k[data-i="1"]{background:linear-gradient(160deg,#17a3ff,#6a7bff 60%,#d840df)}
+.k[data-i="2"]{background:linear-gradient(160deg,#17a3ff 8%,#ffad4a 60%,#ff5a3c);width:250px;height:430px;margin-left:-125px;margin-top:-215px}
+.k[data-i="3"]{background:linear-gradient(160deg,#ffad4a,#d840df 70%)}
+.k[data-i="4"]{background:linear-gradient(160deg,#d840df,#17a3ff)}
+.pan{position:absolute;left:14px;right:14px;top:62px;bottom:18px;border-radius:24px;background:rgba(255,255,255,.96);color:var(--ink);padding:18px 18px 20px;display:flex;flex-direction:column;justify-content:flex-start;gap:6px;box-shadow:0 18px 40px -22px rgba(0,0,0,.4);opacity:0;transform:translateY(14px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.pan.on{opacity:1;transform:none}
+.k .tag{position:absolute;left:22px;top:22px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#fff;opacity:.95}
+.pan small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--grey)}
+.pan b{font:600 22px/1.1 "Inter Tight",Inter,"Noto Sans Georgian",sans-serif;letter-spacing:-.03em}
+.pan i{display:block;height:6px;border-radius:6px;background:linear-gradient(90deg,#17a3ff,#d840df);margin-top:10px;width:46%}
+
+/* the AFC card, copied whole from the home page (slabs give it thickness) */
+.kc{position:absolute;left:50%;top:0;width:0;height:0;perspective:1600px;pointer-events:auto;will-change:transform}
+.kc .glow{position:absolute;left:0;top:0;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(199,155,242,.36),rgba(243,155,184,.15) 45%,transparent 72%);filter:blur(30px)}
+.card3d{position:absolute;left:0;top:0;width:400px;height:330px;margin:-165px 0 0 -200px;transform-style:preserve-3d;will-change:transform}
+.card3d .face{position:absolute;inset:0;border-radius:30px;transform:translateZ(9px);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:26px 28px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.1),0 50px 100px -30px rgba(0,0,0,.95);display:flex;flex-direction:column;justify-content:space-between}
+.card3d .face.back{transform:rotateY(180deg) translateZ(9px)}
+.card3d .slab{position:absolute;inset:0;border-radius:30px;background:#16151B;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.card3d .face::after{content:"";position:absolute;inset:-40%;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.16) 50%,transparent 60%);transform:translateX(var(--sheen,0%));mix-blend-mode:screen}
+.card3d .f-blue{background:linear-gradient(150deg,#16162A 0%,#2B2D63 45%,#7C83E8 100%);color:#F4F4F6}
+.card3d .row{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1}
+.card3d .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.65}.card3d .tn{text-transform:none;letter-spacing:.02em}
+.card3d .ttl{font-size:26px;line-height:1.08;font-weight:600;letter-spacing:-.02em;position:relative;z-index:1}
+.card3d .sub{font-size:13px;opacity:.72;margin-top:6px;line-height:1.45;position:relative;z-index:1}
+.card3d .lights{display:flex;gap:7px;align-items:center;position:relative;z-index:1}
+.card3d .lights i{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
+.card3d .mk{height:22px}
+.veil{position:absolute;left:0;right:0;bottom:0;height:13vh;background:linear-gradient(transparent,#000 85%);z-index:2;pointer-events:none}
+.fog{position:absolute;left:-10%;right:-10%;bottom:-6vh;height:46vh;z-index:2;pointer-events:none;filter:blur(30px);background:radial-gradient(ellipse 38% 70% at 22% 100%,rgba(0,0,0,.95),transparent 70%),radial-gradient(ellipse 42% 80% at 62% 100%,rgba(0,0,0,.98),transparent 72%),radial-gradient(ellipse 30% 60% at 90% 100%,rgba(0,0,0,.9),transparent 70%);animation:mist 16s ease-in-out infinite alternate}
+@keyframes mist{from{transform:translateX(-3%)}to{transform:translateX(3%)}}
+
+footer{background:#000;color:#d6d6dc;padding:64px 44px 40px}
+.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;max-width:1180px;margin:0 auto}
+.foot img{height:54px}.foot nav{display:flex;gap:24px;font-size:14.5px;flex-wrap:wrap}
+.copy{max-width:1180px;margin:34px auto 0;font-size:13px;color:#8a8a93}
+html:lang(ka) .hero h1,html:lang(ka) .say h2,html:lang(ka) .pan b{letter-spacing:0}
+@media(max-width:860px){.nav__links{display:none}.nav{gap:12px;padding-left:14px}.nav img{height:36px}footer{padding:48px 20px 32px}}
+/* reduced motion: no pinned animation, everything simply stacked and readable */
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .story{height:auto}.stage{position:relative;height:auto;overflow:visible;padding-bottom:40px}
+  .bars{position:absolute;inset:0;height:340px;bottom:auto}.in{opacity:1!important;transform:none!important}.hero{position:relative;padding-bottom:40px;opacity:1!important;transform:none!important;filter:none!important}
+  .cards{position:relative;inset:auto;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;padding:20px}
+  .k{position:relative;left:auto;top:auto;margin:0!important;transform:none!important;width:230px!important;height:340px!important}
+  .pan{opacity:1;transform:none}.pan[data-s]{display:none}
+  .say{position:relative;top:auto;opacity:1!important;transform:none!important;filter:none!important;padding:36px 24px}.veil,.fog{display:none}
+}
+@media(prefers-reduced-motion:reduce){.kc{position:relative;left:auto;top:auto;width:400px;height:330px;margin:30px auto;transform:none!important}.kc .glow{display:none}.kc .card3d{position:relative;left:auto;margin:0;transform:none!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a href="/" aria-label="Aros Studio Tokenomics"><img src="/brand/aros-infinity-white.png" alt="Aros Studio"></a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="/technologic" aria-current="page">TECHNOlogic</a><a href="/investment">Investment</a><a href="/company">Company</a><a href="/resources">Resources</a><a href="/contact">Contact</a>
+  </nav>
+  <div class="nav__act"><div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" class="on" aria-pressed="true">EN</button><button type="button" data-l="ka"  aria-pressed="false" lang="ka">ქარ</button></div></div>
+</header>
+
+<main>
+<div class="story" id="story">
+  <div class="stage" id="stage">
+    <div class="bars" id="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+    <div class="hero" id="hero">
+      <div class="eyebrow in">TECHNOlogic · Science and technology laboratory</div>
+      <h1 class="tight in d1">Aros Financial Core</h1>
+      <div class="cue in d2">Scroll</div>
+    </div>
+
+    <div class="say" data-s="0"><h2 class="tight">The process of executing<br><em>the Aros API Contract</em></h2><p>Aros Financial Core</p></div>
+    <div class="say" data-s="1"><h2 class="tight">between independent,<br><em>licensed parties.</em></h2><p>TECHNOlogic · AFC</p></div>
+    <div class="say" data-s="2"><h2 class="tight">It coordinates —<br><em>it never holds funds.</em></h2><p>Aros Financial Core</p></div>
+
+    <div class="cards" id="cards">
+      <div class="kc" id="kc"><div class="glow"></div><div class="card3d" id="kc3d"><div class="slab" style="transform:translateZ(-8px)"></div><div class="slab" style="transform:translateZ(-6px)"></div><div class="slab" style="transform:translateZ(-4px)"></div><div class="slab" style="transform:translateZ(-2px)"></div><div class="slab" style="transform:translateZ(0px)"></div><div class="slab" style="transform:translateZ(2px)"></div><div class="slab" style="transform:translateZ(4px)"></div><div class="slab" style="transform:translateZ(6px)"></div><div class="slab" style="transform:translateZ(8px)"></div><div class="face front f-blue"><div class="row"><img class="mk" src="/brand/afc-mark-white.png" alt="AFC"><span class="lbl tn">TECHNOlogic</span></div><div><div class="ttl">Aros Financial Core</div><div class="sub">It coordinates — it never holds funds.</div></div><div class="row"><div class="lights"><i style="--c:#8fb6ff" class="on"></i><i style="--c:#a9a6ff" class="on"></i><i style="--c:#c69bff" class="on"></i><i style="--c:#a6d8ff" class="on"></i><i style="--c:#8affc8" class="on"></i></div><span class="lbl">Aros API Contract</span></div></div><div class="face back f-blue"><div class="row"><img class="mk" src="/brand/afc-mark-white.png" alt="AFC"><span class="lbl tn">TECHNOlogic</span></div><div><div class="ttl">Aros Financial Core</div><div class="sub">It coordinates — it never holds funds.</div></div><div class="row"><div class="lights"><i style="--c:#8fb6ff" class="on"></i><i style="--c:#a9a6ff" class="on"></i><i style="--c:#c69bff" class="on"></i><i style="--c:#a6d8ff" class="on"></i><i style="--c:#8affc8" class="on"></i></div><span class="lbl">Aros API Contract</span></div></div></div></div>
+    </div>
+    <div class="fog" aria-hidden="true"></div><div class="veil" id="veil"></div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="foot">
+    <img src="/brand/aros-infinity-white.png" alt="Aros Studio">
+    <nav aria-label="Footer"><a href="/technologic">TECHNOlogic</a><a href="/investment">Investment</a><a href="/company">Company</a><a href="/resources">Resources</a><a href="/contact">Contact</a></nav>
+  </div>
+  <div class="copy">© <span id="yr"></span> Aros Studio Tokenomics</div>
+</footer>
+
+<script>
+(function(){
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  [].slice.call(document.querySelectorAll('.lang button')).forEach(function(b){
+    b.addEventListener('click', function(){
+      try { document.cookie = 'ast.locale=' + b.getAttribute('data-l') + '; path=/; max-age=31536000; samesite=lax'; } catch (e) {}
+      location.reload();
+    });
+  });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var story = document.getElementById('story'), hero = document.getElementById('hero'), bars = document.getElementById('bars'),
+      ks = [].slice.call(document.querySelectorAll('.k')), says = [].slice.call(document.querySelectorAll('.say'));
+  var kc = document.getElementById('kc'), kc3d = document.getElementById('kc3d');
+  var clamp = function(v){ return Math.max(0, Math.min(1, v)); };
+  var ease = function(t){ return t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2; };
+  var sm = null;
+  // Scroll model copied from the reference behaviour: the page itself moves 1:1.
+  // The four outer cards and the colour bands travel up with the scroll; the middle card stays pinned
+  // near the bottom edge; each text block rises from below through the middle, blurred at the ends.
+  function frame(t){
+    var vh = innerHeight, vw = innerWidth, r = story.getBoundingClientRect(), T = story.offsetHeight - vh;
+    var target = Math.max(0, Math.min(T, -r.top)), D = vh * 1.0;
+    if (sm === null || Math.abs(target - sm) > vh*3) sm = target;
+    sm += (target - sm) * .14; if (Math.abs(target - sm) < .1) sm = target;
+    var S = sm;
+    var mobile = vw < 760, sc = Math.min(1, vh/900) * (mobile ? .5 : 1), g = mobile ? vw*.26 : Math.min(260, vw*.18);
+
+    var h = ease(clamp(S/(vh*.55)));
+    hero.style.opacity = (1-h).toFixed(3); hero.style.transform = 'translateY(' + (-S).toFixed(1) + 'px)'; hero.style.filter = 'blur(' + (h*8).toFixed(1) + 'px)';
+    bars.style.transform = 'translateY(' + (-S).toFixed(1) + 'px)';
+
+    var hs = mobile ? Math.min(.78, (vw-32)/400) : Math.min(1.1, vh/820);
+    var H = 330*hs, rowY = vh*.55, ci = ease(clamp(S/(vh*.95))), ry = 360*ci;
+    var pin = vh*(.79 - .045*ease(clamp(S/(vh*1.4)))) + H/2;
+    kc.style.transform = 'translate3d(0,' + (rowY + (pin - rowY)*ci).toFixed(1) + 'px,0)';
+    kc3d.style.transform = 'rotateY(' + ry.toFixed(1) + 'deg) scale(' + (hs*(.95 + .05*ci)).toFixed(3) + ')';
+    kc3d.style.setProperty('--sheen', (((ry % 180)/180)*160 - 80).toFixed(1) + '%');
+
+    says.forEach(function(el,i){
+      var yc = vh*.93 + i*D - S, last = i === says.length-1;
+      if (last) yc = Math.max(yc, vh*.40);
+      var u = 0;
+      if (yc > vh*.58) u = clamp((yc - vh*.58) / (vh*.36));
+      else if (yc < vh*.22) u = clamp((vh*.22 - yc) / (vh*.20));
+      u = ease(u);
+      var hh = el.offsetHeight || 170;
+      el.style.opacity = (1 - u*.96).toFixed(3);
+      el.style.filter = 'blur(' + (u*12).toFixed(1) + 'px)';
+      el.style.transform = 'translateY(' + (yc - hh/2).toFixed(1) + 'px)';
+    });
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

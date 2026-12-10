@@ -1,8 +1,13 @@
+'use client';
+
+import { useI18n } from '../../lib/i18n/context';
+
 /**
  * Animated chain diagram — ported from the design artifact.
  * Draws once its wrapping .reveal gets the `.in` class (see theme.css `.reveal.in .chain-*`).
  */
 export function ChainDiagram() {
+  const { tx } = useI18n();
   const nodes = [
     { cx: 70, cy: 100, r: 13, fill: '#8fb6ff', delay: '.2s', label: 'process' },
     { cx: 260, cy: 100, r: 13, fill: '#a9a6ff', delay: '.6s', label: 'proof · PoT' },
@@ -17,7 +22,7 @@ export function ChainDiagram() {
         className="chain-svg"
         viewBox="0 0 900 200"
         role="img"
-        aria-label="A chain of five linked records: process, proof, mint, commission, reserve."
+        aria-label={tx('A chain of five linked records: process, proof, mint, commission, reserve.')}
       >
         <defs>
           {/* userSpaceOnUse: objectBoundingBox degenerates on this path's zero-height bbox */}
@@ -60,7 +65,7 @@ export function ChainDiagram() {
               y={150}
               style={{ animationDelay: `calc(${n.delay} + .2s)` }}
             >
-              {n.label}
+              {tx(n.label)}
             </text>
           ))}
         </g>
