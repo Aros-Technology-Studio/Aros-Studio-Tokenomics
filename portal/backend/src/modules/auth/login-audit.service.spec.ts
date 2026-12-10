@@ -23,6 +23,21 @@ describe('LoginAuditService', () => {
     delete process.env.AST_LOGIN_AUDIT_FILE;
   });
 
+  it('reloads earlier entries after a restart and rotates the file at the size cap', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'audit-'));
+    const file = path.join(dir, 'b.jsonl');
+    process.env.AST_LOGIN_AUDIT_FILE = file;
+    const first = new LoginAuditService();
+    first.record({ mode: 'password', ok: true, result: 'OK', institutionId: 'PILOT', ip: '1.1.1.1', userAgent: 'x' });
+    const second = new LoginAuditService(); // simulated restart
+    assert.equal(second.listFor('PILOT').length, 1);
+    fs.writeFileSync(file, 'x'.repeat(6 * 1024 * 1024));
+    second.record({ mode: 'password', ok: false, result: 'AUTH_INVALID', institutionId: 'PILOT', ip: '1.1.1.1', userAgent: 'x' });
+    assert.ok(fs.existsSync(file + '.1'));
+    assert.ok(fs.statSync(file).size < 1024);
+    delete process.env.AST_LOGIN_AUDIT_FILE;
+  });
+
   it('takes the first X-Forwarded-For hop', () => {
     assert.equal(clientIp({ headers: { 'x-forwarded-for': '9.9.9.9, 10.0.0.1' }, ip: '127.0.0.1' }), '9.9.9.9');
     assert.equal(clientIp({ headers: {}, ip: '127.0.0.1' }), '127.0.0.1');

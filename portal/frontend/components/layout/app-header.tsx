@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { useI18n } from '../../lib/i18n/context';
 import { LangSwitch } from './lang-switch';
+import { loadSession } from '../../lib/auth';
 
 /**
  * Single shared navigation — transparent, fixed to the top of every page.
@@ -37,6 +38,7 @@ export function AppHeader() {
   const { tx } = useI18n();
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
+  const [signedIn, setSignedIn] = useState(false);
   const inCabinet = CABINET_PREFIXES.some(
     (p) => pathname === p || pathname.startsWith(p + '/'),
   );
@@ -48,9 +50,10 @@ export function AppHeader() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // close the mobile menu on route change
+  // close the mobile menu on route change; re-read the session so the NodeChain header knows
   useEffect(() => {
     setOpen(false);
+    setSignedIn(Boolean(loadSession()));
   }, [pathname]);
 
   // NodeChain is its own public surface: own header, no portal navigation.
@@ -66,7 +69,9 @@ export function AppHeader() {
         </nav>
         <div className="site-nav__actions">
           <LangSwitch />
-          <Link href="/login" className="site-nav__enter">{tx('Institution portal')}</Link>
+          <Link href={signedIn ? '/dashboard' : '/login'} className="site-nav__enter">
+            {tx(signedIn ? 'Back to cabinet' : 'Institution portal')}
+          </Link>
         </div>
       </header>
     );

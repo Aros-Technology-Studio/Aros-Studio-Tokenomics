@@ -250,3 +250,12 @@ export function RecordView({ r }: { r: JournalRecord }) {
 }
 
 export { shortHash };
+
+/** decodeURIComponent that never throws on a stray `%` (route params may already be decoded). */
+export function safeDecode(v: string): string {
+  try {
+    return decodeURIComponent(v);
+  } catch {
+    return v;
+  }
+}

@@ -852,3 +852,212 @@ html:lang(ka) :is(.sim-head__title, .page__title, .tk__title, .lg__title) {
 html:lang(ka) .sim-head__title {
   font-size: clamp(34px, 5vw, 68px);
 }
+
+/* ======================================================================
+   Cabinet frame (2026-12-09): centred block, right rail, colour and motion
+   ====================================================================== */
+.cabinet-layout {
+  max-width: 1500px;
+  margin: 0 auto;
+  justify-content: center;
+}
+.cabinet-layout .dashboard-shell {
+  flex: 1 1 auto;
+  max-width: 1040px;
+}
+.cabinet-layout--bare {
+  max-width: none;
+}
+.cabinet-layout--bare .dashboard-shell {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+/* NodeChain pages sit inside the frame, so they drop their own page padding */
+.cabinet-layout .nc-page {
+  max-width: none;
+  margin: 0;
+  padding: 0 0 56px;
+}
+.cabinet-layout--bare .nc-page {
+  padding: 42px 0 80px;
+}
+
+/* right rail mirrors the left sidebar's width so the content is truly centred */
+.cabinet-rail {
+  position: sticky;
+  top: 88px;
+  flex: 0 0 220px;
+  width: 220px;
+  padding: 64px 18px 32px;
+  min-height: calc(100vh - 88px);
+  border-left: 1px solid var(--sk-line);
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+.cabinet-rail__block h3 {
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  background: linear-gradient(303deg, #9199ff 15%, #e49cbb 56%, #f99d9f 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.cabinet-rail__block ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cabinet-rail__block a {
+  display: block;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--sk-ink-2);
+  transition: background 0.25s, color 0.25s, transform 0.25s;
+}
+.cabinet-rail__block a:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  transform: translateX(3px);
+}
+.cabinet-rail__empty {
+  margin: 0;
+  padding: 12px;
+  border: 1px dashed var(--sk-line);
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--sk-ink-3);
+}
+@media (max-width: 1240px) {
+  .cabinet-rail {
+    display: none;
+  }
+}
+
+/* colour: same palette as the home page (black, peach > pink > lilac > periwinkle) */
+.cabinet-layout::before {
+  content: none;
+}
+.cabinet-layout .card,
+.cabinet-layout .kpi,
+.cabinet-layout .nc-card,
+.cabinet-layout .nc-stats > div {
+  position: relative;
+  background: #0b0b0f;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  transition: transform 0.35s var(--ease, ease), box-shadow 0.35s, border-color 0.35s;
+}
+.cabinet-layout .kpi::after,
+.cabinet-layout .nc-stats > div::after {
+  content: '';
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #ffc3b5, #c79bf2, #8f98ff);
+  opacity: 0.9;
+}
+.cabinet-layout .kpi:hover,
+.cabinet-layout .nc-stats > div:hover,
+.cabinet-layout .card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 48px -22px rgba(143, 152, 255, 0.55);
+  border-color: rgba(199, 155, 242, 0.45);
+}
+.cabinet-layout .kpi .value {
+  color: #fff;
+}
+/* hero card: the home page's gradient surface with dark type */
+.cabinet-layout .card--hero {
+  background: linear-gradient(135deg, #ffc3b5 0%, #f29ab9 32%, #c79bf2 66%, #8f98ff 100%);
+  border-color: transparent;
+  color: #15121c;
+}
+.cabinet-layout .card--hero:hover {
+  border-color: transparent;
+  box-shadow: 0 24px 60px -24px rgba(199, 155, 242, 0.7);
+}
+.cabinet-layout .card--hero :is(h1, p, .muted, .lead) {
+  color: #15121c;
+}
+.cabinet-layout .card--hero .muted {
+  opacity: 0.7;
+}
+.cabinet-layout .card--hero code {
+  background: rgba(21, 18, 28, 0.12);
+  color: #15121c;
+}
+.cabinet-layout .card--hero button.primary {
+  background: #15121c;
+  color: #fff;
+}
+.cabinet-layout .card--hero button.secondary {
+  background: rgba(21, 18, 28, 0.1);
+  border-color: rgba(21, 18, 28, 0.25);
+  color: #15121c;
+}
+.cabinet-layout .card--hero button.secondary:hover {
+  background: rgba(21, 18, 28, 0.18);
+}
+.cabinet-sidebar a {
+  position: relative;
+}
+.cabinet-sidebar a:hover {
+  transform: translateX(3px);
+}
+.cabinet-sidebar a[data-active='true'] {
+  background: linear-gradient(135deg, #ffc3b5 0%, #c79bf2 60%, #8f98ff 100%);
+  color: #15121c;
+  font-weight: 600;
+}
+.cabinet-rail__block h3 {
+  background: none;
+  color: #c79bf2;
+}
+
+/* motion: content enters one block after another */
+.dashboard-shell > * {
+  animation: cabIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.dashboard-shell > :nth-child(2) { animation-delay: 0.08s; }
+.dashboard-shell > :nth-child(3) { animation-delay: 0.16s; }
+.dashboard-shell > :nth-child(4) { animation-delay: 0.24s; }
+.dashboard-shell > :nth-child(5) { animation-delay: 0.32s; }
+.dashboard-shell > :nth-child(n + 6) { animation-delay: 0.4s; }
+.cabinet-rail__block {
+  animation: cabIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+.cabinet-layout .kpis > * {
+  animation: cabIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.cabinet-layout .kpis > :nth-child(2) { animation-delay: 0.1s; }
+.cabinet-layout .kpis > :nth-child(3) { animation-delay: 0.2s; }
+.cabinet-layout .kpis > :nth-child(4) { animation-delay: 0.3s; }
+@keyframes cabIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+.cabinet-layout .table tbody tr {
+  transition: background 0.2s;
+}
+.cabinet-layout .table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-shell > *,
+  .cabinet-rail__block,
+  .cabinet-layout .kpis > * {
+    animation: none;
+  }
+}

@@ -468,6 +468,17 @@ below do not alter any invariant, formula, or hard prohibition above.
   signed-in institution only; the NodeChain mark on the home page links to the
   public journal. Edge/presentation only: no change to admission, PoT,
   attestation, idempotency, OCR, mint, invariants, formulas or prohibitions.
+- **2026-12-09** — `portal/` cabinet frame: NodeChain pages keep the cabinet's left
+  menu for a signed-in institution and the header offers a way back to the cabinet; the
+  cabinet content is centred between the left menu and a new right rail of links;
+  colour and entrance motion added (reduced-motion respected). Edge/presentation only:
+  no change to admission, PoT, attestation, idempotency, OCR, mint, invariants,
+  formulas or prohibitions.
+- **2026-12-10** — `portal/` TECHNOlogic page: `/technologic` becomes the science and
+  technology laboratory page (animated colour backdrop, English and Georgian twins), and
+  the same backdrop fades in behind the home page's TECHNOlogic scene. Static presentation
+  only: no change to admission, PoT, attestation, idempotency, OCR, mint, invariants,
+  formulas or prohibitions.
 
 ---
 

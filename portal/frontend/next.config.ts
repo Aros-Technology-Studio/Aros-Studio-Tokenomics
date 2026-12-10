@@ -30,6 +30,12 @@ const nextConfig: NextConfig = {
           destination: '/home.ka.html',
         },
         { source: '/', destination: '/home.html' },
+        // Georgian twin of the laboratory page (spec: docs/portal/TECHNOLOGIC-LAB.md).
+        {
+          source: '/technologic',
+          has: [{ type: 'cookie', key: 'ast.locale', value: 'ka' }],
+          destination: '/technologic.ka.html',
+        },
         { source: '/technologic', destination: '/technologic.html' },
         { source: '/resources', destination: '/resources.html' },
         { source: '/resources/blog', destination: '/resources.html' },

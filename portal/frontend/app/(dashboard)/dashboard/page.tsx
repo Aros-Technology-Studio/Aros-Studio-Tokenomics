@@ -87,7 +87,7 @@ export default function DashboardPage() {
 
   return (
     <>
-      <div className="card">
+      <div className="card card--hero">
         <div
           style={{
             display: 'flex',

@@ -15,6 +15,8 @@ export interface LoginAuditEntry {
 }
 
 const MEMORY_LIMIT = 500;
+/** The file is rotated to `<file>.1` at this size, so unauthenticated attempts cannot fill the disk. */
+const MAX_FILE_BYTES = Number(process.env.AST_LOGIN_AUDIT_MAX_BYTES ?? 5 * 1024 * 1024);
 
 /**
  * Sign-in register: append-only JSON Lines + in-memory tail.
@@ -25,6 +27,34 @@ export class LoginAuditService {
   private readonly entries: LoginAuditEntry[] = [];
   private readonly file =
     process.env.AST_LOGIN_AUDIT_FILE?.trim() || path.resolve(process.cwd(), 'data/login-audit.jsonl');
+
+  constructor() {
+    this.loadTail();
+  }
+
+  /** After a restart, bring back the newest persisted entries so history is not empty. */
+  private loadTail(): void {
+    try {
+      const lines = fs.readFileSync(this.file, 'utf8').split('\n').filter(Boolean).slice(-MEMORY_LIMIT);
+      for (const line of lines) {
+        try {
+          this.entries.push(JSON.parse(line) as LoginAuditEntry);
+        } catch {
+          /* skip a damaged line */
+        }
+      }
+    } catch {
+      /* no file yet */
+    }
+  }
+
+  private rotateIfNeeded(): void {
+    try {
+      if (fs.statSync(this.file).size >= MAX_FILE_BYTES) fs.renameSync(this.file, this.file + '.1');
+    } catch {
+      /* no file yet */
+    }
+  }
 
   record(e: Omit<LoginAuditEntry, 'at'>): void {
     const entry: LoginAuditEntry = {
@@ -38,6 +68,7 @@ export class LoginAuditService {
     if (this.entries.length > MEMORY_LIMIT) this.entries.splice(0, this.entries.length - MEMORY_LIMIT);
     try {
       fs.mkdirSync(path.dirname(this.file), { recursive: true });
+      this.rotateIfNeeded();
       fs.appendFileSync(this.file, JSON.stringify(entry) + '\n');
     } catch {
       /* the register must never break sign-in */

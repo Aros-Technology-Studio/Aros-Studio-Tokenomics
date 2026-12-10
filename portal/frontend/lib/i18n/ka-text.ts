@@ -571,4 +571,13 @@ export const KA_TEXT: Record<string, string> = {
   'Device': 'მოწყობილობა',
   'Signed in': 'შესულია',
   'Failed': 'ვერ შევიდა',
+  'Back to cabinet': 'კაბინეტში დაბრუნება',
+  'Links and discussions': 'ბმულები და განხილვები',
+  'Links': 'ბმულები',
+  'Videos': 'ვიდეოები',
+  'Discussion topics': 'განხილვის თემები',
+  'Topics for discussion will appear here.': 'განხილვის თემები აქ გამოჩნდება.',
+  'Budget flows': 'საბიუჯეტო ნაკადები',
+  'Where there is no road today': 'სად არ არის გზა დღეს',
+  'National payment rails are multiplying. The links between them are not.': 'ეროვნული გადახდის სისტემები მრავლდება. მათ შორის კავშირები — არა.',
 };

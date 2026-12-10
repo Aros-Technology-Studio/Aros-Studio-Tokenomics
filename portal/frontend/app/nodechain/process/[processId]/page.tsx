@@ -3,12 +3,12 @@
 import { use } from 'react';
 import Link from 'next/link';
 import { useI18n } from '../../../../lib/i18n/context';
-import { StaleNote, usePoll, type JournalRecord, type ChainNode, NodeRow } from '../../../../components/nodechain/nc';
+import { StaleNote, safeDecode, usePoll, type JournalRecord, type ChainNode, NodeRow } from '../../../../components/nodechain/nc';
 
 export default function NodeProcess({ params }: { params: Promise<{ processId: string }> }) {
   const { processId } = use(params);
   const { locale, tx } = useI18n();
-  const id = decodeURIComponent(processId);
+  const id = safeDecode(processId);
   const { data, status, loading } = usePoll<{ records?: JournalRecord[]; count?: number; returned?: number }>(
     `/processes/${encodeURIComponent(id)}?limit=200`,
     0,

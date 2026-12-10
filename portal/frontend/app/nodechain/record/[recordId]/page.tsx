@@ -3,12 +3,12 @@
 import { use } from 'react';
 import Link from 'next/link';
 import { useI18n } from '../../../../lib/i18n/context';
-import { RecordView, StaleNote, usePoll, type JournalRecord } from '../../../../components/nodechain/nc';
+import { RecordView, StaleNote, safeDecode, usePoll, type JournalRecord } from '../../../../components/nodechain/nc';
 
 export default function NodeByRecord({ params }: { params: Promise<{ recordId: string }> }) {
   const { recordId } = use(params);
   const { tx } = useI18n();
-  const { data, status, loading } = usePoll<{ record?: JournalRecord }>(`/records/id/${encodeURIComponent(decodeURIComponent(recordId))}`, 0);
+  const { data, status, loading } = usePoll<{ record?: JournalRecord }>(`/records/id/${encodeURIComponent(safeDecode(recordId))}`, 0);
   return (
     <div className="nc-page">
       <Link href="/nodechain" className="nc-back">{tx('← Journal')}</Link>

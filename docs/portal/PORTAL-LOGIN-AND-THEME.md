@@ -93,3 +93,47 @@ tried, client IP (first `X-Forwarded-For` entry) and user agent. The secret
 
 The NodeChain mark in the orbit section of the home page (`/` and its Georgian
 twin) is a link to the public journal at `/nodechain`.
+
+## Cabinet frame, NodeChain return path and motion (2026-12-09)
+
+Presentation only, under `portal/frontend/`. No change to admission, PoT, attestation,
+idempotency, OCR, mint, auth rules, invariants or formulas.
+
+### NodeChain keeps the cabinet around it
+
+- NodeChain stays public and read-only. Anyone can open it without signing in.
+- When an institution is signed in, every `/nodechain/*` page is shown inside the same
+  frame as the cabinet: the left menu (NodeChain · Cabinet · Wallet · Tokenization ·
+  Assets · Setting · Log out) stays on screen, so leaving the journal never needs the
+  browser's back button.
+- The NodeChain header shows "Back to cabinet" (to `/dashboard`) to a signed-in
+  institution and "Institution portal" (to `/login`) to a visitor.
+- The page content keeps the same position in the tree with or without the frame, so
+  signing state resolving after load does not remount or refetch the journal.
+
+### Centred frame and right rail
+
+- The frame is one centred block: left menu (220 px) · content (up to 1040 px) · right
+  rail (220 px). The rail mirrors the menu's width, so the content sits in the middle.
+- The right rail has two blocks:
+  - **Links**: only pages that exist today (Videos, Settlement Simulator, three blog
+    articles).
+  - **Discussion topics**: no source exists yet, so the block says that topics will
+    appear there. Nothing is invented. A real source needs its own spec first.
+- Below 1240 px the rail is hidden; below 900 px the left menu becomes the existing drawer.
+
+### Colour and motion
+
+- A slow aurora (two soft gradients) drifts behind the cabinet.
+- Cards and KPI tiles lift on hover with a soft violet glow; KPI tiles carry a moving
+  gradient line and gradient numerals; the active menu item has a gradient marker.
+- Content blocks enter one after another (fade and rise, 0.7 s, staggered).
+- `prefers-reduced-motion: reduce` turns all of the above motion off.
+
+### Acceptance
+
+- Signed in: `/nodechain` and its sub-pages show the left menu; "Back to cabinet" works.
+- Signed out: NodeChain looks and works as before.
+- Dashboard content is horizontally centred at 1440 px wide; rail visible at ≥ 1240 px.
+- Georgian: every new label has a Georgian form.
+- Out of scope here (owner to supply): the layout and effects of the Resources texts.
