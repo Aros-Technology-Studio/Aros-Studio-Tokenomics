@@ -18,17 +18,22 @@ body{background:var(--paper);color:var(--ink);font-family:Inter,"Noto Sans Georg
 a{color:inherit;text-decoration:none}
 .tight{font-family:"Inter Tight",Inter,"Noto Sans Georgian",sans-serif;letter-spacing:-.04em}
 
-/* floating glass navigation */
-.nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:28px;padding:8px 8px 8px 22px;border-radius:24px;background:rgba(12,12,16,.55);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.18);color:#fff;max-width:calc(100% - 24px)}
-.nav img{height:44px;display:block}
-.nav__links{display:flex;gap:22px;font-size:14.5px;font-weight:500}
-.nav__links a{opacity:.85;transition:opacity .2s}.nav__links a:hover,.nav__links a[aria-current]{opacity:1}
-.nav__act{display:flex;align-items:center;gap:8px}
-.pill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 20px;border-radius:999px;background:#fff;color:#0a0a0c;font-size:15px;font-weight:500;white-space:nowrap;transition:transform .3s var(--ease),box-shadow .3s}
-.pill:hover{transform:translateY(-2px);box-shadow:0 12px 30px -12px rgba(0,0,0,.5)}
-.lang{display:inline-flex;align-items:center;height:40px;padding:3px;gap:2px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
-.lang button{appearance:none;border:0;background:transparent;color:#fff;font:500 13px/1 Inter,"Noto Sans Georgian",system-ui,sans-serif;height:32px;padding:0 11px;border-radius:999px;cursor:pointer}
-.lang button.on{background:#fff;color:#0a0a0c}
+/* navigation: identical to the home page */
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px 44px;
+  background:linear-gradient(#000 0%,rgba(0,0,0,.6) 60%,transparent)}
+.nav img{height:clamp(46px,3.6vw,64px);display:block}
+.nav__links{display:flex;gap:26px;font-size:14.5px;color:#D6D6DC}
+.nav__links a{transition:color .2s}.nav__links a:hover{color:#fff}
+.pill{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 18px;border-radius:999px;background:#fff;color:#000;font-size:15px;font-weight:500;
+  transition:transform .3s var(--ease),box-shadow .3s}
+.pill:hover{transform:translateY(-1px);box-shadow:0 8px 30px -8px rgba(199,155,242,.7)}
+.pill--ghost{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid rgba(255,255,255,.16)}
+
+.nav__act{display:flex;align-items:center;gap:10px}
+.lang{display:inline-flex;align-items:center;height:38px;padding:3px;gap:2px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)}
+.lang button{appearance:none;border:0;background:transparent;color:#D6D6DC;font:500 13px/1 Inter,"Noto Sans Georgian",system-ui,sans-serif;height:30px;padding:0 11px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.lang button:hover{color:#fff}
+.lang button.on{background:#fff;color:#000}
 
 /* the scroll story: one pinned stage, driven by scroll progress */
 .story{position:relative;height:390vh}
@@ -94,12 +99,8 @@ a{color:inherit;text-decoration:none}
 .fog{position:absolute;left:-10%;right:-10%;bottom:-6vh;height:46vh;z-index:2;pointer-events:none;filter:blur(30px);background:radial-gradient(ellipse 38% 70% at 22% 100%,rgba(0,0,0,.95),transparent 70%),radial-gradient(ellipse 42% 80% at 62% 100%,rgba(0,0,0,.98),transparent 72%),radial-gradient(ellipse 30% 60% at 90% 100%,rgba(0,0,0,.9),transparent 70%);animation:mist 16s ease-in-out infinite alternate}
 @keyframes mist{from{transform:translateX(-3%)}to{transform:translateX(3%)}}
 
-footer{background:#000;color:#d6d6dc;padding:64px 44px 40px}
-.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;max-width:1180px;margin:0 auto}
-.foot img{height:54px}.foot nav{display:flex;gap:24px;font-size:14.5px;flex-wrap:wrap}
-.copy{max-width:1180px;margin:34px auto 0;font-size:13px;color:#8a8a93}
 html:lang(ka) .hero h1,html:lang(ka) .say h2,html:lang(ka) .pan b{letter-spacing:0}
-@media(max-width:860px){.nav__links{display:none}.nav{gap:12px;padding-left:14px}.nav img{height:36px}footer{padding:48px 20px 32px}}
+@media(max-width:860px){.nav{padding:12px 18px}.nav img{height:42px}.nav__links{display:none}}
 /* reduced motion: no pinned animation, everything simply stacked and readable */
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -116,11 +117,11 @@ html:lang(ka) .hero h1,html:lang(ka) .say h2,html:lang(ka) .pan b{letter-spacing
 <body>
 
 <header class="nav">
-  <a href="/" aria-label="Aros Studio Tokenomics"><img src="/brand/aros-infinity-white.png" alt="Aros Studio"></a>
+  <a href="/" aria-label="Aros Studio Tokenomics — მთავარი"><img src="/brand/aros-infinity-white.png" alt="Aros Studio"></a>
   <nav class="nav__links" aria-label="მთავარი ნავიგაცია">
-    <a href="/technologic" aria-current="page">TECHNOlogic</a><a href="/investment">ინვესტიცია</a><a href="/company">კომპანია</a><a href="/resources">რესურსები</a><a href="/contact">კონტაქტი</a>
+    <a href="/technologic">TECHNOlogic</a><a href="/investment">ინვესტიცია</a><a href="/company">კომპანია</a><a href="/resources">რესურსები</a><a href="/contact">კონტაქტი</a>
   </nav>
-  <div class="nav__act"><div class="lang" role="group" aria-label="ენა"><button type="button" data-l="en"  aria-pressed="false">EN</button><button type="button" data-l="ka" class="on" aria-pressed="true" lang="ka">ქარ</button></div></div>
+  <div class="nav__act"><div class="lang" role="group" aria-label="ენა"><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="ka" class="on" aria-pressed="true" lang="ka">ქარ</button></div><a class="pill" href="/login">პორტალში შესვლა</a></div>
 </header>
 
 <main>
@@ -130,13 +131,13 @@ html:lang(ka) .hero h1,html:lang(ka) .say h2,html:lang(ka) .pan b{letter-spacing
 
     <div class="hero" id="hero">
       <div class="eyebrow in">TECHNOlogic · სამეცნიერო-ტექნოლოგიური ლაბორატორია</div>
-      <h1 class="tight in d1">Aros Financial Core</h1>
+      <h1 class="tight in d1">TECHNOlogic</h1>
       <div class="cue in d2">გადაახვიეთ</div>
     </div>
 
-    <div class="say" data-s="0"><h2 class="tight">Aros API Contract-ის<br><em>შესრულების პროცესი</em></h2><p>Aros Financial Core</p></div>
+    <div class="say" data-s="0"><h2 class="tight">Aros API Contract-ის<br><em>შესრულების პროცესი</em></h2><p>TECHNOlogic</p></div>
     <div class="say" data-s="1"><h2 class="tight">დამოუკიდებელ, ლიცენზირებულ<br><em>მხარეებს შორის.</em></h2><p>TECHNOlogic · AFC</p></div>
-    <div class="say" data-s="2"><h2 class="tight">ის კოორდინაციას უწევს —<br><em>სახსრებს არასდროს ინახავს.</em></h2><p>Aros Financial Core</p></div>
+    <div class="say" data-s="2"><h2 class="tight">ის კოორდინაციას უწევს —<br><em>სახსრებს არასდროს ინახავს.</em></h2><p>TECHNOlogic</p></div>
 
     <div class="cards" id="cards">
       <div class="kc" id="kc"><div class="glow"></div><div class="card3d" id="kc3d"><div class="slab" style="transform:translateZ(-8px)"></div><div class="slab" style="transform:translateZ(-6px)"></div><div class="slab" style="transform:translateZ(-4px)"></div><div class="slab" style="transform:translateZ(-2px)"></div><div class="slab" style="transform:translateZ(0px)"></div><div class="slab" style="transform:translateZ(2px)"></div><div class="slab" style="transform:translateZ(4px)"></div><div class="slab" style="transform:translateZ(6px)"></div><div class="slab" style="transform:translateZ(8px)"></div><div class="face front f-blue"><div class="row"><img class="mk" src="/brand/afc-mark-white.png" alt="AFC"><span class="lbl tn">TECHNOlogic</span></div><div><div class="ttl">Aros Financial Core</div><div class="sub">ის კოორდინაციას უწევს — სახსრებს არასდროს ინახავს.</div></div><div class="row"><div class="lights"><i style="--c:#8fb6ff" class="on"></i><i style="--c:#a9a6ff" class="on"></i><i style="--c:#c69bff" class="on"></i><i style="--c:#a6d8ff" class="on"></i><i style="--c:#8affc8" class="on"></i></div><span class="lbl">Aros API Contract</span></div></div><div class="face back f-blue"><div class="row"><img class="mk" src="/brand/afc-mark-white.png" alt="AFC"><span class="lbl tn">TECHNOlogic</span></div><div><div class="ttl">Aros Financial Core</div><div class="sub">ის კოორდინაციას უწევს — სახსრებს არასდროს ინახავს.</div></div><div class="row"><div class="lights"><i style="--c:#8fb6ff" class="on"></i><i style="--c:#a9a6ff" class="on"></i><i style="--c:#c69bff" class="on"></i><i style="--c:#a6d8ff" class="on"></i><i style="--c:#8affc8" class="on"></i></div><span class="lbl">Aros API Contract</span></div></div></div></div>
@@ -146,17 +147,9 @@ html:lang(ka) .hero h1,html:lang(ka) .say h2,html:lang(ka) .pan b{letter-spacing
 </div>
 </main>
 
-<footer>
-  <div class="foot">
-    <img src="/brand/aros-infinity-white.png" alt="Aros Studio">
-    <nav aria-label="Footer"><a href="/technologic">TECHNOlogic</a><a href="/investment">ინვესტიცია</a><a href="/company">კომპანია</a><a href="/resources">რესურსები</a><a href="/contact">კონტაქტი</a></nav>
-  </div>
-  <div class="copy">© <span id="yr"></span> Aros Studio Tokenomics</div>
-</footer>
 
 <script>
 (function(){
-  document.getElementById('yr').textContent = new Date().getFullYear();
   [].slice.call(document.querySelectorAll('.lang button')).forEach(function(b){
     b.addEventListener('click', function(){
       try { document.cookie = 'ast.locale=' + b.getAttribute('data-l') + '; path=/; max-age=31536000; samesite=lax'; } catch (e) {}

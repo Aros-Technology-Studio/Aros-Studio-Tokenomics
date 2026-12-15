@@ -68,3 +68,11 @@ home page's Georgian and needs the same native-speaker review.
 - Menu "TECHNOlogic" opens `/technologic` with the animated backdrop; EN and KA both work.
 - The home TECHNOlogic scene shows the backdrop only while visible.
 - No horizontal scroll at 375 px; reduced motion respected.
+
+
+## Revision 2026-12-15 — navigation, footer and headline
+
+- **Navigation:** the page uses the exact same header as the home page (full-width bar, logo, TECHNOlogic / Investment / Company / Resources / Contact, EN / KA switch, "Enter the portal" pill). The separate floating glass pill is removed.
+- **Footer:** removed from this page. The page ends with the pinned stage; nothing is repeated below it.
+- **Headline:** the hero headline and the grey caption under each phrase read "TECHNOlogic". "Aros Financial Core" appears only on the card itself and in the phrases about the contract.
+- Applies to both `technologic.html` and `technologic.ka.html`.

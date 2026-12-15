@@ -479,6 +479,9 @@ below do not alter any invariant, formula, or hard prohibition above.
   the same backdrop fades in behind the home page's TECHNOlogic scene. Static presentation
   only: no change to admission, PoT, attestation, idempotency, OCR, mint, invariants,
   formulas or prohibitions.
+- **2026-12-15** — `portal/` TECHNOlogic page: same header as the home page, footer
+  removed, headline reads "TECHNOlogic". Static presentation only: no change to admission,
+  PoT, attestation, idempotency, OCR, mint, invariants, formulas or prohibitions.
 
 ---
 
