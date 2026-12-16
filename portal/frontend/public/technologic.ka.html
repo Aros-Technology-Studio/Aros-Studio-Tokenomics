@@ -36,7 +36,7 @@ a{color:inherit;text-decoration:none}
 .lang button.on{background:#fff;color:#000}
 
 /* the scroll story: one pinned stage, driven by scroll progress */
-.story{position:relative;height:265vh}
+.story{position:relative;height:215vh}
 .stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#000}
 .bars{position:absolute;left:-6%;right:-6%;top:-8vh;height:96vh;display:flex;filter:blur(34px) saturate(135%);z-index:0;will-change:transform;background:#17a3ff;-webkit-mask-image:linear-gradient(#000 52%,transparent 100%);mask-image:linear-gradient(#000 52%,transparent 100%)}
 .bars i{flex:1;transform-origin:50% 100%;animation:sway 14s ease-in-out infinite alternate}
@@ -140,7 +140,7 @@ html:lang(ka) .say[data-s="0"] h2{font-size:clamp(28px,4vw,60px)}html:lang(ka) .
 .dk__go i{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.34);font-style:normal;font-size:16px;transition:background .3s}
 .dk:hover .dk__go i{background:rgba(255,255,255,.16)}
 html:lang(ka) .dk__t{font-size:clamp(10px,1.2vw,15px)}
-@media(max-width:600px){.dk__go{font-size:0;gap:0}.dk__go i{width:24px;height:24px;font-size:12px}.dk__n{font-size:9px}.deck{padding:70px 12px 100px}}@media(max-width:420px){.dk__t{font-size:10px}html:lang(ka) .dk__t{font-size:9px}}
+@media(max-width:600px){.dk__go{font-size:0;gap:0}.dk__go i{width:24px;height:24px;font-size:12px}.dk__n{font-size:9px}.deck{padding:24px 12px 100px}}@media(max-width:420px){.dk__t{font-size:10px}html:lang(ka) .dk__t{font-size:9px}}
 /* wide dialog + content blocks (card 1) */
 .expl__panel--wide{max-width:1000px}
 .expl__panel h4{margin-top:30px;font-size:17px;color:#fff}.expl__panel h4:first-of-type{margin-top:22px}
@@ -279,6 +279,21 @@ html:lang(ka) .say[data-s="0"] h2{font-size:clamp(20px,5.6vw,26px)}html:lang(ka)
   .mm{max-height:none;overflow:visible;padding:8px}
   .mm svg,.mm img.mmimg{max-width:100%!important;height:auto}
 }
+
+footer{background:#0A0A0A;border-top:1px solid rgba(255,255,255,.08);overflow:hidden;position:relative;z-index:3}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding:48px 44px 30px}
+.foot img{height:44px}
+.foot nav{display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-size:14px;color:#C9C9D0}
+.foot nav a:hover{color:#fff}
+.copy{padding:18px 0 18px;font-size:13px;color:#6B6B75;border-top:1px solid rgba(255,255,255,.08);margin:0 44px}
+.marquee{white-space:nowrap;font-size:clamp(80px,13vw,200px);font-weight:700;letter-spacing:-.04em;color:#161618;line-height:1.05;padding-bottom:10px}
+.marquee div{display:inline-block;animation:mq 30s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(max-width:860px){.foot{padding:36px 20px 24px}.foot nav{align-items:flex-start}.copy{margin:0 20px}}
+@media(prefers-reduced-motion:reduce){.marquee div{animation:none}}
+.expl,.expl__panel{overscroll-behavior:contain}
+.deck{--rowh:min(310px,calc((100vw - 48px)/3 - 14px));margin-top:calc(-1*(var(--rowh) + 70px))}
+@media(prefers-reduced-motion:reduce){.deck{margin-top:0}}
 </style>
 </head>
 <body>
@@ -314,6 +329,15 @@ html:lang(ka) .say[data-s="0"] h2{font-size:clamp(20px,5.6vw,26px)}html:lang(ka)
 </div>
 <section class="deck"><div class="deck__row"><button type="button" class="dk" data-open="dk1" aria-haspopup="dialog" aria-controls="dk1"><span><span class="dk__n">01</span><span class="dk__t" style="display:block">სად და როგორ გამოიყენება AFC</span></span><span class="dk__go">გახსნა<i>&rarr;</i></span></button><button type="button" class="dk" data-open="dk2" aria-haspopup="dialog" aria-controls="dk2"><span><span class="dk__n">02</span><span class="dk__t" style="display:block">როგორ იცვლება სურათი AFC-ით</span></span><span class="dk__go">გახსნა<i>&rarr;</i></span></button><button type="button" class="dk" data-open="dk3" aria-haspopup="dialog" aria-controls="dk3"><span><span class="dk__n">03</span><span class="dk__t" style="display:block">AFC სახელმწიფო სექტორისთვის — ტექნიკური დოკუმენტაცია</span></span><span class="dk__go">გახსნა<i>&rarr;</i></span></button></div></section>
 </main>
+<footer>
+  <div class="foot">
+    <img src="/brand/aros-infinity-white.png" alt="Aros Studio">
+    <nav aria-label="ქვედა ნავიგაცია"><a href="/technologic">TECHNOlogic</a><a href="/investment">ინვესტიცია</a><a href="/company">კომპანია</a><a href="/resources">რესურსები</a><a href="/contact">კონტაქტი</a></nav>
+  </div>
+  <div class="copy">© <span id="yr"></span> Aros Studio Tokenomics</div>
+  <div class="marquee" aria-hidden="true"><div>Aros Studio — Aros Studio — Aros Studio — Aros Studio — Aros Studio — Aros Studio — Aros Studio — Aros Studio — </div></div>
+</footer>
+
 <div class="expl" id="expl" role="dialog" aria-modal="true" aria-labelledby="explT" hidden>
   <div class="expl__panel">
     <button type="button" class="expl__x" id="explX" aria-label="დახურვა">&times;</button>
@@ -836,7 +860,15 @@ paths:
   });
   // Explanation / Learn more overlays (work with and without motion)
   (function(){
-    var opener = null;
+    var opener = null, locked = false, lockY = 0;
+    // Pin the page while an overlay is open: nothing behind it may move, and closing returns to the exact spot.
+    function toLock(){ if (Math.abs(window.pageYOffset - lockY) > 1) window.scrollTo({top:lockY, left:0, behavior:'instant'}); }
+    function lock(){ lockY = window.pageYOffset; locked = true; }
+    function unlock(){ if (locked){ locked = false; toLock(); } }
+    window.addEventListener('scroll', function(){ if (locked) toLock(); }, {passive:true});
+    function blockOutside(e){ if (locked && !e.target.closest('.expl__panel')) e.preventDefault(); }
+    document.addEventListener('wheel', blockOutside, {passive:false});
+    document.addEventListener('touchmove', blockOutside, {passive:false});
     var still = matchMedia('(prefers-reduced-motion: reduce)').matches, EASE = 'cubic-bezier(.22,1,.36,1)';
     function flipFrom(dlg, card){
       var panel = dlg.querySelector('.expl__panel'), c = card.getBoundingClientRect(), p = panel.getBoundingClientRect();
@@ -844,8 +876,8 @@ paths:
       return 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(' + (c.width/p.width).toFixed(4) + ',' + (c.height/p.height).toFixed(4) + ') rotateY(-100deg)';
     }
     function open(dlg, btn){
-      opener = btn; dlg.hidden = false; document.documentElement.style.overflow = 'hidden';
-      var x = dlg.querySelector('.expl__x'); if (x) x.focus();
+      opener = btn; lock(); dlg.hidden = false;
+      var x = dlg.querySelector('.expl__x'); if (x) x.focus({preventScroll:true});
       if (still || !btn.classList.contains('dk')) return;
       var panel = dlg.querySelector('.expl__panel'), from = flipFrom(dlg, btn);
       btn.style.visibility = 'hidden';
@@ -853,7 +885,7 @@ paths:
       panel.animate([{transform:from, opacity:.2, borderRadius:'28px'},{transform:'none', opacity:1}], {duration:760, easing:EASE});
     }
     function close(dlg){
-      var done = function(){ dlg.hidden = true; document.documentElement.style.overflow = ''; if (opener){ opener.style.visibility = ''; opener.focus(); } };
+      var done = function(){ dlg.hidden = true; unlock(); if (opener){ opener.style.visibility = ''; opener.focus({preventScroll:true}); } };
       if (still || !opener || !opener.classList.contains('dk')) return done();
       var panel = dlg.querySelector('.expl__panel'), to = flipFrom(dlg, opener);
       dlg.animate([{opacity:1},{opacity:0}], {duration:420, easing:'ease-in', fill:'forwards'});
@@ -881,7 +913,7 @@ paths:
   // near the bottom edge; each text block rises from below through the middle, blurred at the ends.
   function frame(t){
     var vh = innerHeight, vw = innerWidth, r = story.getBoundingClientRect(), T = story.offsetHeight - vh;
-    var target = Math.max(0, Math.min(T, -r.top)), D = vh * .4;
+    var target = Math.max(0, Math.min(T, -r.top)), D = vh * .3;
     if (sm === null || Math.abs(target - sm) > vh*3) sm = target;
     sm += (target - sm) * .14; if (Math.abs(target - sm) < .1) sm = target;
     var S = sm;
@@ -899,11 +931,12 @@ paths:
     kc3d.style.setProperty('--sheen', (((ry % 180)/180)*160 - 80).toFixed(1) + '%');
 
     var mo = 0, dimEl = document.getElementById('dim');
+    var rowH = Math.min(310, (vw - 48)/3 - 14), cardTop = vh - rowH - 70; // top edge of the bottom deck (its black padding included) when the story ends
     says.forEach(function(el,i){
       var hh = el.offsetHeight || 170, hz = 76 + hh/2;
       var lo = Math.max(vh*.22, hz), hi = Math.max(vh*.44, lo + vh*.1);
-      var yc = vh*.93 + i*D - S, last = i === says.length-1;
-      if (last) yc = Math.max(yc, Math.max(vh*.38, hz));
+      var yc = vh*.85 + i*D - S, last = i === says.length-1;
+      if (last) yc = Math.max(yc, Math.max(Math.min(vh*.38, cardTop - 6 - hh/2), hz));
       var u = 0;
       if (yc > hi) u = clamp((yc - hi) / (vh*.30));
       else if (yc < lo) u = clamp((lo - yc) / (vh*.20));
@@ -927,5 +960,6 @@ b.addEventListener('click',function(e){e.stopPropagation();set(n.getAttribute('d
 document.addEventListener('click',function(e){if(!n.contains(e.target))set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
 window.addEventListener('resize',function(){if(window.innerWidth>860)set(false)});})();</script>
+<script>try{document.getElementById("yr").textContent=new Date().getFullYear()}catch(e){}</script>
 </body>
 </html>

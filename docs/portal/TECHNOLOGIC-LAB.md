@@ -224,3 +224,21 @@ Canon firewall: by product-owner ruling 2026-12-16, `.github/scripts/canon-gate.
   only seven stripes are shown (each about as wide, in proportion, as on a computer), the blur is
   20 px and the saturation is raised, so the orange, magenta, cyan and blue stay distinct.
 
+### Page no longer jumps after an overlay, shorter scroll, footer back (2026-12-16, owner feedback)
+
+- **No jump after closing an overlay.** Cause: closing an overlay moved keyboard focus back to the
+  button that opened it, and a browser scrolls a focused button into view; when the page had moved
+  on in the meantime (or the button had left the screen), the page jumped back to it. Rules:
+  focusing never scrolls (`preventScroll`); while an overlay is open the page position is pinned and
+  pointer or touch scrolling outside the overlay panel does nothing; on closing, the page returns to
+  exactly the position it had when the overlay was opened. The page no longer hides its scrollbar
+  while an overlay is open (that shifted the layout by the scrollbar width).
+- **Shorter scroll between the texts.** The text steps follow each other 30% of the screen height
+  apart (was 40%), the first one arrives earlier, and the whole pinned scroll is shorter
+  (215% of the screen height instead of 265%).
+- **The last text and the three bottom cards share one screen.** The bottom card row overlaps the
+  lower part of the pinned scene, so when the last text is in place the three cards are visible below it.
+- **Footer restored.** The page ends with the same footer as the home page (logo, navigation links,
+  copyright line, large moving wordmark). This reverses the earlier decision to drop the footer from
+  this page.
+
