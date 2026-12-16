@@ -9,11 +9,14 @@ import { getLocale } from '../lib/i18n/server';
  * tight type, black pill buttons, iridescent frames. Copy unchanged from the
  * previous home. The PoT diagram keeps its dark panel inside the frame.
  */
-// Georgian: headings stay English, body copy and buttons translate (owner direction).
+// Georgian: every string translates (owner request 2026-12-06, docs/portal/PORTAL-GEORGIAN.md).
 const COPY = {
   en: {
     enter: 'Enter the portal',
     how: 'How it works',
+    h1: 'Any institutional asset in any jurisdiction',
+    gateTitle: 'One gate. Every token, the same five steps.',
+    closing: 'Lifecycle logic for institutional assets.',
     gate: (
       <>
         No positive <strong>Proof of Transaction</strong> verdict, no value. There is no
@@ -31,6 +34,9 @@ const COPY = {
   ka: {
     enter: 'პორტალში შესვლა',
     how: 'როგორ მუშაობს',
+    h1: 'ნებისმიერი ინსტიტუციური აქტივი ნებისმიერ იურისდიქციაში',
+    gateTitle: 'ერთი კარიბჭე. ყოველი ტოკენი — ერთი და იგივე ხუთი ნაბიჯი.',
+    closing: 'ინსტიტუციური აქტივების სასიცოცხლო ციკლის ლოგიკა.',
     gate: (
       <>
         დადებითი <strong>Proof of Transaction</strong> ვერდიქტის გარეშე ღირებულება არ
@@ -55,7 +61,7 @@ export default async function HomePage() {
       <section className="sk-hero">
         <div className="pad">
           <Reveal as="div">
-            <h1>Any institutional asset in any jurisdiction</h1>
+            <h1>{t.h1}</h1>
           </Reveal>
           <Reveal as="div" delay={1} className="sk-actions">
             <Link href="/login" className="sk-btn sk-btn--dark">
@@ -72,7 +78,7 @@ export default async function HomePage() {
       <section className="sk-section">
         <div className="pad">
           <Reveal as="div">
-            <h2>One gate. Every token, the same five steps.</h2>
+            <h2>{t.gateTitle}</h2>
           </Reveal>
           <Reveal as="div" delay={1}>
             <p>{t.gate}</p>
@@ -90,7 +96,7 @@ export default async function HomePage() {
         <div className="pad">
           <Reveal as="div" className="sk-card">
             <OrbitArt index={0} />
-            <h2>Lifecycle logic for institutional assets.</h2>
+            <h2>{t.closing}</h2>
             <p>{t.records}</p>
             <div className="sk-actions">
               <Link href="/login" className="sk-btn sk-btn--dark">

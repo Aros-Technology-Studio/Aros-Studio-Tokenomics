@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { loadSession } from '../../lib/auth';
-import { CabinetSidebar } from '../../components/layout/cabinet-sidebar';
+import { CabinetFrame } from '../../components/layout/cabinet-frame';
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
   const router = useRouter();
@@ -13,10 +13,5 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
     if (!loadSession()) router.replace('/login');
   }, [router]);
 
-  return (
-    <div className="cabinet-layout">
-      <CabinetSidebar />
-      <div className="dashboard-shell">{children}</div>
-    </div>
-  );
+  return <CabinetFrame>{children}</CabinetFrame>;
 }

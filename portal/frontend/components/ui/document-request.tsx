@@ -44,7 +44,7 @@ export function DocumentRequest({ title }: { title: string }) {
     <section className="page">
       <div className="pad">
         <p className="page__eyebrow">{tx('Documents on request')}</p>
-        <h1 className="page__title">{title}</h1>
+        <h1 className="page__title">{tx(title)}</h1>
         <p className="page__lead">
           {tx('Available to institutions on request. We send it only to a verified institutional email address.')}
         </p>

@@ -64,12 +64,12 @@ export function CabinetSidebar() {
         data-open={open ? 'true' : 'false'}
         onClick={() => setOpen(false)}
       />
-      <nav className="cabinet-sidebar" aria-label="Cabinet" data-open={open ? 'true' : 'false'}>
+      <nav className="cabinet-sidebar" aria-label={tx('Cabinet')} data-open={open ? 'true' : 'false'}>
         {ITEMS.map((item) => {
           const active = pathname === item.href || pathname.startsWith(item.href + '/');
           return (
             <Link key={item.href} href={item.href} data-active={active ? 'true' : 'false'}>
-              {item.label}
+              {tx(item.label)}
             </Link>
           );
         })}

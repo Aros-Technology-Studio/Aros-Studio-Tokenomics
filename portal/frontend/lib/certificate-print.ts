@@ -25,9 +25,13 @@ export function certificatePrintHtml(input: {
   potDone: boolean;
   mintAmount: string | null;
   submitted: boolean;
+  /** UI translator (Georgian); fixed labels fall back to English when absent. */
+  tx?: (en: string) => string;
+  lang?: string;
 }): string {
   const { cert, processId, qrDataUrl, verifyUrl, potDone, mintAmount, submitted } = input;
-  const title = String(cert.title ?? 'Certificate of asset digitization and process registration');
+  const t = input.tx ?? ((en: string) => en);
+  const title = t(String(cert.title ?? 'Certificate of asset digitization and process registration'));
   const serial = String(cert.certificateSerial ?? `AST-CERT-${processId}`);
   // Always brand as AST — ignore any legacy issuer strings on stored certs.
   const issuer = PRODUCT_NAME;
@@ -36,7 +40,7 @@ export function certificatePrintHtml(input: {
   const pipe = (cert.pipeline as Record<string, boolean> | undefined) ?? {};
 
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="${input.lang === 'ka' ? 'ka' : 'en'}">
 <head>
   <meta charset="utf-8" />
   <title>${esc(title)}</title>
@@ -44,7 +48,7 @@ export function certificatePrintHtml(input: {
     @page { size: A4; margin: 12mm; }
     * { box-sizing: border-box; }
     body {
-      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: "Noto Sans Georgian", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       color: #111827;
       margin: 0;
       background: #fff;
@@ -194,80 +198,79 @@ export function certificatePrintHtml(input: {
   <div class="sheet">
     <div class="top">
       <div class="brand">
-        Digital registration certificate
+        ${t('Digital registration certificate')}
         <strong>${esc(issuer)}</strong>
       </div>
       <div class="serial">
-        Serial<br/>${esc(serial)}<br/><br/>
-        Issued<br/>${esc(formatWhen(issuedAt))}
+        ${t('Serial')}<br/>${esc(serial)}<br/><br/>
+        ${t('Issued')}<br/>${esc(formatWhen(issuedAt))}
       </div>
     </div>
 
     <h1>${esc(title)}</h1>
-    <p class="sub">Machine-readable attestation · QR verify · NodeChain is SoT after PoT</p>
+    <p class="sub">${t('Machine-readable attestation · QR verify · NodeChain is SoT after PoT')}</p>
 
     <div class="grid">
       <div class="fields">
-        <p><span class="label">Process ID</span><span class="value mono">${esc(String(cert.processId ?? processId))}</span></p>
-        <p><span class="label">Institution</span><span class="value">${esc(String(cert.institutionId ?? '—'))}</span></p>
-        <p><span class="label">Rights holder</span><span class="value">${esc(String(cert.holderId ?? '—'))}</span></p>
-        <p><span class="label">Wallet (representation)</span><span class="value mono">${esc(String(cert.holderWallet ?? '— not bound —'))}</span></p>
-        <p><span class="label">Asset reference</span><span class="value mono">${esc(String(cert.assetId ?? '—'))}</span></p>
-        <p><span class="label">Amount on document</span><span class="value mono">${esc(
+        <p><span class="label">${t('Process ID')}</span><span class="value mono">${esc(String(cert.processId ?? processId))}</span></p>
+        <p><span class="label">${t('Institution')}</span><span class="value">${esc(String(cert.institutionId ?? '—'))}</span></p>
+        <p><span class="label">${t('Rights holder')}</span><span class="value">${esc(String(cert.holderId ?? '—'))}</span></p>
+        <p><span class="label">${t('Wallet (representation)')}</span><span class="value mono">${esc(String(cert.holderWallet ?? t('— not bound —')))}</span></p>
+        <p><span class="label">${t('Asset reference')}</span><span class="value mono">${esc(String(cert.assetId ?? '—'))}</span></p>
+        <p><span class="label">${t('Amount on document')}</span><span class="value mono">${esc(
           cert.amountFromDocument
             ? `${cert.amountFromDocument} ${cert.valuationCurrency ?? ''}`.trim()
             : String(cert.institutionalValuation ?? '—'),
         )}</span></p>
-        <p><span class="label">Currency (document)</span><span class="value">${esc(String(cert.valuationCurrency ?? '—'))}</span></p>
-        <p><span class="label">ARO mint (network unit)</span><span class="value mono">${esc(String(mintAmount ?? cert.mintAmountAro ?? cert.institutionalValuation ?? 'pending'))}</span></p>
-        <p><span class="label">Document package hash</span><span class="value mono">${esc(String(cert.documentPackageHash ?? '—'))}</span></p>
-        <p><span class="label">Status</span><span class="value">${esc(String(cert.status ?? '—'))} · PoT ${potDone ? 'verified' : 'pending'} · Hand-off ${submitted ? 'yes' : 'no'}</span></p>
+        <p><span class="label">${t('Currency (document)')}</span><span class="value">${esc(String(cert.valuationCurrency ?? '—'))}</span></p>
+        <p><span class="label">${t('ARO mint (network unit)')}</span><span class="value mono">${esc(String(mintAmount ?? cert.mintAmountAro ?? cert.institutionalValuation ?? t('pending')))}</span></p>
+        <p><span class="label">${t('Document package hash')}</span><span class="value mono">${esc(String(cert.documentPackageHash ?? '—'))}</span></p>
+        <p><span class="label">${t('Status')}</span><span class="value">${esc(String(cert.status ?? '—'))} · PoT ${potDone ? t('verified') : t('pending')} · ${t('Hand-off')} ${submitted ? t('yes') : t('no')}</span></p>
       </div>
       <div class="qr-box">
-        <img src="${qrDataUrl}" alt="Verification QR code" width="120" height="120" />
-        <div class="qlabel">${esc(String(cert.qrLabel ?? 'Scan to verify'))}</div>
+        <img src="${qrDataUrl}" alt="${t('Verification QR code')}" width="120" height="120" />
+        <div class="qlabel">${esc(String(cert.qrLabel ?? t('Scan to verify')))}</div>
         <div class="qlabel mono" style="margin-top:6px;font-size:8px;word-break:break-all;">${esc(verifyUrl)}</div>
       </div>
     </div>
 
     <div class="section">
-      <h2>Pipeline</h2>
+      <h2>${t('Pipeline')}</h2>
       <ul>
-        <li>Documents admitted: ${pipe.documentsAdmitted ? 'yes' : 'no'}</li>
-        <li>Electronic signature confirmed: ${pipe.electronicSignatureConfirmed ? 'yes' : 'no'}</li>
-        <li>Handed off to Core: ${pipe.handedOffToCore || submitted ? 'yes' : 'no'}</li>
-        <li>PoT complete: ${pipe.potComplete || potDone ? 'yes' : 'no'}</li>
-        <li>Economic mint recorded: ${pipe.economicMintRecorded || !!mintAmount ? 'yes' : 'no'}</li>
+        <li>${t('Documents admitted')}: ${pipe.documentsAdmitted ? t('yes') : t('no')}</li>
+        <li>${t('Electronic signature confirmed')}: ${pipe.electronicSignatureConfirmed ? t('yes') : t('no')}</li>
+        <li>${t('Handed off to Core')}: ${pipe.handedOffToCore || submitted ? t('yes') : t('no')}</li>
+        <li>${t('PoT complete')}: ${pipe.potComplete || potDone ? t('yes') : t('no')}</li>
+        <li>${t('Economic mint recorded')}: ${pipe.economicMintRecorded || !!mintAmount ? t('yes') : t('no')}</li>
       </ul>
     </div>
 
     <div class="section">
-      <h2>Statements</h2>
+      <h2>${t('Statements')}</h2>
       <ul>
-        ${statements.map((s) => `<li>${esc(s)}</li>`).join('')}
+        ${statements.map((s) => `<li>${esc(t(s))}</li>`).join('')}
       </ul>
     </div>
 
     <div class="wallet-note">
-      <strong>Wallet compatibility:</strong>
-      ERC-721-style metadata + optional EIP-681 / CAIP-19 in JSON export.
-      On-chain balance is representation only — NodeChain remains SoT.
+      <strong>${t('Wallet compatibility:')}</strong>
+      ${t('ERC-721-style metadata + optional EIP-681 / CAIP-19 in JSON export. On-chain balance is representation only — NodeChain remains SoT.')}
       ${
         cert.holderWallet
-          ? ` Bound wallet: <span class="mono">${esc(String(cert.holderWallet))}</span>.`
-          : ' No wallet bound.'
+          ? ` ${t('Bound wallet:')} <span class="mono">${esc(String(cert.holderWallet))}</span>.`
+          : ` ${t('No wallet bound.')}`
       }
     </div>
 
     <div class="seal-row">
-      <div class="seal"><div class="line">Institutional officer</div></div>
-      <div class="seal"><div class="line">System attestation (edge)</div></div>
+      <div class="seal"><div class="line">${t('Institutional officer')}</div></div>
+      <div class="seal"><div class="line">${t('System attestation (edge)')}</div></div>
     </div>
 
     <div class="foot">
-      ${esc(String(cert.disclaimer ?? ''))}
+      ${esc(t(String(cert.disclaimer ?? '')))}
       <br/><br/>
-      ${esc(PRODUCT_NAME)} · QR encodes public verification URL · Portal never mints ARO.
+      ${esc(PRODUCT_NAME)} · ${t('QR encodes public verification URL · Portal never mints ARO.')}
     </div>
   </div>
   <script>window.onload = function () { window.print(); };</script>
