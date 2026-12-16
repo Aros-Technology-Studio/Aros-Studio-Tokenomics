@@ -137,3 +137,21 @@ idempotency, OCR, mint, auth rules, invariants or formulas.
 - Dashboard content is horizontally centred at 1440 px wide; rail visible at ≥ 1240 px.
 - Georgian: every new label has a Georgian form.
 - Out of scope here (owner to supply): the layout and effects of the Resources texts.
+
+## Sizes on phones and small screens (2026-12-16, owner feedback "the portal works badly in sizes")
+
+Defects measured at 390 px and at laptop widths:
+
+- The round "⋮" button that opens the cabinet menu sat on top of the page content (it covered the
+  "← Cabinet" link and the hero card). Rule: on screens up to 900 px the cabinet content starts
+  below the button, and the button sits at the right, on the side the drawer opens from.
+- The right rail (links, discussion topics) was hidden below 1240 px, so on phones, tablets and small
+  laptops those links could not be reached at all. Rule: below 1240 px the rail is not hidden; it
+  moves under the page content, full width, with its two blocks side by side when there is room and
+  stacked on a phone.
+- On the sign-in page the about text came before the form, so on a phone the form was below the fold.
+  Rule: on screens up to 900 px the form comes first and the about text after it.
+- The header sign-in entry is a plain text link "Login" ("შესვლა"), not a white pill, and it stays
+  visible on phones next to the language switch and the menu button.
+- No change to routes, the sign-in contract, sessions or the edge API.
+- The footer link list is left-aligned on screens up to 900 px (it was right-aligned and ragged when it wrapped).

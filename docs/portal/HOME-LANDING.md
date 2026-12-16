@@ -96,3 +96,34 @@ Rollback: remove the three rewrites in `next.config.ts` and the generated files.
 - The scene heading beside the card is not changed. The card line "The same process, side by side." and the two bars stay, the line is set smaller.
 - The same card face is reused in the closing fan, so it changes there too. Georgian: "TECHNOlogic სიმულატორი" (the brand word stays in Latin).
 - The scene 5 text beside the card stays visible until the card leaves (it no longer fades early).
+
+### Phone navigation and plain "Login" link (same day, owner feedback)
+
+Problems seen on a phone (390 px): the five navigation links were hidden below 860 px with no
+button to open them, so there was no navigation on the home page, the resources pages and the
+TECHNOlogic pages; the white pill "Enter the portal" in the header took the width of the screen;
+on the home page the scene heading was partly hidden behind the card.
+
+Rules:
+
+- Every static page with the shared header (`home.html`, `home.ka.html`, `resources.html`,
+  `technologic.html`, `technologic.ka.html`, the four `blog-pages/*.html`) shows a menu button
+  (three bars, turns into a cross) at the right of the header on screens up to 860 px wide.
+  Tapping it opens a dark glass panel under the header with the five links (TECHNOlogic,
+  Investment, Company, Resources, Contact) in the page language. The panel closes on a link tap,
+  on a tap outside it, on Escape, and when the screen becomes wider than 860 px.
+- The header sign-in entry is a plain text link, "Login" (Georgian "შესვლა"), with no white pill, on
+  all pages that carry the header, including the Next.js header (`site-nav__enter`). The two white
+  buttons inside the hero ("Enter the portal", "How it works") and the closing block are page content,
+  not header, and stay as they are.
+- On phones the scene heading is smaller and the scene text sits below the card, so the card never
+  covers it.
+- No change to routes, the sign-in form, sessions or the edge API.
+
+### Video caption (2026-12-16, owner feedback)
+
+The caption of the AFC promo film on the Resources page no longer shows the editing-program file
+name "My Movie 2". It reads "Aros Financial Core" (English and Georgian), and the same title is set in
+`content-packs/blog/videos.json`. The video file itself is not re-encoded; its internal title tag
+still holds the old name and is not shown on the site.
+

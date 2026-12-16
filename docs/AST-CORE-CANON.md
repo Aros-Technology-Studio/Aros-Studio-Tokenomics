@@ -494,6 +494,13 @@ below do not alter any invariant, formula, or hard prohibition above.
   stay checked. No change to PoT, attestation, idempotency, OCR, mint, invariants, formulas or
   prohibitions.
 
+- **2026-12-16** — `portal/` header: a menu button opens the navigation on phones (up to 860 px)
+  on all static pages and the sign-in entry in the header becomes a plain "Login" link instead of the white
+  pill; the home scene text no longer sits behind the card on phones; the long documents of the three
+  bottom cards on `/technologic` fit the phone width and its colour band matches the computer version;
+  the Resources video caption drops the editing-program name. No change to PoT, attestation,
+  idempotency, OCR, mint, invariants, formulas or prohibitions.
+
 ---
 
 **End of canon.**

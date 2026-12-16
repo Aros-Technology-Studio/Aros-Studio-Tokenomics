@@ -109,7 +109,7 @@ export function AppHeader() {
         <LangSwitch />
         {!inCabinet && pathname !== '/login' && (
           <Link href="/login" className="site-nav__enter">
-            {tx('Enter the portal')}
+            {tx('Login')}
           </Link>
         )}
         <button

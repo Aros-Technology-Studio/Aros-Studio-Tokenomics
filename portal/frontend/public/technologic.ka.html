@@ -247,6 +247,38 @@ html:lang(ka) .pill{white-space:nowrap;font-size:13px;padding:0 14px}
 .say[data-s="0"] h2{font-size:clamp(26px,7.4vw,34px)}.say[data-s="1"] h2{font-size:clamp(24px,6.8vw,32px)}
 html:lang(ka) .say[data-s="0"] h2{font-size:clamp(20px,5.6vw,26px)}html:lang(ka) .say[data-s="1"] h2{font-size:clamp(19px,5.2vw,24px)}
 }
+
+.nav{--navh:66px}
+.nav__burger{display:none;appearance:none;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;width:42px;height:38px;border-radius:12px;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:0;-webkit-tap-highlight-color:transparent}
+.nav__burger i{display:block;width:18px;height:2px;background:#fff;border-radius:2px;transition:transform .25s,opacity .2s}
+.nav[data-open="true"] .nav__burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav[data-open="true"] .nav__burger i:nth-child(2){opacity:0}
+.nav[data-open="true"] .nav__burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nav__login{color:#fff;font-size:15px;font-weight:500;padding:0 6px;white-space:nowrap;opacity:.92;text-underline-offset:4px}
+.nav__login:hover{opacity:1;text-decoration:underline}
+@media(max-width:860px){
+  .nav__burger{display:inline-flex}
+  .nav__login{font-size:14px}
+  .nav[data-open="true"]{background:rgba(8,7,14,.96)}
+  .nav[data-open="true"] .nav__links{display:flex;position:absolute;left:12px;right:12px;top:100%;flex-direction:column;gap:2px;padding:10px;border-radius:18px;background:rgba(14,12,22,.94);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.14);font-size:17px;box-shadow:0 24px 60px -20px rgba(0,0,0,.85)}
+  .nav[data-open="true"] .nav__links a{display:block;padding:14px;border-radius:12px;color:#fff}
+  .nav[data-open="true"] .nav__links a:hover,.nav[data-open="true"] .nav__links a:active{background:rgba(255,255,255,.09)}
+}
+
+@media(max-width:700px){
+  .bars{left:-12%;right:-12%;filter:blur(20px) saturate(165%)}
+  .bars i:nth-child(n+8){display:none}
+  .expl__panel .xt{overflow:visible}
+  .expl__panel table,.xt table{width:100%;max-width:100%;min-width:0;table-layout:fixed}
+  .xt th{white-space:normal}
+  .mm svg{min-width:0}
+  .dg__row--nw{flex-wrap:wrap;overflow:visible;justify-content:center}
+  .expl__panel pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible}
+  .expl__panel pre code{white-space:inherit;overflow-wrap:anywhere}
+  .expl__panel th,.expl__panel td{padding:6px;overflow-wrap:anywhere;word-break:break-word;hyphens:auto}
+  .mm{max-height:none;overflow:visible;padding:8px}
+  .mm svg,.mm img.mmimg{max-width:100%!important;height:auto}
+}
 </style>
 </head>
 <body>
@@ -256,7 +288,7 @@ html:lang(ka) .say[data-s="0"] h2{font-size:clamp(20px,5.6vw,26px)}html:lang(ka)
   <nav class="nav__links" aria-label="მთავარი ნავიგაცია">
     <a href="/technologic">TECHNOlogic</a><a href="/investment">ინვესტიცია</a><a href="/company">კომპანია</a><a href="/resources">რესურსები</a><a href="/contact">კონტაქტი</a>
   </nav>
-  <div class="nav__act"><div class="lang" role="group" aria-label="ენა"><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="ka" class="on" aria-pressed="true" lang="ka">ქარ</button></div><a class="pill" href="/login">პორტალში შესვლა</a></div>
+  <div class="nav__act"><div class="lang" role="group" aria-label="ენა"><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="ka" class="on" aria-pressed="true" lang="ka">ქარ</button></div><a class="nav__login" href="/login">შესვლა</a><button type="button" class="nav__burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button></div>
 </header>
 
 <main>
@@ -888,5 +920,12 @@ paths:
   requestAnimationFrame(frame);
 })();
 </script>
+<script>(function(){var n=document.querySelector('.nav'),b=document.querySelector('.nav__burger');if(!n||!b)return;
+function set(o){n.setAttribute('data-open',o?'true':'false');b.setAttribute('aria-expanded',o?'true':'false')}
+b.addEventListener('click',function(e){e.stopPropagation();set(n.getAttribute('data-open')!=='true')});
+[].forEach.call(n.querySelectorAll('.nav__links a'),function(a){a.addEventListener('click',function(){set(false)})});
+document.addEventListener('click',function(e){if(!n.contains(e.target))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+window.addEventListener('resize',function(){if(window.innerWidth>860)set(false)});})();</script>
 </body>
 </html>

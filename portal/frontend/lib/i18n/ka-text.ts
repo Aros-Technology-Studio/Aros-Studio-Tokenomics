@@ -365,6 +365,7 @@ export const KA_TEXT: Record<string, string> = {
   'Journal': 'ჟურნალი',
   'Institution portal': 'ინსტიტუციური პორტალი',
   'Enter the portal': 'პორტალში შესვლა',
+  'Login': 'შესვლა',
   'Toggle menu': 'მენიუს გადართვა',
   'Main': 'მთავარი ნავიგაცია',
   'NodeChain — public journal': 'NodeChain — საჯარო ჟურნალი',

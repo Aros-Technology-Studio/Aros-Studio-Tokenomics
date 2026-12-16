@@ -225,7 +225,7 @@ footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
 @media (max-width:860px){
   .nav{padding:12px 18px}.nav img{height:42px}.nav__links{display:none}
   .scene{width:auto;left:20px!important;right:20px!important;top:auto;bottom:28px;text-align:left}
-  .scene h2{font-size:38px;line-height:1.08;margin-bottom:10px}.scene p{font-size:15px}
+  .scene{bottom:20px}.scene h2{font-size:clamp(24px,7.2vw,30px);line-height:1.1;margin-bottom:8px}.scene p{font-size:14px;line-height:1.45}
   .tiles,.panel{display:none}
   .scene .pill{display:none}
   .fan{height:360px}.fcard{width:220px;height:310px;margin-left:-110px}
@@ -250,6 +250,23 @@ footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
 .scene[data-scene="2"] p{color:rgba(255,255,255,.95)}
 .scene[data-scene="2"] .eye{color:rgba(255,255,255,.95)}
 .scene[data-scene="2"] .techno-h .grad{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fff}
+
+.nav{--navh:66px}
+.nav__burger{display:none;appearance:none;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;width:42px;height:38px;border-radius:12px;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:0;-webkit-tap-highlight-color:transparent}
+.nav__burger i{display:block;width:18px;height:2px;background:#fff;border-radius:2px;transition:transform .25s,opacity .2s}
+.nav[data-open="true"] .nav__burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav[data-open="true"] .nav__burger i:nth-child(2){opacity:0}
+.nav[data-open="true"] .nav__burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nav__login{color:#fff;font-size:15px;font-weight:500;padding:0 6px;white-space:nowrap;opacity:.92;text-underline-offset:4px}
+.nav__login:hover{opacity:1;text-decoration:underline}
+@media(max-width:860px){
+  .nav__burger{display:inline-flex}
+  .nav__login{font-size:14px}
+  .nav[data-open="true"]{background:rgba(8,7,14,.96)}
+  .nav[data-open="true"] .nav__links{display:flex;position:absolute;left:12px;right:12px;top:100%;flex-direction:column;gap:2px;padding:10px;border-radius:18px;background:rgba(14,12,22,.94);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.14);font-size:17px;box-shadow:0 24px 60px -20px rgba(0,0,0,.85)}
+  .nav[data-open="true"] .nav__links a{display:block;padding:14px;border-radius:12px;color:#fff}
+  .nav[data-open="true"] .nav__links a:hover,.nav[data-open="true"] .nav__links a:active{background:rgba(255,255,255,.09)}
+}
 </style>
 </head>
 <body>
@@ -259,7 +276,7 @@ footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
   <nav class="nav__links" aria-label="Main">
     <a href="/technologic">TECHNOlogic</a><a href="/investment">Investment</a><a href="/company">Company</a><a href="/resources">Resources</a><a href="/contact">Contact</a>
   </nav>
-  <div class="nav__act"><div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" class="on" aria-pressed="true">EN</button><button type="button" data-l="ka" aria-pressed="false" lang="ka">ქარ</button></div><a class="pill" href="/login">Enter the portal</a></div>
+  <div class="nav__act"><div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" class="on" aria-pressed="true">EN</button><button type="button" data-l="ka" aria-pressed="false" lang="ka">ქარ</button></div><a class="nav__login" href="/login">Login</a><button type="button" class="nav__burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button></div>
 </header>
 
 <main id="top">
@@ -507,5 +524,12 @@ footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
   [].slice.call(document.querySelectorAll('.reveal')).concat([document.getElementById('bgrid'), bfan]).forEach(function(el){ io.observe(el); });
 })();
 </script>
+<script>(function(){var n=document.querySelector('.nav'),b=document.querySelector('.nav__burger');if(!n||!b)return;
+function set(o){n.setAttribute('data-open',o?'true':'false');b.setAttribute('aria-expanded',o?'true':'false')}
+b.addEventListener('click',function(e){e.stopPropagation();set(n.getAttribute('data-open')!=='true')});
+[].forEach.call(n.querySelectorAll('.nav__links a'),function(a){a.addEventListener('click',function(){set(false)})});
+document.addEventListener('click',function(e){if(!n.contains(e.target))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+window.addEventListener('resize',function(){if(window.innerWidth>860)set(false)});})();</script>
 </body>
 </html>

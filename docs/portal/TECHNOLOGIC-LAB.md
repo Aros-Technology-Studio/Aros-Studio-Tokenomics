@@ -211,3 +211,16 @@ Canon firewall: by product-owner ruling 2026-12-16, `.github/scripts/canon-gate.
 
 - On a phone the tall text steps (five-line headings, stacked cards) sat partly under the header in their fully visible position. The visible window of each step now depends on its own height: it is fully visible only while its top stays at least 76 px below the top edge, and the last step pins at the same limit. On large screens the limits are unchanged unless a step is unusually tall.
 - On phones the Georgian "Enter the portal" button no longer wraps onto two lines (smaller type, no wrapping).
+
+### Phone fit for the long documents and the colour of the top band (2026-12-16, owner feedback)
+
+- **Documents in the three bottom dialogs fit the screen width on phones (up to 700 px).** No
+  sideways scrolling inside a dialog. Tables fill the dialog width and their cells wrap their text;
+  diagrams are scaled down to the dialog width (they keep their proportions and are no longer kept
+  at half of the drawn size with a sideways scroll), and the diagram frame no longer scrolls
+  inside itself. The trade-off is that the text inside a wide diagram becomes small on a phone.
+- **The colour band behind the TECHNOlogic title looks on phones like it does on a computer.**
+  Fourteen stripes squeezed into 390 px and a fixed blur of 34 px smeared into pale pink. Up to 700 px
+  only seven stripes are shown (each about as wide, in proportion, as on a computer), the blur is
+  20 px and the saturation is raised, so the orange, magenta, cyan and blue stay distinct.
+
