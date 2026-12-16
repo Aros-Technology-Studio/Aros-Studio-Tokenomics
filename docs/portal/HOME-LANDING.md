@@ -57,3 +57,42 @@ The full text of a source document is always published; nothing is trimmed.
 Add an article or video: edit the pack, regenerate the pages, copy them into `public/`, rebuild `portal-ui`.
 Release files: `public/resources.html`, `public/blog-pages/`, `next.config.ts`. English only.
 Rollback: remove the three rewrites in `next.config.ts` and the generated files.
+
+
+## Revision 2026-12-16 — TECHNOlogic laboratory replaces the five-step AST scene
+
+- **Kept:** the TECHNOlogic navigation link, the `/technologic` page and the hero "How it works" button stay as they are.
+- **Scene 1:** the heading is "TECHNOlogic" with the line "Laboratory of technological possibilities". The paragraph says: we take modern technological achievements and widen how they can be applied, test our ideas, analyse the results and arrive at a mathematically logical, best formula.
+- **Five laboratory steps** replace the process / PoT / mint / commission / reserve / NodeChain tiles and the card chain: 1 new technology, 2 new view on its possibilities, 3 testing, 4 analysis, 5 final (best) formula.
+- **Card face 1:** the "Proof of Transaction" label and the AST mark are replaced by "TECHNOlogic"; the chain labels read: new technology, new view, testing, analysis, final formula; the bottom line reads "Laboratory of technological possibilities".
+- Georgian twin `home.ka.html` carries the same structure; wording needs native review.
+- Out of scope: the orbit section below the story still carries the AST lifecycle words; scenes 3 to 5 keep their AST / AFC / Simulator content.
+
+### Scene 2 (TECHNOlogic) — text removed
+
+- The line under the TECHNOlogic heading is removed in both languages.
+- "Aros Studio" in the scene eyebrow and on the card is replaced by the Aros Studio logo.
+- The card's bottom text label ("AST · AFC · Simulator") is removed; the AST and AFC marks stay.
+
+### Scene 3 (AST) — supporting text
+
+- Only the paragraph beside the AST card changes; the heading, eyebrow, link and the card itself stay.
+- New text (owner-provided wording): tokenization of institutional assets, on-chain funds, a decentralized immutable record, and servicing across the whole asset lifecycle.
+- Georgian twin carries the same meaning; wording needs native review.
+
+### Scene headings — one size
+
+- The scene 1 heading override is removed: all five scene headings use the same size (English 66 px at 1440 px width; Georgian 42 px because Georgian words are long).
+
+### Scene 4 (AFC) — supporting text
+
+- Only the paragraph beside the AFC card changes; heading, eyebrow, link and the card stay.
+- New text (owner-provided Georgian wording, English translated from it): institutional process infrastructure that takes value from one form and jurisdiction and moves it into the desired form and jurisdiction.
+- The former line "It coordinates — it never holds funds." is no longer on this scene; the prohibition itself is unchanged in the canon.
+
+### Scene 5 card (Simulator) — title
+
+- The small label "Settlement Simulator" on the card becomes a large gradient title "TECHNOlogic Simulator" (TECHNO in capitals, logic in lower case), in the same gradient style as the headings beside the cards.
+- The scene heading beside the card is not changed. The card line "The same process, side by side." and the two bars stay, the line is set smaller.
+- The same card face is reused in the closing fan, so it changes there too. Georgian: "TECHNOlogic სიმულატორი" (the brand word stays in Latin).
+- The scene 5 text beside the card stays visible until the card leaves (it no longer fades early).

@@ -92,7 +92,8 @@ a{color:inherit;text-decoration:none}
 .chain i{flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.15),rgba(255,255,255,.5),rgba(255,255,255,.15))}
 .chain b{width:30px;height:30px;border-radius:50%;background:var(--c);box-shadow:0 0 0 5px rgba(0,0,0,.35),0 0 24px var(--c);display:grid;place-items:center;font-size:11px;color:#14101A;font-weight:700;flex:none}
 .chain-l{display:flex;justify-content:space-between;font-size:11.5px;opacity:.8;position:relative;z-index:1}
-.chain-l span{width:62px;text-align:center}.chain-l span:first-child{text-align:left;width:auto}.chain-l span:last-child{text-align:right;width:auto}
+.chain-l span{width:62px;text-align:center;line-height:1.2}.chain-l span:first-child{text-align:left;width:auto}.chain-l span:last-child{text-align:right;width:auto}
+.simttl{font-size:40px;line-height:1.02;font-weight:700;position:relative;z-index:1}
 .techno{font-size:46px;font-weight:800;letter-spacing:-.04em;line-height:1;position:relative;z-index:1}
 .techno em{font-style:normal;font-weight:400;text-transform:none}
 .tn{text-transform:none;letter-spacing:.02em}
@@ -112,8 +113,11 @@ a{color:inherit;text-decoration:none}
 .scene .pill{margin-top:26px}
 .scene--l{left:max(48px,calc(50% - 560px))}
 .scene--r{right:max(48px,calc(50% - 560px));text-align:right}
+.scene h2 .labsub{display:block;font-size:1em;line-height:1.04;font-weight:700;letter-spacing:inherit;margin-top:.06em}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:30px}
-.tile{height:64px;border-radius:14px;background:linear-gradient(180deg,#121215,#0A0A0C);border:1px solid rgba(255,255,255,.07);display:grid;place-items:center;font-size:13px;color:#DADAE0;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.tile{height:64px;padding:0 8px;text-align:center;line-height:1.25;border-radius:14px;background:linear-gradient(180deg,#121215,#0A0A0C);border:1px solid rgba(255,255,255,.07);display:grid;place-items:center;font-size:13px;color:#DADAE0;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.studio-logo{height:30px;width:auto;display:block}
+.scene .eye .studio-logo{height:58px}
 .techno-h em{font-style:normal;font-weight:400}
 
 /* ---------- after the story ---------- */
@@ -183,7 +187,7 @@ a.core{cursor:pointer;text-decoration:none;transition:box-shadow .3s,border-colo
 .bfan{position:relative;height:330px;max-width:900px;margin:0 auto;-webkit-mask:linear-gradient(#000 55%,transparent 98%);mask:linear-gradient(#000 55%,transparent 98%)}
 .bfan .face{position:absolute;left:50%;top:40px;width:300px;height:248px;margin-left:-150px;transform:none;text-align:left;padding:22px;
   transition:transform 1.3s var(--ease),opacity 1s var(--ease);opacity:0}
-.bfan .face .ttl{font-size:20px}.bfan .face .techno{font-size:34px}.bfan .face .sub{font-size:12px}
+.bfan .face .ttl{font-size:20px}.bfan .face .techno{font-size:34px}.bfan .face .simttl{font-size:30px}.bfan .face .sub{font-size:12px}
 .bfan .face:nth-child(1){transform:translateY(80px) rotate(0)}
 .bfan .face:nth-child(2){transform:translateY(80px);z-index:2}
 .bfan .face:nth-child(3){transform:translateY(80px) rotate(0)}
@@ -268,25 +272,24 @@ footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
     <div class="hero-cta" id="heroCta"><a class="pill" href="/login">Enter the portal</a><a class="pill pill--ghost" href="/technologic">How it works</a></div></div>
 
     <div class="scene scene--l" data-scene="1">
-      <h2 class="tight grad">One gate. Every token, the same five steps.</h2>
-      <p>No positive <strong>Proof of Transaction</strong> verdict, no value. There is no pre-mine and no free issuance — every AST token earns its place on NodeChain through the same confirmed path.</p>
-      <div class="tiles"><div class="tile">process</div><div class="tile">proof · PoT</div><div class="tile">mint</div><div class="tile">commission</div><div class="tile">reserve</div><div class="tile" style="opacity:.5">NodeChain</div></div>
+      <h2 class="tight grad">TECHNOlogic<span class="labsub">Laboratory of technological possibilities</span></h2>
+      <p>We take modern technological achievements and widen how they can be applied. We test our ideas, analyse the results, and arrive at a mathematically logical, best formula.</p>
+      <div class="tiles"><div class="tile">new technology</div><div class="tile">new view</div><div class="tile">testing</div><div class="tile">analysis</div><div class="tile">final formula</div></div>
     </div>
     <div class="scene scene--r" data-scene="2">
-      <div class="eye">Aros Studio</div>
+      <div class="eye"><img class="studio-logo" src="/brand/aros-infinity-white.png" alt="Aros Studio"></div>
       <h2 class="tight techno-h"><span class="grad">TECHNO</span><em>logic</em></h2>
-      <p>The lifecycle logic behind institutional assets — two engines under one method.</p>
     </div>
     <div class="scene scene--l" data-scene="3">
       <div class="eye"><span class="tn">TECHNOlogic</span> · AST</div>
       <h2 class="tight grad">Aros Studio Tokenomics</h2>
-      <p>Process token-economy: valuation recorded after confirmed work. NodeChain is the source of truth.</p>
+      <p>Tokenization of institutional assets, on-chain funds, a decentralized immutable record, and servicing across the whole asset lifecycle.</p>
       <a class="pill pill--ghost" href="/technologic/ast">About · Resources →</a>
     </div>
     <div class="scene scene--r" data-scene="4">
       <div class="eye"><span class="tn">TECHNOlogic</span> · AFC</div>
       <h2 class="tight grad">Aros Financial Core</h2>
-      <p>The process of executing the Aros API Contract between independent, licensed parties. It coordinates — it never holds funds.</p>
+      <p>Institutional process infrastructure: it takes value from one form and jurisdiction and moves it into the desired form and jurisdiction.</p>
       <a class="pill pill--ghost" href="/technologic/afc">About · Resources →</a>
     </div>
     <div class="scene scene--l" data-scene="5">
@@ -307,15 +310,15 @@ footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
   <div class="row" style="align-items:flex-end"><div class="ttl">Lifecycle logic for<br>institutional assets.</div><div class="lights"><i style="--c:#8fb6ff" class="on"></i><i style="--c:#a9a6ff" class="on"></i><i style="--c:#c69bff" class="on"></i><i style="--c:#a6d8ff" class="on"></i><i style="--c:#8affc8" class="on"></i></div></div>
 </template>
 <template data-face="1" data-cls="f-dark">
-  <div class="row"><span class="lbl">Proof of Transaction</span><img class="mk" src="/brand/ast-mark-white.png" alt="AST"></div>
+  <div class="row"><span class="lbl">TECHNOlogic</span></div>
   <div><div class="chain"><b style="--c:#8fb6ff">1</b><i></i><b style="--c:#a9a6ff">2</b><i></i><b style="--c:#c69bff">3</b><i></i><b style="--c:#a6d8ff">4</b><i></i><b style="--c:#8affc8">5</b></div>
-  <div class="chain-l" style="margin-top:10px"><span>process</span><span>proof · PoT</span><span>mint</span><span>commission</span><span>reserve</span></div></div>
-  <div class="row"><div class="sub" style="margin:0;max-width:220px">No positive <strong>Proof of Transaction</strong> verdict, no value.</div><div class="lights"><i style="--c:#8fb6ff" class="on"></i><i style="--c:#a9a6ff" class="on"></i><i style="--c:#c69bff" class="on"></i><i style="--c:#a6d8ff" class="on"></i><i style="--c:#8affc8" class="on"></i></div></div>
+  <div class="chain-l" style="margin-top:10px"><span>new technology</span><span>new view</span><span>testing</span><span>analysis</span><span>final formula</span></div></div>
+  <div class="row"><div class="sub" style="margin:0;max-width:220px">Laboratory of technological possibilities</div><div class="lights"><i style="--c:#8fb6ff" class="on"></i><i style="--c:#a9a6ff" class="on"></i><i style="--c:#c69bff" class="on"></i><i style="--c:#a6d8ff" class="on"></i><i style="--c:#8affc8" class="on"></i></div></div>
 </template>
 <template data-face="2" data-cls="f-grad">
-  <div class="row"><span class="lbl">Aros Studio</span><div class="lights"><i style="--c:#8fb6ff" class="on"></i><i style="--c:#a9a6ff" class="on"></i><i style="--c:#c69bff" class="on"></i><i style="--c:#a6d8ff" class="on"></i><i style="--c:#8affc8" class="on"></i></div></div>
+  <div class="row"><img class="studio-logo" src="/brand/aros-infinity-white.png" alt="Aros Studio"><div class="lights"><i style="--c:#8fb6ff" class="on"></i><i style="--c:#a9a6ff" class="on"></i><i style="--c:#c69bff" class="on"></i><i style="--c:#a6d8ff" class="on"></i><i style="--c:#8affc8" class="on"></i></div></div>
   <div class="techno">TECHNO<em>logic</em></div>
-  <div class="row"><div class="marks"><img class="mk" src="/brand/ast-mark-white.png" alt="AST"><img class="mk" src="/brand/afc-mark-white.png" alt="AFC"></div><span class="lbl">AST · AFC · Simulator</span></div>
+  <div class="row"><div class="marks"><img class="mk" src="/brand/ast-mark-white.png" alt="AST"><img class="mk" src="/brand/afc-mark-white.png" alt="AFC"></div></div>
 </template>
 <template data-face="3" data-cls="f-grad">
   <div class="row"><img class="mk" src="/brand/ast-mark-white.png" alt="AST"><span class="lbl tn">TECHNOlogic</span></div>
@@ -328,8 +331,9 @@ footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
   <div class="row"><div class="lights"><i style="--c:#8fb6ff" class="on"></i><i style="--c:#a9a6ff" class="on"></i><i style="--c:#c69bff" class="on"></i><i style="--c:#a6d8ff" class="on"></i><i style="--c:#8affc8" class="on"></i></div><span class="lbl">Aros API Contract</span></div>
 </template>
 <template data-face="5" data-cls="f-dark">
-  <div class="row"><span class="lbl">Settlement Simulator</span><img class="inf" style="height:30px" src="/brand/aros-infinity-white.png" alt=""></div>
-  <div class="ttl" style="font-size:22px">The same process,<br>side by side.</div>
+  <div class="row"><span></span><img class="inf" style="height:30px" src="/brand/aros-infinity-white.png" alt=""></div>
+  <div class="simttl tight grad">TECHNOlogic<br>Simulator</div>
+  <div class="ttl" style="font-size:16px;opacity:.85">The same process, side by side.</div>
   <div class="cols"><div><small>Today</small><div class="bar"><u></u></div></div><div><small>With AFC / AST</small><div class="bar"><u></u></div></div></div>
 </template>
 
@@ -425,8 +429,9 @@ footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
     }
     var L = S[S.length-1]; return {x:L.x, y:L.y, rx:0, s:1, ry:5*180};
   }
-  function win(p,i){ var c = S[i], fade = .05; if (p < c.from-fade || p > c.to+fade) return 0;
-    if (p < c.from) return ease((p-(c.from-fade))/fade); if (p > c.to) return 1-ease((p-c.to)/fade); return 1; }
+  function win(p,i){ var c = S[i], fade = .05, to = (i === S.length-1) ? .96 : c.to; // the last scene's text stays until the card leaves
+    if (p < c.from-fade || p > to+fade) return 0;
+    if (p < c.from) return ease((p-(c.from-fade))/fade); if (p > to) return 1-ease((p-to)/fade); return 1; }
   function sceneStyle(el,o,dir){
     el.style.opacity = o;
     el.style.transform = 'translateY(-50%) translateX(' + ((1-o)*-40*dir).toFixed(1) + 'px)';

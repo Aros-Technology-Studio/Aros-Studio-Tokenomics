@@ -482,6 +482,10 @@ below do not alter any invariant, formula, or hard prohibition above.
 - **2026-12-15** — `portal/` TECHNOlogic page: same header as the home page, footer
   removed, headline reads "TECHNOlogic". Static presentation only: no change to admission,
   PoT, attestation, idempotency, OCR, mint, invariants, formulas or prohibitions.
+- **2026-12-16** — `portal/` home page: scene 1 and card face 1 become the TECHNOlogic
+  laboratory (five laboratory steps); scene 2 shows the Aros Studio logo without supporting text; scene 3 (AST) and scene 4 (AFC)
+  supporting paragraphs are rewritten; the scene 5 card title reads "TECHNOlogic Simulator" and its text stays visible until the card leaves. Static presentation only: no change to admission, PoT, attestation,
+  idempotency, OCR, mint, invariants, formulas or prohibitions.
 
 ---
 
