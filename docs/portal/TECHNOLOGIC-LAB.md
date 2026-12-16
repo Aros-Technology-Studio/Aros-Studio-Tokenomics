@@ -195,3 +195,19 @@ home page's Georgian and needs the same native-speaker review.
 - The earlier "60%" rule and the "tall diagram" frame logic described above are superseded by this one.
 
 Canon firewall: by product-owner ruling 2026-12-16, `.github/scripts/canon-gate.sh` exempts this spec and the two TECHNOlogic pages (EN and KA) from the name firewall only (owner-provided texts name LacMusa and the anchors). The vocabulary gate still scans them.
+
+### Sequence diagrams drawn as images (same day)
+
+- Bug seen on the live site in Safari: the four sequence diagrams of each language (corridor, export hub, transaction cycle and the card-2 diagram) showed their labels at full size inside half-size boxes, so labels overlapped and were cut off. Cause: Safari does not scale the text of an inline vector drawing together with its shapes when the drawing is shrunk by its width and height.
+- Fix: these four diagrams are embedded as images (the same drawing, encoded in the page) at 50% of their drawn size. An image is scaled as a whole by every browser, so text and shapes always stay in proportion. Flow charts and state charts keep their inline drawing because their labels are page text, which Safari scales correctly and which Safari does not draw inside images. Content, colours and sizes are unchanged.
+
+### Phone layout (same day)
+
+- Checked on a 390 px phone. The three colour cards were tall enough to push the second heading under the header, so on screens up to 700 px they become compact rows (number badge left, text right, 13 px; Georgian 11.5 px).
+- On phones the diagrams keep their half size and scroll sideways inside their frame instead of shrinking to the screen width, where their labels were about 4 px.
+- The three bottom cards stay three squares in one row; dialogs fit the screen width (no sideways overflow).
+
+### Text steps keep clear of the header (same day)
+
+- On a phone the tall text steps (five-line headings, stacked cards) sat partly under the header in their fully visible position. The visible window of each step now depends on its own height: it is fully visible only while its top stays at least 76 px below the top edge, and the last step pins at the same limit. On large screens the limits are unchanged unless a step is unusually tall.
+- On phones the Georgian "Enter the portal" button no longer wraps onto two lines (smaller type, no wrapping).
