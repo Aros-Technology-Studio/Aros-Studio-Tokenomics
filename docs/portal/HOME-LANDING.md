@@ -127,3 +127,29 @@ name "My Movie 2". It reads "Aros Financial Core" (English and Georgian), and th
 `content-packs/blog/videos.json`. The video file itself is not re-encoded; its internal title tag
 still holds the old name and is not shown on the site.
 
+### Second video on the Resources page (2026-12-16, owner request)
+
+The Resources page lists a second, short film next to the first one in the Videos block: the Georgian
+version "AFC - KA" (1 min 1 s, 1080p). The file is stored as `public/blog-media/afc-short-ka.mp4`
+(the same H.264 and AAC streams as the owner's upload, repackaged as MP4 for browsers, subtitles track
+dropped, internal title "Aros Financial Core") with a poster frame `afc-short-ka.jpg`. The two videos
+stand side by side in two equal columns and one below the other up to 900 px wide. Caption of the new one:
+"Aros Financial Core · short film" (Georgian "Aros Financial Core · მოკლე ვიდეო"), "1:01 · 1080p". It is also listed in
+`content-packs/blog/videos.json`.
+
+
+### Animated icons above the research articles (Resources page, 2026-12-16, owner request)
+
+- Each of the four article cards on `resources.html` gets a small animated line icon above the date tag. The icon is inline SVG (no image file, no script), drawn with the home palette (`--g1`…`--g4` gradient strokes on the dark card), about 64 px tall, left-aligned.
+- Icons tell the article's idea in one loop:
+  1. "Where there is no road today": two islands with a dashed gap and a small dot that crosses the water, waves moving underneath.
+  2. "National payment rails": parallel rails with pulses travelling along each one; the rails never meet.
+  3. "Volume at the boundary between systems": bars that rise and fall in turn above a thin baseline.
+  4. "Budget flows": one source splitting into three branches with dots flowing out.
+- Motion is CSS only (transform / opacity / stroke-dashoffset), 3–6 s loops, paused under `prefers-reduced-motion` (the existing global rule removes animation; the icon then stays as a still picture).
+- Icons are decorative: `aria-hidden="true"`, no text, same markup for English and Georgian.
+- No new canon vocabulary and no claims; the card texts do not change.
+
+- Follow-up (same day, owner request): the icons are larger (up to 250 px wide), and the small date/topic tag line above each article title on the cards is removed; a card shows only the icon, the title and the short text. The date and tags stay inside the opened article.
+- Follow-up (same day, owner request): the icon fills the full card width and about half the card height (viewBox 120×90, width 100%).
+- Follow-up (same day): the icon bleeds to the card edges (width = card width, viewBox 120×84) so the animation takes about half of the card height.
