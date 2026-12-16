@@ -484,7 +484,7 @@ below do not alter any invariant, formula, or hard prohibition above.
   PoT, attestation, idempotency, OCR, mint, invariants, formulas or prohibitions.
 - **2026-12-16** — `portal/` home page: scene 1 and card face 1 become the TECHNOlogic
   laboratory (five laboratory steps); scene 2 shows the Aros Studio logo without supporting text; scene 3 (AST) and scene 4 (AFC)
-  supporting paragraphs are rewritten; the scene 5 card title reads "TECHNOlogic Simulator" and its text stays visible until the card leaves. Static presentation only: no change to admission, PoT, attestation,
+  supporting paragraphs are rewritten; the scene 5 card title reads "TECHNOlogic Simulator" and its text stays visible until the card leaves. On the `/technologic` page the three text steps are rewritten and two overlays (Explanation, Learn more; owner-provided text) are added. Three static cards under the scroll story open dialogs; the first carries the owner-provided cross-border payments text (figures not yet source-verified). Static presentation only: no change to admission, PoT, attestation,
   idempotency, OCR, mint, invariants, formulas or prohibitions.
 
 ---
