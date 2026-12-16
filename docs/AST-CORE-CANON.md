@@ -486,6 +486,13 @@ below do not alter any invariant, formula, or hard prohibition above.
   laboratory (five laboratory steps); scene 2 shows the Aros Studio logo without supporting text; scene 3 (AST) and scene 4 (AFC)
   supporting paragraphs are rewritten; the scene 5 card title reads "TECHNOlogic Simulator" and its text stays visible until the card leaves. On the `/technologic` page the three text steps are rewritten and two overlays (Explanation, Learn more; owner-provided text) are added. Three static cards under the scroll story open dialogs; the first carries the owner-provided cross-border payments text (figures not yet source-verified). Static presentation only: no change to admission, PoT, attestation,
   idempotency, OCR, mint, invariants, formulas or prohibitions.
+- **2026-12-16 (product-owner ruling)** — the name firewall of `.github/scripts/canon-gate.sh` does
+  not apply to `docs/portal/TECHNOLOGIC-LAB.md`, `portal/frontend/public/technologic.html` and
+  `portal/frontend/public/technologic.ka.html`, which carry the owner-provided texts that name LacMusa
+  and the anchors to explain the AFC process (same kind of exemption as the Settlement Simulator
+  ruling of 2026-12-01). The vocabulary gate still scans these paths, and same-named files elsewhere
+  stay checked. No change to PoT, attestation, idempotency, OCR, mint, invariants, formulas or
+  prohibitions.
 
 ---
 
