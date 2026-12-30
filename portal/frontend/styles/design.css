@@ -367,6 +367,7 @@ code,
     gap: 26px;
     font-size: 14.5px;
     font-weight: 400;
+    white-space: nowrap;
   }
   .site-nav__links a,
   .site-nav__links a[data-active='true'] {

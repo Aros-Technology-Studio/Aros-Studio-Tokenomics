@@ -526,7 +526,6 @@ select,input{border-radius:12px;background:#101010;border-color:#2D2D2D}
     </div>
   </section>
 
-  <p class="note" id="note"></p>
 </div>
 
 <script>
@@ -4705,7 +4704,6 @@ function renderTopics(){
 function showTopics(){
   stopRun(); state.scn = null;
   try { history.replaceState(null, '', location.pathname + location.search); } catch {}
-  $('#note').innerHTML = GENERIC_NOTE;
   renderTopics(); go('topics');
 }
 
@@ -4757,7 +4755,6 @@ function openIntro(s, fromClick){
   $('#introLede').textContent = s.lede;
   $('#introToday').textContent = s.today.title;
   $('#introNextTag').textContent = s.next.tag; $('#introNext').textContent = s.next.title;
-  $('#note').innerHTML = s.note;
   renderSetup(); go('intro');
 }
 
@@ -4892,7 +4889,6 @@ document.addEventListener('keydown', e => {
 });
 
 renderTopics();
-$('#note').innerHTML = GENERIC_NOTE;
 renderCrumb();
 const fromHash = SCENARIOS.find(s => !s.hidden && s.key === location.hash.slice(1));
 if (fromHash) openIntro(fromHash, false);

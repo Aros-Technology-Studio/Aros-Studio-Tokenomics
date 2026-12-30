@@ -14,7 +14,7 @@ import { loadSession } from '../../lib/auth';
  */
 
 const NAV_ITEMS: { label: string; href: string }[] = [
-  { label: 'TECHNOlogic', href: '/technologic' },
+  { label: 'Aros Financial Core', href: '/technologic' },
   { label: 'Investment', href: '/investment' },
   { label: 'Company', href: '/company' },
   { label: 'Resources', href: '/resources' },
