@@ -22,7 +22,7 @@ export function AppFooter() {
         <span>&copy; {year} Aros Studio Tokenomics</span>
       </span>
       <span style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
-        <a href="/technologic">TECHNOlogic</a>
+        <a href="/technologic">Aros Financial Core</a>
         <Link href="/investment">{tx('Investment')}</Link>
         <Link href="/company">{tx('Company')}</Link>
         <Link href="/resources">{tx('Resources')}</Link>
