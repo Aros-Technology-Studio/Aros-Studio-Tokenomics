@@ -504,9 +504,9 @@ below do not alter any invariant, formula, or hard prohibition above.
 - **2026-12-30** — `portal/` labels and links: the main navigation and footer entry for `/technologic`
   reads "Aros Financial Core" (EN and KA static pages and the Next.js shell); the home laboratory scene
   heading reads "Aros Financial Core"; the home TECHNOlogic mark links to https://www.arostechnologic.com;
-  the home Settlement Simulator scene drops its eyebrow; the Settlement Simulator no longer shows the
-  bottom note paragraph. No change to PoT, attestation, idempotency, OCR, mint, invariants, formulas or
-  prohibitions.
+  the home Settlement Simulator scene drops its eyebrow and its card reads "Settlement Simulator"; the
+  Settlement Simulator no longer shows the bottom note paragraph. No change to PoT, attestation,
+  idempotency, OCR, mint, invariants, formulas or prohibitions.
 
 ---
 
