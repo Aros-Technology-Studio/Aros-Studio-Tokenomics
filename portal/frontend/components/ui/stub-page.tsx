@@ -30,18 +30,18 @@ export function StubPage({
     <section className="page">
       <div className="pad">
         <p className="page__eyebrow"><T>{eyebrow}</T></p>
-        <h1 className="page__title">{title}</h1>
+        <h1 className="page__title"><T>{title}</T></h1>
         <p className="page__lead"><T>{lead}</T></p>
 
         <div className="stub glass">
           <span className="stub__tag"><T>In progress</T></span>
-          <h3>Section skeleton</h3>
+          <h3><T>Section skeleton</T></h3>
           <p><T>{note}</T></p>
           {links && links.length > 0 ? (
             <div className="stub__links">
               {links.map((l) => (
                 <Link key={l.href} href={l.href}>
-                  {l.label}
+                  <T>{l.label}</T>
                 </Link>
               ))}
             </div>

@@ -11,7 +11,7 @@ const OPTIONS: { locale: Locale; label: string }[] = [
 
 /** EN / Georgian toggle. The cookie lets server pages pick the content pack. */
 export function LangSwitch() {
-  const { locale, setLocale } = useI18n();
+  const { locale, setLocale, tx } = useI18n();
   const router = useRouter();
 
   const pick = (next: Locale) => {
@@ -22,7 +22,7 @@ export function LangSwitch() {
   };
 
   return (
-    <div className="lang-switch" role="group" aria-label="Language">
+    <div className="lang-switch" role="group" aria-label={tx('Language')}>
       {OPTIONS.map((o) => (
         <button
           key={o.locale}

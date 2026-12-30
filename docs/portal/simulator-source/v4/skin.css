@@ -1,0 +1,69 @@
+/* ===== Settlement Simulator · visual layer over the 15 November simulator (owner request, 2026-12-03) =====
+   Presentation only. No text, scenario, order or logic of base-2026-11-15.html is changed. */
+:root{
+  --bg:#F4F4F1; --ink:#15161B; --muted:#6A707B; --line:rgba(21,22,27,.10); --soft:rgba(255,255,255,.62);
+  --afc:#0F9F78; --hold:#D2482A; --ok:#178A4C; --gold:#B8860B;
+  --glass:rgba(255,255,255,.66); --glass-line:rgba(255,255,255,.75);
+  --dark:#07070A; --dark-2:#121319; --on-dark:#F2F3F7; --on-dark-2:rgba(242,243,247,.64);
+  --font:"Inter","Open Sauce Sans","Helvetica Neue",Arial,sans-serif;
+}
+html,body{background:radial-gradient(1200px 700px at 80% -10%,rgba(143,176,255,.18),transparent 60%),radial-gradient(900px 600px at -10% 110%,rgba(15,159,120,.10),transparent 60%),var(--bg)}
+html.embed,html.embed body{background:transparent}
+
+/* window */
+.frame{background:var(--glass);border:1px solid var(--glass-line);border-radius:24px;
+  -webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);
+  box-shadow:0 0 0 1px rgba(21,22,27,.06),0 40px 90px -40px rgba(20,24,40,.35)}
+html.embed .frame{box-shadow:0 0 0 1px rgba(21,22,27,.08),0 30px 70px -40px rgba(20,24,40,.35)}
+.frame__bar{background:rgba(255,255,255,.55);border-bottom:1px solid var(--line)}
+.frame:fullscreen{border-radius:0;max-width:none;width:100vw;height:100vh}
+.frame:fullscreen .frame__body{height:calc(100vh - 54px)}
+.fsbtn{flex:none;margin-left:6px;display:grid;place-items:center;width:32px;height:30px;border-radius:9px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.fsbtn:hover{background:rgba(21,22,27,.06);color:var(--ink)}
+.scr__foot{background:linear-gradient(rgba(244,244,241,0),rgba(250,250,248,.92) 30%)}
+.playbar{background:rgba(250,250,248,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+
+/* controls */
+.btn{border-color:rgba(21,22,27,.22);background:rgba(255,255,255,.7);border-radius:999px;transition:transform .15s ease,background .15s ease}
+.btn:active{transform:scale(.97)}
+.btn.primary,.btn.continue{background:var(--ink);border-color:var(--ink);color:#fff}
+select,input{background:rgba(255,255,255,.85);border-color:rgba(21,22,27,.14);border-radius:10px}
+.chip{background:rgba(255,255,255,.7);border-color:rgba(21,22,27,.12)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+/* topic cards: dark smoked glass */
+.card{background:linear-gradient(155deg,rgba(44,46,62,.92) 0%,rgba(14,14,20,.94) 55%,rgba(6,6,10,.96) 100%);
+  border:1px solid rgba(255,255,255,.08);color:var(--on-dark);border-radius:18px;position:relative;overflow:hidden;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 14px 30px -18px rgba(10,12,24,.6)}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(125deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.04) 28%,rgba(255,255,255,0) 46%),radial-gradient(120% 60% at 80% 110%,rgba(143,176,255,.16),transparent 60%)}
+.card>*{position:relative}
+.card:hover,.card:focus-visible{border-color:rgba(143,176,255,.5);transform:translateY(-4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 26px 44px -22px rgba(30,40,90,.6)}
+.card__no,.card__sb{color:var(--on-dark-2)}
+.card__top svg,.card__top img{filter:invert(1) brightness(1.4);opacity:.8}
+.grouplabel{border-bottom-color:rgba(21,22,27,.25)}
+
+/* intro + own data */
+.setupcard{background:var(--glass);border:1px solid var(--glass-line);border-radius:18px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 18px 40px -30px rgba(20,24,40,.4)}
+
+/* route choice: dark glass cards, the art drawn light */
+.route{background:linear-gradient(155deg,rgba(40,42,56,.94),rgba(8,8,12,.97));border:1px solid rgba(255,255,255,.08);color:var(--on-dark);border-radius:20px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 18px 40px -24px rgba(10,12,24,.6)}
+.route:hover,.route:focus-visible{border-color:rgba(143,176,255,.5)}
+.route__d{color:var(--on-dark-2)}
+.route__art{filter:invert(1) hue-rotate(180deg) brightness(1.15)}
+.route .tag.today{color:#FF8A6B} .route .tag.next{color:#4FE0B2}
+
+/* play: the animation on a black card; text and figures stay on the light page */
+.stage-scroll{background:radial-gradient(120% 90% at 50% 35%,#14151C 0%,var(--dark) 72%);border-radius:20px;overflow:hidden;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 0 0 1px rgba(21,22,27,.08),0 26px 60px -30px rgba(10,12,24,.55)}
+.stage{filter:invert(1) hue-rotate(180deg) saturate(1.25) brightness(1.08)}
+.panel-head h2{font-weight:600}
+.rail .bar{background:rgba(21,22,27,.1)}
+
+/* result window */
+.ov{background:rgba(244,244,241,.35)}
+.ov__card{background:rgba(255,255,255,.78);border:1px solid var(--glass-line);border-radius:22px}
+.legendpop{background:rgba(255,255,255,.92);border-radius:16px}
+
+@media (max-width:760px){ .stage-scroll{border-radius:14px} }

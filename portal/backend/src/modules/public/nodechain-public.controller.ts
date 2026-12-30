@@ -5,13 +5,16 @@ import {
   Inject,
   Param,
   Query,
+  UseGuards,
 } from '@nestjs/common';
+import { PublicRateLimitGuard } from './public-rate-limit.guard';
 import { NodechainPublicService } from './nodechain-public.service';
 
 /**
  * Public NodeChain explorer API — unauthenticated, read-only.
  * Proxies Core `/v1/core/nodechain/*`. No append / mint / genesis.
  */
+@UseGuards(PublicRateLimitGuard)
 @Controller('v1/public/nodechain')
 export class NodechainPublicController {
   constructor(

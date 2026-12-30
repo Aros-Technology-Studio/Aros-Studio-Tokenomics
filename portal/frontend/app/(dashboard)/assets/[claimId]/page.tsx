@@ -35,7 +35,7 @@ export default function AssetClaimPage() {
   return (
     <div className="card">
       <p className="muted" style={{ marginTop: 0 }}>
-        <Link href="/assets">← Assets</Link>
+        <Link href="/assets"><T>← Assets</T></Link>
       </p>
       <h1>
         <T>Claim</T> <code style={{ fontSize: '0.85em' }}>{claimId}</code>
