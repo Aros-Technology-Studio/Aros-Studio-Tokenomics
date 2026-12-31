@@ -1099,3 +1099,19 @@ html:lang(ka) .sim-head__title {
     animation: none;
   }
 }
+
+/* ---- Products dropdown in the main navigation (version B) ---- */
+.nav-dd { position: relative; display: inline-flex; }
+.nav-dd__btn { appearance: none; background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; white-space: nowrap; }
+.nav-dd__btn::after { content: '\25BE'; margin-left: 6px; font-size: 0.8em; opacity: 0.7; }
+.nav-dd__menu { display: none; position: absolute; top: 100%; left: -16px; padding-top: 12px; z-index: 60; }
+.nav-dd:hover .nav-dd__menu, .nav-dd:focus-within .nav-dd__menu, .nav-dd[data-open='true'] .nav-dd__menu { display: block; }
+.nav-dd__panel { display: flex; flex-direction: column; min-width: 270px; padding: 8px; border-radius: 16px; background: rgba(14, 12, 22, 0.94); backdrop-filter: blur(22px); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.85); }
+.nav-dd__panel a { display: block; padding: 11px 12px; border-radius: 10px; color: #e6e6ec; }
+.nav-dd__panel a:hover { background: rgba(255, 255, 255, 0.09); color: #fff; }
+@media (max-width: 900px) {
+  .nav-dd { display: block; }
+  .nav-dd__btn { display: block; width: 100%; text-align: left; }
+  .nav-dd__menu { display: block; position: static; padding: 4px 0 0 12px; }
+  .nav-dd__panel { min-width: 0; padding: 0; background: none; border: 0; box-shadow: none; backdrop-filter: none; }
+}

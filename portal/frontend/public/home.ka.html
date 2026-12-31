@@ -29,7 +29,7 @@ a{color:inherit;text-decoration:none}
   background:linear-gradient(#000 0%,rgba(0,0,0,.6) 60%,transparent)}
 .nav img{height:clamp(46px,3.6vw,64px);display:block}
 .nav__links{display:flex;gap:26px;font-size:14.5px;color:#D6D6DC;white-space:nowrap}
-.nav__links a{transition:color .2s}.nav__links a:hover{color:#fff}
+.nav__dd{position:relative;display:inline-flex}.nav__ddb{appearance:none;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;white-space:nowrap}.nav__ddb::after{content:"\25BE";margin-left:6px;font-size:.8em;opacity:.7}.nav__ddb:hover{color:#fff}.nav__ddm{display:none;position:absolute;top:100%;left:-16px;padding-top:12px;z-index:60}.nav__dd:hover .nav__ddm,.nav__dd:focus-within .nav__ddm,.nav__dd.on .nav__ddm{display:block}.nav__ddp{display:flex;flex-direction:column;min-width:270px;padding:8px;border-radius:16px;background:rgba(14,12,22,.94);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 60px -20px rgba(0,0,0,.85)}.nav__ddp a{display:block;padding:11px 12px;border-radius:10px;color:#E6E6EC}.nav__ddp a:hover{background:rgba(255,255,255,.09);color:#fff}.nav__links a{transition:color .2s}.nav__links a:hover{color:#fff}
 .pill{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 18px;border-radius:999px;background:#fff;color:#000;font-size:15px;font-weight:500;
   transition:transform .3s var(--ease),box-shadow .3s}
 .pill:hover{transform:translateY(-1px);box-shadow:0 8px 30px -8px rgba(199,155,242,.7)}
@@ -276,7 +276,7 @@ footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
   .nav__login{font-size:14px}
   .nav[data-open="true"]{background:rgba(8,7,14,.96)}
   .nav[data-open="true"] .nav__links{display:flex;position:absolute;left:12px;right:12px;top:100%;flex-direction:column;gap:2px;padding:10px;border-radius:18px;background:rgba(14,12,22,.94);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.14);font-size:17px;box-shadow:0 24px 60px -20px rgba(0,0,0,.85)}
-  .nav[data-open="true"] .nav__links a{display:block;padding:14px;border-radius:12px;color:#fff}
+  .nav[data-open="true"] .nav__links a{display:block;padding:14px;border-radius:12px;color:#fff}.nav[data-open="true"] .nav__dd{display:block}.nav[data-open="true"] .nav__ddb{display:block;width:100%;text-align:left;padding:14px;color:#fff}.nav[data-open="true"] .nav__ddm{display:block;position:static;padding:0 0 0 12px}.nav[data-open="true"] .nav__ddp{min-width:0;padding:0;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
   .nav[data-open="true"] .nav__links a:hover,.nav[data-open="true"] .nav__links a:active{background:rgba(255,255,255,.09)}
 }
 </style>
@@ -286,7 +286,7 @@ footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
 <header class="nav">
   <a href="/" aria-label="Aros Studio Tokenomics — მთავარი"><img src="/brand/aros-infinity-white.png" alt="Aros Studio"></a>
   <nav class="nav__links" aria-label="მთავარი ნავიგაცია">
-    <a href="/technologic">Aros Financial Core</a><a href="/resources">რესურსები</a><a href="#contacts">კონტაქტი</a>
+    <div class="nav__dd"><button type="button" class="nav__ddb" aria-haspopup="true" onclick="this.parentNode.classList.toggle('on')">პროდუქტები</button><div class="nav__ddm"><div class="nav__ddp"><a href="/technologic">AFC · Aros Financial Core</a><a href="/resources/ast-docs">AST · Aros Studio Tokenomics</a><a href="https://www.arostechnologic.com" target="_blank" rel="noopener">TECHNOlogic App</a></div></div></div><a href="/resources">რესურსები</a><a href="#contacts">კონტაქტი</a>
   </nav>
   <div class="nav__act"><div class="lang" role="group" aria-label="ენა"><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="ka" class="on" aria-pressed="true" lang="ka">ქარ</button></div><a class="nav__login" href="/login">შესვლა</a><button type="button" class="nav__burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button></div>
 </header>

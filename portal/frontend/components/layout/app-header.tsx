@@ -36,6 +36,7 @@ export function AppHeader() {
   const { tx } = useI18n();
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
+  const [ddOpen, setDdOpen] = useState(false);
   const inCabinet = CABINET_PREFIXES.some(
     (p) => pathname === p || pathname.startsWith(p + '/'),
   );
@@ -50,6 +51,7 @@ export function AppHeader() {
   // close the mobile menu on route change
   useEffect(() => {
     setOpen(false);
+    setDdOpen(false);
   }, [pathname]);
 
   return (
@@ -65,7 +67,31 @@ export function AppHeader() {
       <nav className="site-nav__links" aria-label={tx('Main')}>
         {NAV_ITEMS.map((item) => {
           const active = pathname === item.href || pathname.startsWith(item.href + '/');
-          if (item.href === '/technologic' || item.href.startsWith('#')) {
+          if (item.href === '/technologic') {
+            return (
+              <div key="products" className="nav-dd" data-open={ddOpen ? 'true' : 'false'}>
+                <button
+                  type="button"
+                  className="nav-dd__btn"
+                  aria-haspopup="true"
+                  aria-expanded={ddOpen}
+                  onClick={() => setDdOpen((v) => !v)}
+                >
+                  {tx('Products')}
+                </button>
+                <div className="nav-dd__menu">
+                  <div className="nav-dd__panel">
+                    <a href="/technologic">AFC · Aros Financial Core</a>
+                    <Link href="/resources/ast-docs">AST · Aros Studio Tokenomics</Link>
+                    <a href="https://www.arostechnologic.com" target="_blank" rel="noopener noreferrer">
+                      TECHNOlogic App
+                    </a>
+                  </div>
+                </div>
+              </div>
+            );
+          }
+          if (item.href.startsWith('#')) {
             return (
               <a key={item.href} href={item.href} data-active="false">
                 {tx(item.label)}

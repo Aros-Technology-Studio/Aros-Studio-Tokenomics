@@ -361,6 +361,7 @@ export const KA_TEXT: Record<string, string> = {
   'Investment': 'ინვესტიცია',
   'Company': 'კომპანია',
   'Resources': 'რესურსები',
+  'Products': 'პროდუქტები',
   'Contact': 'კონტაქტი',
   'Journal': 'ჟურნალი',
   'Institution portal': 'ინსტიტუციური პორტალი',
