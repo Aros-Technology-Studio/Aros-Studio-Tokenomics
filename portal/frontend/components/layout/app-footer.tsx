@@ -8,7 +8,6 @@ import { useI18n } from '../../lib/i18n/context';
  */
 export function AppFooter() {
   const { tx } = useI18n();
-  const year = new Date().getFullYear();
   return (
     <footer className="footer">
       <span className="footer-brand" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -19,7 +18,7 @@ export function AppFooter() {
           width={102}
           height={54}
         />
-        <span>&copy; {year} Aros Studio Tokenomics</span>
+        <span>&copy; 2026 Aro&apos;s Design Studio L.L.C. · Wilmington, Delaware 19808, US · Since 2023</span>
       </span>
       <address id="contacts" style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', fontStyle: 'normal' }}>
         <a href="mailto:info@arosfinancialcore.com">info@arosfinancialcore.com</a>

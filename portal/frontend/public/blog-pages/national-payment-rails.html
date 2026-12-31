@@ -79,6 +79,7 @@ footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
 .foot img{height:44px}
 .foot nav{display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-size:14px;color:#C9C9D0}
 .foot nav a:hover{color:#fff}
+.foot img{height:clamp(64px,7vw,96px)}.foot nav{order:2;align-self:center;align-items:center;gap:6px;font-size:8px;letter-spacing:.06em;max-width:160px}.foot-contact{order:3}.foot>a,.foot>img{order:1}
 .foot-contact{display:flex;flex-direction:column;gap:10px;font-size:14px;font-style:normal;color:#C9C9D0}.foot-contact a:hover{color:#fff}
 .copy{font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding:18px 0;margin:0 44px}
 .marquee{white-space:nowrap;font-size:clamp(80px,13vw,200px);font-weight:700;letter-spacing:-.04em;color:#161618;line-height:1.05;padding-bottom:10px}
@@ -309,8 +310,8 @@ body.pm-open{overflow:hidden}
     <address class="foot-contact" id="contacts"><a href="mailto:info@arosfinancialcore.com">info@arosfinancialcore.com</a><a href="mailto:info@arostechnologic.com">info@arostechnologic.com</a><a href="https://www.arostechnologic.com" target="_blank" rel="noopener">www.arostechnologic.com</a><a href="https://portal.arosfinancialcore.com">portal.arosfinancialcore.com</a></address>
     <nav aria-label="Footer"><a href="/technologic">TECHNOlogic</a><a href="/investment"><span class="lang lang-en inl">Investment</span><span class="lang lang-ka inl" lang="ka">ინვესტიცია</span></a><a href="/company"><span class="lang lang-en inl">Company</span><span class="lang lang-ka inl" lang="ka">კომპანია</span></a><a href="/resources"><span class="lang lang-en inl">Resources</span><span class="lang lang-ka inl" lang="ka">რესურსები</span></a><a href="#contacts"><span class="lang lang-en inl">Contact</span><span class="lang lang-ka inl" lang="ka">კონტაქტი</span></a></nav>
   </div>
-  <div class="copy">© <span id="yr"></span> Aros Studio Tokenomics</div>
   <div class="marquee" aria-hidden="true"><div>Aros Studio — Aros Studio — Aros Studio — Aros Studio — Aros Studio — Aros Studio — Aros Studio — Aros Studio — </div></div>
+  <div class="copy">© 2026 Aro's Design Studio L.L.C. · Wilmington, Delaware 19808, US · Since 2023<span id="yr" hidden></span></div>
 </footer>
 
 <script>document.getElementById('yr').textContent=new Date().getFullYear();

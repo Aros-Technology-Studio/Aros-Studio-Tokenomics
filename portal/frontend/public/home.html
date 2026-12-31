@@ -220,6 +220,7 @@ footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
 .foot img{height:44px}
 .foot nav{display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-size:14px;color:#C9C9D0}
 .foot nav a:hover{color:#fff}
+.foot img{height:clamp(64px,7vw,96px)}.foot nav{order:2;align-self:center;align-items:center;gap:6px;font-size:8px;letter-spacing:.06em;max-width:160px}.foot-contact{order:3}.foot>a,.foot>img{order:1}
 .foot-contact{display:flex;flex-direction:column;gap:10px;font-size:14px;font-style:normal;color:#C9C9D0}.foot-contact a:hover{color:#fff}
 .copy{padding:0 44px 18px;font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-top:18px;margin:0 44px;padding-left:0}
 .marquee{white-space:nowrap;font-size:clamp(80px,13vw,200px);font-weight:700;letter-spacing:-.04em;color:#161618;line-height:1.05;padding-bottom:10px}
@@ -302,13 +303,13 @@ footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
       <h2 class="tight techno-h"><a class="techno-link" href="https://www.arostechnologic.com" aria-label="TECHNOlogic APP — arostechnologic.com"><img class="app-logo" src="/brand/technologic-app-white.png" alt="TECHNOlogic APP" width="900" height="220"></a></h2>
     </div>
     <div class="scene scene--l" data-scene="3">
-      <div class="eye"><span class="tn">TECHNOlogic</span> · AST</div>
+      <div class="eye">AST</div>
       <h2 class="tight grad">Aros Studio Tokenomics</h2>
       <p>Tokenization of institutional assets, on-chain funds, a decentralized immutable record, and servicing across the whole asset lifecycle.</p>
       <a class="pill pill--ghost" href="/technologic/ast">About · Resources →</a>
     </div>
     <div class="scene scene--r" data-scene="4">
-      <div class="eye"><span class="tn">TECHNOlogic</span> · AFC</div>
+      <div class="eye">AFC</div>
       <h2 class="tight grad">Aros Financial Core</h2>
       <p>Institutional process infrastructure: it takes value from one form and jurisdiction and moves it into the desired form and jurisdiction.</p>
       <a class="pill pill--ghost" href="/technologic/afc">About · Resources →</a>
@@ -330,7 +331,7 @@ footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
   <div class="row" style="align-items:flex-end"><div class="ttl">Lifecycle logic for<br>institutional assets.</div><div class="lights"><i style="--c:#8fb6ff" class="on"></i><i style="--c:#a9a6ff" class="on"></i><i style="--c:#c69bff" class="on"></i><i style="--c:#a6d8ff" class="on"></i><i style="--c:#8affc8" class="on"></i></div></div>
 </template>
 <template data-face="1" data-cls="f-dark">
-  <div class="row"><span class="lbl">TECHNOlogic</span></div>
+  <div class="row"></div>
   <div><div class="chain"><b style="--c:#8fb6ff">1</b><i></i><b style="--c:#a9a6ff">2</b><i></i><b style="--c:#c69bff">3</b><i></i><b style="--c:#a6d8ff">4</b><i></i><b style="--c:#8affc8">5</b></div>
   <div class="chain-l" style="margin-top:10px"><span>new technology</span><span>new view</span><span>testing</span><span>analysis</span><span>final formula</span></div></div>
   <div class="row"><div class="sub" style="margin:0;max-width:220px">Laboratory of technological possibilities</div><div class="lights"><i style="--c:#8fb6ff" class="on"></i><i style="--c:#a9a6ff" class="on"></i><i style="--c:#c69bff" class="on"></i><i style="--c:#a6d8ff" class="on"></i><i style="--c:#8affc8" class="on"></i></div></div>
@@ -341,12 +342,12 @@ footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
   <div class="row"><div class="marks"><img class="mk" src="/brand/ast-mark-white.png" alt="AST"><img class="mk" src="/brand/afc-mark-white.png" alt="AFC"></div></div>
 </template>
 <template data-face="3" data-cls="f-grad">
-  <div class="row"><img class="mk" src="/brand/ast-mark-white.png" alt="AST"><span class="lbl tn">TECHNOlogic</span></div>
+  <div class="row"><img class="mk" src="/brand/ast-mark-white.png" alt="AST"></div>
   <div><div class="ttl">Aros Studio Tokenomics</div><div class="sub">Valuation recorded after confirmed work.</div></div>
   <div class="row"><div class="lights"><i style="--c:#8fb6ff" class="on"></i><i style="--c:#a9a6ff" class="on"></i><i style="--c:#c69bff" class="on"></i><i style="--c:#a6d8ff"></i><i style="--c:#8affc8"></i></div><img class="mk" src="/brand/nodechain-wordmark-white.png" alt="NodeChain" style="height:15px;filter:invert(1) brightness(.12)"></div>
 </template>
 <template data-face="4" data-cls="f-blue">
-  <div class="row"><img class="mk" src="/brand/afc-mark-white.png" alt="AFC"><span class="lbl tn">TECHNOlogic</span></div>
+  <div class="row"><img class="mk" src="/brand/afc-mark-white.png" alt="AFC"></div>
   <div><div class="ttl">Aros Financial Core</div><div class="sub">It coordinates — it never holds funds.</div></div>
   <div class="row"><div class="lights"><i style="--c:#8fb6ff" class="on"></i><i style="--c:#a9a6ff" class="on"></i><i style="--c:#c69bff" class="on"></i><i style="--c:#a6d8ff" class="on"></i><i style="--c:#8affc8" class="on"></i></div><span class="lbl">Aros API Contract</span></div>
 </template>
@@ -402,8 +403,8 @@ footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
     <address class="foot-contact" id="contacts"><a href="mailto:info@arosfinancialcore.com">info@arosfinancialcore.com</a><a href="mailto:info@arostechnologic.com">info@arostechnologic.com</a><a href="https://www.arostechnologic.com" target="_blank" rel="noopener">www.arostechnologic.com</a><a href="https://portal.arosfinancialcore.com">portal.arosfinancialcore.com</a></address>
     <nav aria-label="Footer"><a href="/technologic">Aros Financial Core</a><a href="/investment">Investment</a><a href="/company">Company</a><a href="/resources">Resources</a><a href="#contacts">Contact</a></nav>
   </div>
-  <div class="copy">© <span id="yr"></span> Aros Studio Tokenomics</div>
   <div class="marquee" aria-hidden="true"><div>Aros Studio — Aros Studio — Aros Studio — Aros Studio — Aros Studio — Aros Studio — Aros Studio — Aros Studio — </div></div>
+  <div class="copy">© 2026 Aro's Design Studio L.L.C. · Wilmington, Delaware 19808, US · Since 2023<span id="yr" hidden></span></div>
 </footer>
 
 <script>
