@@ -8,15 +8,13 @@ import { LangSwitch } from './lang-switch';
 
 /**
  * Single shared navigation — transparent, fixed to the top of every page.
- * Identical to the home page header: logo left, TECHNOlogic · Investment · Company · Resources · Contact centred, language + portal entry right.
+ * Identical to the home page header: logo left, Aros Financial Core · Resources · Contact centred, language + portal entry right.
  * The same header on every page, NodeChain included, so there is always a way back.
  * Turns solid-glass on scroll for legibility over the iridescent backdrop.
  */
 
 const NAV_ITEMS: { label: string; href: string }[] = [
   { label: 'Aros Financial Core', href: '/technologic' },
-  { label: 'Investment', href: '/investment' },
-  { label: 'Company', href: '/company' },
   { label: 'Resources', href: '/resources' },
   { label: 'Contact', href: '#contacts' },
 ];
