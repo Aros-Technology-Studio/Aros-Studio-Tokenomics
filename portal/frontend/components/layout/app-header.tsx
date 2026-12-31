@@ -18,7 +18,7 @@ const NAV_ITEMS: { label: string; href: string }[] = [
   { label: 'Investment', href: '/investment' },
   { label: 'Company', href: '/company' },
   { label: 'Resources', href: '/resources' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'Contact', href: '#contacts' },
 ];
 
 // Routes that live inside the authenticated cabinet — the cabinet's own
@@ -67,7 +67,7 @@ export function AppHeader() {
       <nav className="site-nav__links" aria-label={tx('Main')}>
         {NAV_ITEMS.map((item) => {
           const active = pathname === item.href || pathname.startsWith(item.href + '/');
-          if (item.href === '/technologic') {
+          if (item.href === '/technologic' || item.href.startsWith('#')) {
             return (
               <a key={item.href} href={item.href} data-active="false">
                 {tx(item.label)}

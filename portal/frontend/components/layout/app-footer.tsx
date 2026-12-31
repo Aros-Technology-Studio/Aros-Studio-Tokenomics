@@ -21,7 +21,7 @@ export function AppFooter() {
         />
         <span>&copy; {year} Aros Studio Tokenomics</span>
       </span>
-      <address style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', fontStyle: 'normal' }}>
+      <address id="contacts" style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', fontStyle: 'normal' }}>
         <a href="mailto:info@arosfinancialcore.com">info@arosfinancialcore.com</a>
         <a href="mailto:info@arostechnologic.com">info@arostechnologic.com</a>
         <a href="https://www.arostechnologic.com" target="_blank" rel="noopener noreferrer">www.arostechnologic.com</a>
@@ -32,7 +32,7 @@ export function AppFooter() {
         <Link href="/investment">{tx('Investment')}</Link>
         <Link href="/company">{tx('Company')}</Link>
         <Link href="/resources">{tx('Resources')}</Link>
-        <Link href="/contact">{tx('Contact')}</Link>
+        <a href="#contacts">{tx('Contact')}</a>
       </span>
     </footer>
   );
