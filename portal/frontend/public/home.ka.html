@@ -113,6 +113,7 @@ a{color:inherit;text-decoration:none}
 .scene .pill{margin-top:26px}
 .scene--l{left:max(48px,calc(50% - 560px))}
 .scene--r{right:max(48px,calc(50% - 560px));text-align:right}
+.scene h2.lab-logo{margin-bottom:22px}.scene h2.lab-logo img{display:block;width:100%;max-width:400px;height:auto}
 .scene h2 .labsub{display:block;font-size:1em;line-height:1.04;font-weight:700;letter-spacing:inherit;margin-top:.06em}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:30px}
 .tile{height:64px;padding:0 8px;text-align:center;line-height:1.25;border-radius:14px;background:linear-gradient(180deg,#121215,#0A0A0C);border:1px solid rgba(255,255,255,.07);display:grid;place-items:center;font-size:13px;color:#DADAE0;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
@@ -120,6 +121,7 @@ a{color:inherit;text-decoration:none}
 .scene .eye .studio-logo{height:58px}
 .techno-h em{font-style:normal;font-weight:400}
 .techno-link{color:inherit;text-decoration:none}
+.techno-h .app-logo{display:block;width:100%;max-width:420px;height:auto;margin-left:auto}.techno .app-logo{display:block;width:100%;max-width:230px;height:auto}
 
 /* ---------- after the story ---------- */
 section.block{position:relative;padding:140px 24px;text-align:center}
@@ -218,6 +220,7 @@ footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
 .foot img{height:44px}
 .foot nav{display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-size:14px;color:#C9C9D0}
 .foot nav a:hover{color:#fff}
+.foot-contact{display:flex;flex-direction:column;gap:10px;font-size:14px;font-style:normal;color:#C9C9D0}.foot-contact a:hover{color:#fff}
 .copy{padding:0 44px 18px;font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-top:18px;margin:0 44px;padding-left:0}
 .marquee{white-space:nowrap;font-size:clamp(80px,13vw,200px);font-weight:700;letter-spacing:-.04em;color:#161618;line-height:1.05;padding-bottom:10px}
 .marquee div{display:inline-block;animation:mq 30s linear infinite}
@@ -228,7 +231,7 @@ footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
   .scene{width:auto;left:20px!important;right:20px!important;top:auto;bottom:28px;text-align:left}
   .scene{bottom:20px}.scene h2{font-size:clamp(24px,7.2vw,30px);line-height:1.1;margin-bottom:8px}.scene p{font-size:14px;line-height:1.45}
   .tiles,.panel{display:none}
-  .scene .pill{display:none}
+  .scene .pill{display:none}.techno-h .app-logo{max-width:230px;margin-left:0}.scene h2.lab-logo img{max-width:230px}
   .fan{height:360px}.fcard{width:220px;height:310px;margin-left:-110px}
   .fan.in .fcard:nth-child(1){transform:rotate(-12deg) translateX(-110px) translateY(18px)}
   .fan.in .fcard:nth-child(3){transform:rotate(12deg) translateX(110px) translateY(18px)}
@@ -283,7 +286,7 @@ footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
 <header class="nav">
   <a href="/" aria-label="Aros Studio Tokenomics — მთავარი"><img src="/brand/aros-infinity-white.png" alt="Aros Studio"></a>
   <nav class="nav__links" aria-label="მთავარი ნავიგაცია">
-    <a href="/technologic">Aros Financial Core</a><a href="/investment">ინვესტიცია</a><a href="/company">კომპანია</a><a href="/resources">რესურსები</a><a href="/contact">კონტაქტი</a>
+    <a href="/technologic">Aros Financial Core</a><a href="/resources">რესურსები</a><a href="#contacts">კონტაქტი</a>
   </nav>
   <div class="nav__act"><div class="lang" role="group" aria-label="ენა"><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="ka" class="on" aria-pressed="true" lang="ka">ქარ</button></div><a class="nav__login" href="/login">შესვლა</a><button type="button" class="nav__burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button></div>
 </header>
@@ -298,13 +301,13 @@ footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
     <div class="hero-cta" id="heroCta"><a class="pill" href="/login">პორტალში შესვლა</a><a class="pill pill--ghost" href="/technologic">როგორ მუშაობს</a></div></div>
 
     <div class="scene scene--l" data-scene="1">
-      <h2 class="tight grad">Aros Financial Core</h2>
-      <p>ვიღებთ თანამედროვე ტექნოლოგიურ მიღწევებს და ვაფართოებთ მათი გამოყენების შესაძლებლობებს. ვამოწმებთ ჩვენს იდეებს, ვაანალიზებთ შედეგებს და მივდივართ მათემატიკურად ლოგიკურ, საუკეთესო ფორმულამდე.</p>
+      <h2 class="tight lab-logo"><img src="/brand/technologic-lab-white.png" alt="TECHNOlogic Laboratory" width="900" height="326"></h2>
+      <p>ლაბორატორია — ტექნოლოგიური შესაძლებლობების მათემატიკურად გამოთვლადი ლოგიკა.</p>
       <div class="tiles"><div class="tile">ახალი ტექნოლოგია</div><div class="tile">ახალი ხედვა</div><div class="tile">ტესტირება</div><div class="tile">ანალიზი</div><div class="tile">საბოლოო ფორმულა</div></div>
     </div>
     <div class="scene scene--r" data-scene="2">
       <div class="eye"><img class="studio-logo" src="/brand/aros-infinity-white.png" alt="Aros Studio"></div>
-      <h2 class="tight techno-h"><a class="techno-link" href="https://www.arostechnologic.com" aria-label="TECHNOlogic — arostechnologic.com"><span class="grad">TECHNO</span><em>logic</em></a></h2>
+      <h2 class="tight techno-h"><a class="techno-link" href="https://www.arostechnologic.com" aria-label="TECHNOlogic APP — arostechnologic.com"><img class="app-logo" src="/brand/technologic-app-white.png" alt="TECHNOlogic APP" width="900" height="220"></a></h2>
     </div>
     <div class="scene scene--l" data-scene="3">
       <div class="eye"><span class="tn">TECHNOlogic</span> · AST</div>
@@ -342,7 +345,7 @@ footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
 </template>
 <template data-face="2" data-cls="f-grad">
   <div class="row"><img class="studio-logo" src="/brand/aros-infinity-white.png" alt="Aros Studio"><div class="lights"><i style="--c:#8fb6ff" class="on"></i><i style="--c:#a9a6ff" class="on"></i><i style="--c:#c69bff" class="on"></i><i style="--c:#a6d8ff" class="on"></i><i style="--c:#8affc8" class="on"></i></div></div>
-  <div class="techno">TECHNO<em>logic</em></div>
+  <div class="techno"><img class="app-logo" src="/brand/technologic-app-white.png" alt="TECHNOlogic APP" width="900" height="220"></div>
   <div class="row"><div class="marks"><img class="mk" src="/brand/ast-mark-white.png" alt="AST"><img class="mk" src="/brand/afc-mark-white.png" alt="AFC"></div></div>
 </template>
 <template data-face="3" data-cls="f-grad">
@@ -404,7 +407,8 @@ footer{background:#0A0A0A;border-top:1px solid var(--line);overflow:hidden}
 <footer>
   <div class="foot">
     <img src="/brand/aros-infinity-white.png" alt="Aros Studio">
-    <nav aria-label="ქვედა ნავიგაცია"><a href="/technologic">Aros Financial Core</a><a href="/investment">ინვესტიცია</a><a href="/company">კომპანია</a><a href="/resources">რესურსები</a><a href="/contact">კონტაქტი</a></nav>
+    <address class="foot-contact" id="contacts"><a href="mailto:info@arosfinancialcore.com">info@arosfinancialcore.com</a><a href="mailto:info@arostechnologic.com">info@arostechnologic.com</a><a href="https://www.arostechnologic.com" target="_blank" rel="noopener">www.arostechnologic.com</a><a href="https://portal.arosfinancialcore.com">portal.arosfinancialcore.com</a></address>
+    <nav aria-label="ქვედა ნავიგაცია"><a href="/technologic">Aros Financial Core</a><a href="/investment">ინვესტიცია</a><a href="/company">კომპანია</a><a href="/resources">რესურსები</a><a href="#contacts">კონტაქტი</a></nav>
   </div>
   <div class="copy">© <span id="yr"></span> Aros Studio Tokenomics</div>
   <div class="marquee" aria-hidden="true"><div>Aros Studio — Aros Studio — Aros Studio — Aros Studio — Aros Studio — Aros Studio — Aros Studio — Aros Studio — </div></div>
