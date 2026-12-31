@@ -21,6 +21,12 @@ export function AppFooter() {
         />
         <span>&copy; {year} Aros Studio Tokenomics</span>
       </span>
+      <address style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', fontStyle: 'normal' }}>
+        <a href="mailto:info@arosfinancialcore.com">info@arosfinancialcore.com</a>
+        <a href="mailto:info@arostechnologic.com">info@arostechnologic.com</a>
+        <a href="https://www.arostechnologic.com" target="_blank" rel="noopener noreferrer">www.arostechnologic.com</a>
+        <a href="https://portal.arosfinancialcore.com">portal.arosfinancialcore.com</a>
+      </address>
       <span style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
         <a href="/technologic">Aros Financial Core</a>
         <Link href="/investment">{tx('Investment')}</Link>
